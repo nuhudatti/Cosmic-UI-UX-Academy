@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 6: Advanced Workflows & Plugins | Figma Mastery</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --future: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --gradient: linear-gradient(135deg, #a259ff 0%, #f24e1e 50%, #1abe84 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #f5f3ff 50%, #fef7ed 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .week-hero {
+            background: var(--gradient);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(162, 89, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .week-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .concept-section {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .exercise-section {
+            background: #f0fdf4;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .resource-section {
+            background: #fef7ed;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .practice-section {
+            background: #e0f2fe;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tool-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        
+        .tool-feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .keyboard-shortcut {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .week-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(162, 89, 255, 0.4);
+            margin: 10px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .learning-outcome {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .outcome-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        
+        .outcome-item i {
+            color: var(--secondary);
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #f3f4f6;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .tip-box {
+            background: #fef7ed;
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .step-by-step {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 16px;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .plugin-visual {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .plugin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .plugin-item {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .plugin-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .plugin-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 20px;
+        }
+        
+        .workflow-visual {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        
+        .workflow-arrow {
+            margin: 0 16px;
+            color: var(--text-light);
+        }
+        
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .integration-item {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        
+        .integration-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 18px;
+        }
+        
+        @media (max-width: 768px) {
+            .week-hero {
+                padding: 40px 20px;
+            }
+            
+            .lesson-card {
+                padding: 24px;
+            }
+            
+            .plugin-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<!-- Home Button -->
+    <a href="./index.html#Nav" class="home-icon">
+    <i class="fas fa-home text-xl text-white"></i>
+</a>
+
+<style>
+    /* Home Button */
+    .home-icon {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 100;
+        background: var(--gradient);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+    }
+    
+    .home-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        background: var(--gradient-dark);
+    }
+</style>
+<body class="relative">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Week 6 Hero Section -->
+        <div class="week-hero">
+            <div class="week-badge">Week 6</div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Advanced Workflows & Plugins</h1>
+            <p class="text-xl max-w-3xl mx-auto mb-6 opacity-90">
+                Optimize your workflow with plugins, automation, and advanced techniques for professional design teams
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <span class="skill-badge"><i class="fas fa-clock mr-2"></i> 3 Lessons</span>
+                <span class="skill-badge"><i class="fas fa-tasks mr-2"></i> 12+ Exercises</span>
+                <span class="skill-badge"><i class="fas fa-project-diagram mr-2"></i> 1 Project</span>
+                <span class="skill-badge"><i class="fas fa-certificate mr-2"></i> Skills Assessment</span>
+            </div>
+        </div>
+        
+        <!-- Introduction -->
+        <div class="lesson-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Week 6 Overview</h2>
+            <p class="text-gray-700 mb-4">
+                This final week focuses on optimizing your Figma workflow through plugins, automation, and advanced collaboration techniques. You'll learn how to work more efficiently, collaborate effectively with developers, and integrate Figma into your broader product development workflow.
+            </p>
+            <p class="text-gray-700">
+                Mastering these advanced workflows will significantly improve your productivity and enable you to work more effectively in professional design teams. By the end of this week, you'll have a fully optimized design workflow that leverages the full power of Figma's ecosystem.
+            </p>
+        </div>
+        
+        <!-- Lesson 16: Plugin Ecosystem -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 16: Plugin Ecosystem</h2>
+            <p class="text-gray-600 mb-6">Supercharge your workflow with essential plugins and automation</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Essential Plugins</h4>
+                        <p class="text-gray-700 mb-3">Must-have plugins for professional workflows:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-palette text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Content Reel:</strong> Generate realistic content for designs</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-wand-magic-sparkles text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Auto Layout:</strong> Enhanced auto layout capabilities</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-icons text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Icon Libraries:</strong> Access to comprehensive icon sets</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-chart-bar text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Charts & Data:</strong> Create data visualizations quickly</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Plugin Management</h4>
+                        <p class="text-gray-700 mb-3">Installing and organizing your plugins:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-download text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Installation:</strong> Browse and install from Figma Community</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-folder text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Organization:</strong> Create custom plugin collections</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sync text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Updates:</strong> Keep plugins updated for new features</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-search text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Discovery:</strong> Find plugins for specific tasks</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Automation Benefits</h4>
+                        <p class="text-gray-700 mb-3">How plugins improve your workflow:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-clock text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Time Savings:</strong> Automate repetitive tasks</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bolt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Consistency:</strong> Maintain design system adherence</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-magic text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Enhanced Capabilities:</strong> Access advanced features</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-users text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Team Alignment:</strong> Standardize workflows across teams</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="plugin-visual">
+                    <h4 class="font-bold text-gray-800 mb-3">Essential Plugin Categories</h4>
+                    
+                    <div class="plugin-grid">
+                        <div class="plugin-item">
+                            <div class="plugin-icon" style="background: #8b5cf6;">
+                                <i class="fas fa-text-height"></i>
+                            </div>
+                            <div class="font-medium">Content & Text</div>
+                            <div class="text-xs text-gray-600 mt-1">Lorem ipsum, content generation</div>
+                        </div>
+                        
+                        <div class="plugin-item">
+                            <div class="plugin-icon" style="background: #10b981;">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div class="font-medium">Layout & Grid</div>
+                            <div class="text-xs text-gray-600 mt-1">Auto layout, grids, alignment</div>
+                        </div>
+                        
+                        <div class="plugin-item">
+                            <div class="plugin-icon" style="background: #f59e0b;">
+                                <i class="fas fa-icons"></i>
+                            </div>
+                            <div class="font-medium">Icons & Assets</div>
+                            <div class="text-xs text-gray-600 mt-1">Icon libraries, illustrations</div>
+                        </div>
+                        
+                        <div class="plugin-item">
+                            <div class="plugin-icon" style="background: #ef4444;">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="font-medium">Data Visualization</div>
+                            <div class="text-xs text-gray-600 mt-1">Charts, graphs, diagrams</div>
+                        </div>
+                        
+                        <div class="plugin-item">
+                            <div class="plugin-icon" style="background: #06b6d4;">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="font-medium">Color & Style</div>
+                            <div class="text-xs text-gray-600 mt-1">Color palettes, accessibility</div>
+                        </div>
+                        
+                        <div class="plugin-item">
+                            <div class="plugin-icon" style="background: #f97316;">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="font-medium">Export & Handoff</div>
+                            <div class="text-xs text-gray-600 mt-1">Export assets, code generation</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h5 class="font-bold text-gray-800 mb-3">Plugin Workflow Integration</h5>
+                        <div class="workflow-visual">
+                            <div class="workflow-step">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 mr-4">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Identify Repetitive Task</div>
+                                    <div class="text-sm text-gray-600">Find tasks you do frequently</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-center my-2">
+                                <i class="fas fa-arrow-down text-gray-400"></i>
+                            </div>
+                            
+                            <div class="workflow-step">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mr-4">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Find Relevant Plugin</div>
+                                    <div class="text-sm text-gray-600">Search Figma Community</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-center my-2">
+                                <i class="fas fa-arrow-down text-gray-400"></i>
+                            </div>
+                            
+                            <div class="workflow-step">
+                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 mr-4">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Install & Configure</div>
+                                    <div class="text-sm text-gray-600">Set up plugin for your needs</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-center my-2">
+                                <i class="fas fa-arrow-down text-gray-400"></i>
+                            </div>
+                            
+                            <div class="workflow-step">
+                                <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 mr-4">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Integrate Into Workflow</div>
+                                    <div class="text-sm text-gray-600">Use plugin consistently</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Install and Configure Essential Plugins</h4>
+                            <p class="text-gray-700">Browse the Figma Community and install 5-7 essential plugins for content generation, layout, icons, and export. Organize them into logical collections for easy access.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Automate Design Token Application</h4>
+                            <p class="text-gray-700">Use plugins to quickly apply color styles, text styles, and other design tokens across multiple elements. Compare the time savings compared to manual application.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Set Up Content Generation Workflows</h4>
+                            <p class="text-gray-700">Use content plugins to generate realistic text, images, and data for your designs. Create templates for common content types you use frequently.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Asset Export Workflows</h4>
+                            <p class="text-gray-700">Use export plugins to batch export assets in multiple formats and sizes. Set up presets for common export scenarios.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Optimize Layout Creation</h4>
+                            <p class="text-gray-700">Use layout plugins to quickly create grids, apply consistent spacing, and set up complex layouts. Measure the time savings compared to manual setup.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Essential Plugin Shortcuts</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Open Plugins Menu</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Ctrl+/</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Run Last Plugin</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Ctrl+Alt+/</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Browse Plugins</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Shift+I</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Plugin Settings</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Varies by plugin</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Create a Plugin-Enhanced Design Workflow</h4>
+                <p class="text-gray-700 mb-4">Set up a complete design workflow using plugins to automate common tasks and enhance your design capabilities:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Identify 3-5 repetitive tasks in your current design workflow.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Research and install plugins that can automate these tasks.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Configure each plugin according to your specific needs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Create a new design using only your plugin-enhanced workflow.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Time your workflow and compare it to your previous process.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Document your plugin setup and workflow for future reference.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Share your optimized workflow with a teammate or colleague.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand how to identify automation opportunities, find and install relevant plugins, configure plugins for your specific needs, and integrate plugins into your regular design workflow to significantly improve efficiency.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 17: Developer Handoff & Collaboration -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 17: Developer Handoff & Collaboration</h2>
+            <p class="text-gray-600 mb-6">Streamline collaboration with developers and ensure smooth design implementation</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Developer Handoff Best Practices</h4>
+                        <p class="text-gray-700 mb-3">Preparing designs for implementation:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-layer-group text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Clean Organization:</strong> Logical grouping and naming of layers</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tags text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Consistent Naming:</strong> Use developer-friendly naming conventions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-puzzle-piece text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Component Documentation:</strong> Clear usage guidelines and specs</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-code text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Design System Alignment:</strong> Use established tokens and components</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Inspect Panel & Code Generation</h4>
+                        <p class="text-gray-700 mb-3">Figma's built-in developer tools:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-ruler text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Measurements:</strong> Precise spacing, sizing, and positioning</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-palette text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Style Information:</strong> Colors, typography, and effects</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-code text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Code Snippets:</strong> CSS, iOS, and Android code generation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-download text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Asset Export:</strong> Export settings and formats</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Export Settings & Asset Preparation</h4>
+                        <p class="text-gray-700 mb-3">Preparing assets for development:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-crop-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Export Formats:</strong> SVG, PNG, JPG based on use case</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-compress-arrows-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Multiple Sizes:</strong> 1x, 2x, 3x for different screen densities</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-border-all text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Slice Organization:</strong> Logical grouping of exportable assets</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-file-export text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Bulk Export:</strong> Export multiple assets simultaneously</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="plugin-visual">
+                    <h4 class="font-bold text-gray-800 mb-3">Developer Handoff Checklist</h4>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                            <h5 class="font-bold text-blue-800 mb-2">Design Preparation</h5>
+                            <ul class="text-blue-700 text-sm space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle mt-1 mr-2"></i>
+                                    <span>Clean layer organization and naming</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle mt-1 mr-2"></i>
+                                    <span>Components properly set up and documented</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle mt-1 mr-2"></i>
+                                    <span>Design system styles applied consistently</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle mt-1 mr-2"></i>
+                                    <span>All screens and states included</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                            <h5 class="font-bold text-green-800 mb-2">Specification & Assets</h5>
+                            <ul class="text-green-700 text-sm space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle mt-1 mr-2"></i>
+                                    <span>Export settings configured for all assets</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle mt-1 mr-2"></i>
+                                    <span>Interactive prototypes with clear flows</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle mt-1 mr-2"></i>
+                                    <span>Design documentation and usage guidelines</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle mt-1 mr-2"></i>
+                                    <span>Accessibility considerations documented</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h5 class="font-bold text-gray-800 mb-3">Inspect Panel Features</h5>
+                        <div class="workflow-visual">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 mx-auto mb-2">
+                                        <i class="fas fa-ruler-combined"></i>
+                                    </div>
+                                    <div class="font-medium">Layout</div>
+                                    <div class="text-sm text-gray-600">Position, size, constraints</div>
+                                </div>
+                                
+                                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mx-auto mb-2">
+                                        <i class="fas fa-palette"></i>
+                                    </div>
+                                    <div class="font-medium">Design</div>
+                                    <div class="text-sm text-gray-600">Colors, typography, effects</div>
+                                </div>
+                                
+                                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 mx-auto mb-2">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <div class="font-medium">Code</div>
+                                    <div class="text-sm text-gray-600">CSS, iOS, Android snippets</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Prepare Designs for Developer Handoff</h4>
+                            <p class="text-gray-700">Take an existing design file and prepare it for developer handoff by cleaning up layer organization, applying consistent naming, and ensuring all components are properly set up.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Set Up Export Configurations</h4>
+                            <p class="text-gray-700">Configure export settings for different types of assets (icons, images, illustrations). Set up multiple size exports and appropriate formats for each asset type.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Design Specification Documents</h4>
+                            <p class="text-gray-700">Use Figma's built-in tools and plugins to generate design specifications including spacing, colors, typography, and component documentation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Test the Developer Experience</h4>
+                            <p class="text-gray-700">Share your prepared design file with a developer (or simulate the experience) and gather feedback on the clarity and completeness of your handoff materials.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Optimize Collaboration Workflows</h4>
+                            <p class="text-gray-700">Set up comment workflows, version history practices, and communication channels for ongoing collaboration with developers during the implementation phase.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Export Format Guidelines</h4>
+                    <table class="property-table">
+                        <thead>
+                            <tr>
+                                <th>Asset Type</th>
+                                <th>Recommended Format</th>
+                                <th>Use Case</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Icons</td>
+                                <td>SVG</td>
+                                <td>Scalable vector graphics</td>
+                                <td>Preserves quality at any size</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">UI Elements</td>
+                                <td>SVG or PNG</td>
+                                <td>Buttons, form elements</td>
+                                <td>SVG for vectors, PNG for complex graphics</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Photographs</td>
+                                <td>JPG or WebP</td>
+                                <td>Product images, photos</td>
+                                <td>Better compression for complex images</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">App Icons</td>
+                                <td>PNG (multiple sizes)</td>
+                                <td>iOS, Android app icons</td>
+                                <td>Export at 1x, 2x, 3x densities</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Prepare a Complete Design File for Developer Handoff</h4>
+                <p class="text-gray-700 mb-4">Take a complex design file and prepare it for developer handoff, including proper organization, export settings, design specifications, and interactive prototype links:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Select a design file with multiple screens and components.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Clean up layer organization and apply consistent naming conventions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Set up export configurations for all assets with appropriate formats and sizes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Create design specifications including spacing, colors, and typography.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Set up interactive prototypes with clear user flows.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Document component usage guidelines and interaction specifications.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Share the prepared file and gather feedback on the handoff experience.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand how to prepare designs for developer handoff, set up comprehensive export configurations, create useful design specifications, establish effective collaboration workflows, and ensure a smooth transition from design to implementation.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 18: Advanced Automation & Integration -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 18: Advanced Automation & Integration</h2>
+            <p class="text-gray-600 mb-6">Connect Figma with other tools and create custom automation workflows</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">API Integration</h4>
+                        <p class="text-gray-700 mb-3">Connecting Figma with other systems:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-plug text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Figma API:</strong> Programmatic access to Figma files and data</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sync text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Webhooks:</strong> Real-time notifications for file changes</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-database text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Data Synchronization:</strong> Keep designs in sync with external data</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-robot text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Automated Workflows:</strong> Trigger actions based on design changes</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Automated Design Workflows</h4>
+                        <p class="text-gray-700 mb-3">Streamlining repetitive processes:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-bolt text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Template Generation:</strong> Automated creation of design templates</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-copy text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Batch Processing:</strong> Apply changes across multiple files</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sync-alt text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Design System Updates:</strong> Propagate changes across projects</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-chart-line text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Analytics Integration:</strong> Connect design data with analytics</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Tool Integration</h4>
+                        <p class="text-gray-700 mb-3">Connecting Figma with your toolstack:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-comments text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Communication Tools:</strong> Slack, Microsoft Teams integration</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tasks text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Project Management:</strong> Jira, Trello, Asana integration</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-code-branch text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Development Tools:</strong> GitHub, GitLab, Storybook integration</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-cloud text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Cloud Storage:</strong> Google Drive, Dropbox integration</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="plugin-visual">
+                    <h4 class="font-bold text-gray-800 mb-3">Common Integration Scenarios</h4>
+                    
+                    <div class="integration-grid">
+                        <div class="integration-item">
+                            <div class="integration-icon" style="background: #4A154B;">
+                                <i class="fab fa-slack"></i>
+                            </div>
+                            <div class="font-medium text-sm">Slack</div>
+                            <div class="text-xs text-gray-600">Notifications</div>
+                        </div>
+                        
+                        <div class="integration-item">
+                            <div class="integration-icon" style="background: #0052CC;">
+                                <i class="fab fa-jira"></i>
+                            </div>
+                            <div class="font-medium text-sm">Jira</div>
+                            <div class="text-xs text-gray-600">Issue tracking</div>
+                        </div>
+                        
+                        <div class="integration-item">
+                            <div class="integration-icon" style="background: #24292E;">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div class="font-medium text-sm">GitHub</div>
+                            <div class="text-xs text-gray-600">Code collaboration</div>
+                        </div>
+                        
+                        <div class="integration-item">
+                            <div class="integration-icon" style="background: #0086D6;">
+                                <i class="fab fa-google-drive"></i>
+                            </div>
+                            <div class="font-medium text-sm">Google Drive</div>
+                            <div class="text-xs text-gray-600">File storage</div>
+                        </div>
+                        
+                        <div class="integration-item">
+                            <div class="integration-icon" style="background: #FF6C37;">
+                                <i class="fab fa-storybook"></i>
+                            </div>
+                            <div class="font-medium text-sm">Storybook</div>
+                            <div class="text-xs text-gray-600">Component docs</div>
+                        </div>
+                        
+                        <div class="integration-item">
+                            <div class="integration-icon" style="background: #7B68EE;">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div class="font-medium text-sm">Zapier</div>
+                            <div class="text-xs text-gray-600">Workflow automation</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h5 class="font-bold text-gray-800 mb-3">Automated Workflow Example</h5>
+                        <div class="workflow-visual">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 mb-2">
+                                        <i class="fas fa-edit"></i>
+                                    </div>
+                                    <div class="text-sm font-medium">Design Update</div>
+                                    <div class="text-xs text-gray-600">Designer makes changes</div>
+                                </div>
+                                
+                                <div class="flex-1 border-t-2 border-dashed border-gray-300 mx-4"></div>
+                                
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mb-2">
+                                        <i class="fas fa-bell"></i>
+                                    </div>
+                                    <div class="text-sm font-medium">Notification</div>
+                                    <div class="text-xs text-gray-600">Webhook triggers notification</div>
+                                </div>
+                                
+                                <div class="flex-1 border-t-2 border-dashed border-gray-300 mx-4"></div>
+                                
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-green-600 mb-2">
+                                        <i class="fas fa-sync"></i>
+                                    </div>
+                                    <div class="text-sm font-medium">Sync</div>
+                                    <div class="text-xs text-gray-600">Updates propagate to tools</div>
+                                </div>
+                                
+                                <div class="flex-1 border-t-2 border-dashed border-gray-300 mx-4"></div>
+                                
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 mb-2">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="text-sm font-medium">Confirmation</div>
+                                    <div class="text-xs text-gray-600">Team notified of changes</div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center text-sm text-gray-600">
+                                This automated workflow ensures all team members stay updated on design changes
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Custom Plugin Development Basics</h4>
+                    <div class="code-block">
+                        <div class="text-sm text-gray-400">// Basic Figma plugin structure</div>
+                        <div class="text-cyan-400">figma.showUI</div><span class="text-white">(</span><span class="text-green-400">`&lt;html&gt;...&lt;/html&gt;`</span><span class="text-white">, { </span><span class="text-yellow-300">width</span><span class="text-white">: 300, </span><span class="text-yellow-300">height</span><span class="text-white">: 400 });</span><br><br>
+                        
+                        <div class="text-cyan-400">figma.ui.onmessage</div><span class="text-white"> = </span><span class="text-orange-400">message</span><span class="text-white"> => {</span><br>
+                        <span class="text-white ml-4">// Handle messages from UI</span><br>
+                        <span class="text-white ml-4">if (</span><span class="text-orange-400">message</span><span class="text-white">.</span><span class="text-yellow-300">type</span><span class="text-white"> === </span><span class="text-green-400">'create-rectangle'</span><span class="text-white">) {</span><br>
+                        <span class="text-white ml-8">const </span><span class="text-orange-400">rect</span><span class="text-white"> = </span><span class="text-cyan-400">figma.createRectangle</span><span class="text-white">();</span><br>
+                        <span class="text-white ml-8">// Configure rectangle properties</span><br>
+                        <span class="text-white ml-8">}</span><br>
+                        <span class="text-white">};</span>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-2">
+                        Figma plugins use HTML/CSS/JS for the UI and a special API to interact with the Figma document
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Set Up Automated Design Workflows</h4>
+                            <p class="text-gray-700">Use automation tools like Zapier or Figma's API to create workflows that automatically notify team members of design changes, sync design versions, or update related documentation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Integrate Figma with Project Management Tools</h4>
+                            <p class="text-gray-700">Connect Figma with tools like Jira, Trello, or Asana to automatically create tasks from design comments, update project status based on design progress, or link designs to specific issues.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Explore Basic Plugin Development</h4>
+                            <p class="text-gray-700">Follow Figma's plugin development tutorial to create a simple plugin that automates a basic task, such as applying specific styles or generating layout elements.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Set Up Design System Automation</h4>
+                            <p class="text-gray-700">Create workflows that automatically update design system documentation, generate style guides, or notify team members of design system changes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Implement Cross-Tool Notifications</h4>
+                            <p class="text-gray-700">Set up notifications that alert team members in Slack or other communication tools when specific design events occur, such as new comments, version publishes, or file shares.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Integration Benefits Matrix</h4>
+                    <table class="property-table">
+                        <thead>
+                            <tr>
+                                <th>Integration Type</th>
+                                <th>Primary Benefit</th>
+                                <th>Tools</th>
+                                <th>Impact</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Communication</td>
+                                <td>Real-time notifications</td>
+                                <td>Slack, Teams</td>
+                                <td>Faster feedback cycles</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Project Management</td>
+                                <td>Task synchronization</td>
+                                <td>Jira, Trello, Asana</td>
+                                <td>Better project tracking</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Development</td>
+                                <td>Code-design alignment</td>
+                                <td>GitHub, GitLab, Storybook</td>
+                                <td>More accurate implementation</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Storage & Docs</td>
+                                <td>Centralized assets</td>
+                                <td>Google Drive, Notion, Confluence</td>
+                                <td>Single source of truth</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Create an Integrated Design Workflow</h4>
+                <p class="text-gray-700 mb-4">Set up a complete integrated workflow that connects Figma with other tools in your design and development process:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Identify 2-3 tools you regularly use alongside Figma (e.g., Slack, Jira, GitHub).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Research integration options between Figma and these tools.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Set up at least one automation that connects Figma with another tool.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Test the integration with a real design project.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Document the workflow and its benefits for your team.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Identify opportunities for further automation and integration.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Share your integrated workflow with teammates and gather feedback.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand how to identify integration opportunities, set up automated workflows between Figma and other tools, create custom automations for your specific needs, and optimize your design process through strategic tool integration.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Week 6 Project -->
+        <div class="project-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Week 6 Project: Optimized Design Workflow</h2>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Project Brief</h3>
+                <p class="text-gray-700 mb-4">
+                    Create a complete, optimized design workflow using plugins, automation, and integration tools to streamline your design process from concept to handoff.
+                </p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Plugin-Powered Design Phase</h4>
+                            <p class="text-gray-700">Design a complete interface using at least 5 different plugins to automate various aspects of the design process, from content generation to layout creation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Developer Handoff Preparation</h4>
+                            <p class="text-gray-700">Prepare your design for developer handoff with proper organization, export settings, design specifications, and interactive prototypes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Tool Integration Setup</h4>
+                            <p class="text-gray-700">Set up integrations between Figma and at least 2 other tools in your workflow (e.g., Slack for notifications, Jira for task management).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Automation Implementation</h4>
+                            <p class="text-gray-700">Create at least one custom automation that streamlines a repetitive aspect of your design workflow, either through existing tools or basic plugin development.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Workflow Documentation</h4>
+                            <p class="text-gray-700">Document your complete optimized workflow, including the plugins used, integrations set up, automation created, and the time savings achieved.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Process Evaluation</h4>
+                            <p class="text-gray-700">Evaluate the effectiveness of your optimized workflow by comparing it to your previous process and identifying areas for further improvement.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 mt-6">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Plugins</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Automation</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Integration</span>
+                    <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">Developer Handoff</span>
+                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Workflow Optimization</span>
+                </div>
+                
+                <div class="flex justify-between items-center mt-6">
+                    <span class="text-sm text-gray-600">Estimated time: 6 hours</span>
+                </div>
+            </div>
+            
+            <div class="tip-box mt-6">
+                <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-lightbulb mr-2"></i> Project Tips</h4>
+                <p class="text-gray-700">Focus on creating a workflow that genuinely improves your efficiency and effectiveness. Choose plugins and automations that address your specific pain points. Document not just what you've set up, but why you've chosen each element and how it benefits your workflow. The goal is to create a sustainable, optimized process that you can continue to use and refine beyond this course.</p>
+            </div>
+        </div>
+        
+        <!-- Learning Outcomes -->
+        <div class="learning-outcome">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">By the end of Week 6, you'll be able to:</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Leverage plugins to automate repetitive design tasks, significantly improving efficiency and consistency in your design workflow</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Prepare comprehensive developer handoff packages with proper organization, export settings, and design specifications</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Integrate Figma with other tools in your workflow, creating seamless connections between design, communication, and project management</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Optimize your design process for efficiency and collaboration through strategic automation, tool integration, and workflow refinement</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
+                <h4 class="font-bold text-green-800 mb-2"><i class="fas fa-graduation-cap mr-2"></i> Course Completion</h4>
+                <p class="text-green-700">Congratulations! You've completed the Figma Mastery course. You now have comprehensive skills in Figma, from basic interface navigation to advanced workflows, design systems, and team collaboration. You're equipped to work effectively in professional design teams, create sophisticated design systems, and optimize your workflow for maximum efficiency. Continue practicing these skills and exploring new features as Figma evolves.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity to skill badges
+        document.querySelectorAll('.skill-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                const skillName = this.textContent.trim();
+                alert(`You've selected: ${skillName}. This skill will be developed throughout Week 6.`);
+            });
+        });
+        
+        // Simple progress tracking
+        let completedLessons = 0;
+        const totalLessons = 3;
+        
+        document.querySelectorAll('.lesson-card').forEach(lesson => {
+            lesson.addEventListener('click', function() {
+                if (!this.classList.contains('completed')) {
+                    this.classList.add('completed');
+                    completedLessons++;
+                    
+                    if (completedLessons === totalLessons) {
+                        alert('Congratulations! You have completed all lessons for Week 6 and the entire Figma Mastery course!');
+                    } else {
+                        alert(`Lesson marked as completed! Progress: ${completedLessons}/${totalLessons} lessons completed.`);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

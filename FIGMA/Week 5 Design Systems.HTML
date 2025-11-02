@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 5: Design Systems & Team Libraries | Figma Mastery</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --future: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --gradient: linear-gradient(135deg, #a259ff 0%, #f24e1e 50%, #1abe84 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #f5f3ff 50%, #fef7ed 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .week-hero {
+            background: var(--gradient);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(162, 89, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .week-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .concept-section {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .exercise-section {
+            background: #f0fdf4;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .resource-section {
+            background: #fef7ed;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .practice-section {
+            background: #e0f2fe;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tool-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        
+        .tool-feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .keyboard-shortcut {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .week-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(162, 89, 255, 0.4);
+            margin: 10px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .learning-outcome {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .outcome-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        
+        .outcome-item i {
+            color: var(--secondary);
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #f3f4f6;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .tip-box {
+            background: #fef7ed;
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .step-by-step {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 16px;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .component-diagram {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .property-table th, .property-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .property-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        
+        .token-visual {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .token-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .token-item {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        
+        .color-token {
+            width: 100%;
+            height: 40px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .spacing-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .spacing-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .spacing-label {
+            width: 80px;
+            font-weight: 600;
+        }
+        
+        .spacing-bar {
+            height: 8px;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        .library-visual {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .doc-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+        }
+        
+        @media (max-width: 768px) {
+            .week-hero {
+                padding: 40px 20px;
+            }
+            
+            .lesson-card {
+                padding: 24px;
+            }
+            
+            .token-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Home Button -->
+    <a href="./index.html#Nav" class="home-icon">
+    <i class="fas fa-home text-xl text-white"></i>
+</a>
+
+<style>
+    /* Home Button */
+    .home-icon {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 100;
+        background: var(--gradient);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+    }
+    
+    .home-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        background: var(--gradient-dark);
+    }
+</style>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Week 5 Hero Section -->
+        <div class="week-hero">
+            <div class="week-badge">Week 5</div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Design Systems & Team Libraries</h1>
+            <p class="text-xl max-w-3xl mx-auto mb-6 opacity-90">
+                Build and maintain comprehensive design systems that scale across teams and projects
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <span class="skill-badge"><i class="fas fa-clock mr-2"></i> 3 Lessons</span>
+                <span class="skill-badge"><i class="fas fa-tasks mr-2"></i> 12+ Exercises</span>
+                <span class="skill-badge"><i class="fas fa-project-diagram mr-2"></i> 1 Project</span>
+                <span class="skill-badge"><i class="fas fa-certificate mr-2"></i> Skills Assessment</span>
+            </div>
+        </div>
+        
+        <!-- Introduction -->
+        <div class="lesson-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Week 5 Overview</h2>
+            <p class="text-gray-700 mb-4">
+                This week, we'll dive into the world of design systems and team libraries. You'll learn how to build comprehensive design systems that scale across teams and projects, maintain consistency, and improve collaboration between designers and developers.
+            </p>
+            <p class="text-gray-700">
+                Mastering design systems is essential for creating cohesive user experiences at scale, enabling faster design and development workflows, and maintaining brand consistency across products. By the end of this week, you'll be able to create, publish, and maintain professional design systems used by top product teams.
+            </p>
+        </div>
+        
+        <!-- Lesson 13: Design System Foundations -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 13: Design System Foundations</h2>
+            <p class="text-gray-600 mb-6">Establish the core foundations of a scalable design system</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Design Tokens</h4>
+                        <p class="text-gray-700 mb-3">The building blocks of design systems:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-palette text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Color Tokens:</strong> Semantic color names (primary, error, warning)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-text-height text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Typography Tokens:</strong> Font families, sizes, weights, and line heights</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt-h text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Spacing Tokens:</strong> Consistent spacing scale (4px, 8px, 16px, etc.)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-border-style text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Border & Shadow Tokens:</strong> Consistent borders, radii, and shadows</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Color Systems</h4>
+                        <p class="text-gray-700 mb-3">Creating semantic color palettes:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-layer-group text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Semantic Naming:</strong> primary, secondary, success, error, warning</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tint text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Color Scales:</strong> 50-900 scales for consistent gradients</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-adjust text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Accessibility:</strong> Ensure sufficient color contrast ratios</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-moon text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Dark Mode:</strong> Design for both light and dark themes</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Typography & Spacing</h4>
+                        <p class="text-gray-700 mb-3">Systematic approaches to text and space:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-heading text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Type Scales:</strong> Hierarchical text styles (H1-H6, body, caption)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-ruler-combined text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Spacing Systems:</strong> Base unit system (4px or 8px grid)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sitemap text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Layout Grids:</strong> Consistent column and gutter systems</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-expand-arrows-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Sizing Systems:</strong> Standardized component sizes</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="token-visual">
+                    <h4 class="font-bold text-gray-800 mb-3">Design Token Examples</h4>
+                    
+                    <div class="token-grid">
+                        <div class="token-item">
+                            <div class="color-token" style="background: #06b6d4;"></div>
+                            <div class="text-sm font-medium">Primary/500</div>
+                            <div class="text-xs text-gray-600">#06b6d4</div>
+                        </div>
+                        <div class="token-item">
+                            <div class="color-token" style="background: #10b981;"></div>
+                            <div class="text-sm font-medium">Success/500</div>
+                            <div class="text-xs text-gray-600">#10b981</div>
+                        </div>
+                        <div class="token-item">
+                            <div class="color-token" style="background: #ef4444;"></div>
+                            <div class="text-sm font-medium">Error/500</div>
+                            <div class="text-xs text-gray-600">#ef4444</div>
+                        </div>
+                        <div class="token-item">
+                            <div class="color-token" style="background: #f59e0b;"></div>
+                            <div class="text-sm font-medium">Warning/500</div>
+                            <div class="text-xs text-gray-600">#f59e0b</div>
+                        </div>
+                        <div class="token-item">
+                            <div class="color-token" style="background: #6b7280;"></div>
+                            <div class="text-sm font-medium">Neutral/500</div>
+                            <div class="text-xs text-gray-600">#6b7280</div>
+                        </div>
+                        <div class="token-item">
+                            <div class="color-token" style="background: #1f2937;"></div>
+                            <div class="text-sm font-medium">Text/Primary</div>
+                            <div class="text-xs text-gray-600">#1f2937</div>
+                        </div>
+                    </div>
+                    
+                    <div class="spacing-visual mt-6">
+                        <h5 class="font-bold text-gray-800 mb-3">Spacing Scale</h5>
+                        
+                        <div class="spacing-item">
+                            <div class="spacing-label">4px</div>
+                            <div class="spacing-bar" style="width: 20px;"></div>
+                            <div class="ml-4 text-sm text-gray-600">XS spacing</div>
+                        </div>
+                        
+                        <div class="spacing-item">
+                            <div class="spacing-label">8px</div>
+                            <div class="spacing-bar" style="width: 40px;"></div>
+                            <div class="ml-4 text-sm text-gray-600">S spacing</div>
+                        </div>
+                        
+                        <div class="spacing-item">
+                            <div class="spacing-label">16px</div>
+                            <div class="spacing-bar" style="width: 80px;"></div>
+                            <div class="ml-4 text-sm text-gray-600">M spacing</div>
+                        </div>
+                        
+                        <div class="spacing-item">
+                            <div class="spacing-label">24px</div>
+                            <div class="spacing-bar" style="width: 120px;"></div>
+                            <div class="ml-4 text-sm text-gray-600">L spacing</div>
+                        </div>
+                        
+                        <div class="spacing-item">
+                            <div class="spacing-label">32px</div>
+                            <div class="spacing-bar" style="width: 160px;"></div>
+                            <div class="ml-4 text-sm text-gray-600">XL spacing</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Design Token Implementation</h4>
+                    <table class="property-table">
+                        <thead>
+                            <tr>
+                                <th>Token Type</th>
+                                <th>Naming Convention</th>
+                                <th>Example</th>
+                                <th>Implementation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Color</td>
+                                <td>Semantic/Purpose/Weight</td>
+                                <td>Primary/500, Text/Primary</td>
+                                <td>CSS Custom Properties, Style Dictionary</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Typography</td>
+                                <td>Size/Purpose/Weight</td>
+                                <td>Heading/H1/Bold, Body/Medium/Regular</td>
+                                <td>Text Styles, CSS Classes</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Spacing</td>
+                                <td>Size/Scale</td>
+                                <td>Spacing/S, Spacing/M, Spacing/L</td>
+                                <td>Spacing Scale, Auto Layout</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Border</td>
+                                <td>Size/Type/Purpose</td>
+                                <td>Border/Thin/Primary, Radius/Medium</td>
+                                <td>Border Styles, CSS Variables</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create a Color System with Semantic Tokens</h4>
+                            <p class="text-gray-700">Define a color palette with primary, secondary, success, error, and warning colors. Create color styles in Figma using semantic naming conventions (Primary/500, Text/Primary, etc.).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Build a Typography Scale</h4>
+                            <p class="text-gray-700">Create a hierarchical typography system with headings (H1-H6), body text, caption, and other text styles. Define consistent font families, sizes, weights, and line heights.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Establish Spacing and Sizing Guidelines</h4>
+                            <p class="text-gray-700">Define a spacing scale based on 4px or 8px increments. Create consistent sizing tokens for common UI elements (buttons, inputs, icons).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Effect Styles</h4>
+                            <p class="text-gray-700">Define consistent shadow and elevation styles for different component states and depths. Include both subtle and prominent shadow variations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Test Token Implementation</h4>
+                            <p class="text-gray-700">Apply your design tokens to basic UI components to ensure they work well together. Test for accessibility, especially color contrast ratios.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Design System Organization Structure</h4>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-folder text-amber-500 mr-3"></i>
+                                <span class="font-medium">Design Tokens</span>
+                            </div>
+                            <div class="ml-8 space-y-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-palette text-purple-500 mr-2"></i>
+                                    <span>Color Styles</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-text-height text-green-500 mr-2"></i>
+                                    <span>Text Styles</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-border-all text-blue-500 mr-2"></i>
+                                    <span>Effect Styles</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center mt-4">
+                                <i class="fas fa-folder text-amber-500 mr-3"></i>
+                                <span class="font-medium">Foundation</span>
+                            </div>
+                            <div class="ml-8 space-y-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-th-large text-purple-500 mr-2"></i>
+                                    <span>Grid & Layout</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-icons text-green-500 mr-2"></i>
+                                    <span>Iconography</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-image text-blue-500 mr-2"></i>
+                                    <span>Illustrations</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center mt-4">
+                                <i class="fas fa-folder text-amber-500 mr-3"></i>
+                                <span class="font-medium">Components</span>
+                            </div>
+                            <div class="ml-8 space-y-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-square text-purple-500 mr-2"></i>
+                                    <span>Buttons</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-edit text-green-500 mr-2"></i>
+                                    <span>Forms</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-layer-group text-blue-500 mr-2"></i>
+                                    <span>Navigation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Build a Comprehensive Design Token System</h4>
+                <p class="text-gray-700 mb-4">Create a complete design token system with color, typography, spacing, and effect styles:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Define a color palette with 10+ semantic color tokens for primary, secondary, success, error, warning, and neutral colors.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Create a typography scale with 8+ text styles including headings, body text, captions, and labels.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Establish a spacing system based on 8px increments with 5+ spacing tokens.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Define effect styles for shadows, borders, and other visual effects.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Organize all tokens in a logical structure using clear naming conventions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Test your token system by applying it to sample UI components.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Document your token system with usage guidelines and examples.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand the importance of design tokens, be able to create semantic color systems, establish typography hierarchies, define consistent spacing scales, and organize all foundational elements into a cohesive design token system.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 14: Team Libraries & Publishing -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 14: Team Libraries & Publishing</h2>
+            <p class="text-gray-600 mb-6">Publish, manage, and maintain team libraries for scalable collaboration</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Library Publishing</h4>
+                        <p class="text-gray-700 mb-3">Sharing design systems with your team:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-share-alt text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Publish Changes:</strong> Make library updates available to users</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bell text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Update Notifications:</strong> Team members see available updates</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sync text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Update Flow:</strong> Review and apply library changes</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-history text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Version History:</strong> Track changes and revert if needed</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Version Management</h4>
+                        <p class="text-gray-700 mb-3">Controlling library evolution:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-code-branch text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Version Control:</strong> Track library versions and changes</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-undo text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Revert Changes:</strong> Roll back to previous versions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sticky-note text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Release Notes:</strong> Document changes in each version</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tags text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Semantic Versioning:</strong> Use MAJOR.MINOR.PATCH format</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Library Organization</h4>
+                        <p class="text-gray-700 mb-3">Structuring libraries for team adoption:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-sitemap text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Logical Structure:</strong> Organize components by function</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-search text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Discoverability:</strong> Clear naming for easy finding</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-toggle-on text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Enable/Disable:</strong> Control which libraries are active</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-users text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Team Permissions:</strong> Control who can publish changes</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="library-visual">
+                    <h4 class="font-bold text-gray-800 mb-3">Library Publishing Workflow</h4>
+                    
+                    <div class="flow-diagram">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 mb-2">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="text-sm font-medium">Make Changes</div>
+                                <div class="text-xs text-gray-600">Update components & styles</div>
+                            </div>
+                            
+                            <div class="flex-1 border-t-2 border-dashed border-gray-300 mx-4"></div>
+                            
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mb-2">
+                                    <i class="fas fa-share-alt"></i>
+                                </div>
+                                <div class="text-sm font-medium">Publish</div>
+                                <div class="text-xs text-gray-600">Share changes with team</div>
+                            </div>
+                            
+                            <div class="flex-1 border-t-2 border-dashed border-gray-300 mx-4"></div>
+                            
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-green-600 mb-2">
+                                    <i class="fas fa-bell"></i>
+                                </div>
+                                <div class="text-sm font-medium">Notify</div>
+                                <div class="text-xs text-gray-600">Team sees updates available</div>
+                            </div>
+                            
+                            <div class="flex-1 border-t-2 border-dashed border-gray-300 mx-4"></div>
+                            
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 mb-2">
+                                    <i class="fas fa-sync"></i>
+                                </div>
+                                <div class="text-sm font-medium">Update</div>
+                                <div class="text-xs text-gray-600">Team applies changes</div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center text-sm text-gray-600">
+                            This workflow ensures controlled, predictable updates to the design system
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h5 class="font-bold text-gray-800 mb-3">Version History Example</h5>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3 bg-white rounded border">
+                                    <div>
+                                        <div class="font-medium">v1.2.0</div>
+                                        <div class="text-sm text-gray-600">Added new Date Picker component</div>
+                                    </div>
+                                    <div class="text-sm text-gray-500">2 days ago</div>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-3 bg-white rounded border">
+                                    <div>
+                                        <div class="font-medium">v1.1.3</div>
+                                        <div class="text-sm text-gray-600">Fixed button hover states</div>
+                                    </div>
+                                    <div class="text-sm text-gray-500">1 week ago</div>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-3 bg-white rounded border">
+                                    <div>
+                                        <div class="font-medium">v1.1.0</div>
+                                        <div class="text-sm text-gray-600">Added Form components</div>
+                                    </div>
+                                    <div class="text-sm text-gray-500">3 weeks ago</div>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-3 bg-white rounded border">
+                                    <div>
+                                        <div class="font-medium">v1.0.0</div>
+                                        <div class="text-sm text-gray-600">Initial design system release</div>
+                                    </div>
+                                    <div class="text-sm text-gray-500">2 months ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Publish a Component Library</h4>
+                            <p class="text-gray-700">Create a library file with design tokens and basic components. Use the "Publish" button to make it available to your team. Set up proper permissions and organization.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Manage Library Updates and Versioning</h4>
+                            <p class="text-gray-700">Make changes to your published library and publish a new version. Practice writing descriptive release notes and using semantic versioning (MAJOR.MINOR.PATCH).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Organize Libraries for Team Adoption</h4>
+                            <p class="text-gray-700">Structure your library with clear page organization, logical component grouping, and descriptive names. Test discoverability by having others find specific components.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Practice Update Workflows</h4>
+                            <p class="text-gray-700">Simulate the team member experience by enabling your library in another file, making updates to the library, and then applying those updates in the team file.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Explore Version History</h4>
+                            <p class="text-gray-700">Use Figma's version history to review past versions of your library, understand what changed, and practice reverting to previous versions if needed.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Library Publishing Checklist</h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                            <h5 class="font-bold text-green-800 mb-2">Before Publishing</h5>
+                            <ul class="text-green-700 text-sm space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Test all components and variants</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Verify naming conventions are consistent</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Check for proper organization</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Ensure documentation is complete</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                            <h5 class="font-bold text-blue-800 mb-2">When Publishing</h5>
+                            <ul class="text-blue-700 text-sm space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Write clear release notes</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Use semantic versioning</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Notify team of breaking changes</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Share update instructions if needed</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Create and Publish a Design System Library</h4>
+                <p class="text-gray-700 mb-4">Build a complete design system library with color styles, text styles, and core components, then publish it and practice update management:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Create a new Figma file for your design system library.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Add color styles, text styles, and effect styles using your design tokens.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Build 5+ core components (buttons, inputs, cards, etc.) using your design tokens.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Organize all elements with clear page structure and naming.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Publish the library as version 1.0.0 with descriptive release notes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Make updates to components and publish a new version (1.1.0).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Practice the update workflow in a separate design file.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand how to create and publish team libraries, manage version updates, write effective release notes, organize libraries for team adoption, and handle the complete library publishing workflow.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 15: Documentation & Governance -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 15: Documentation & Governance</h2>
+            <p class="text-gray-600 mb-6">Establish documentation practices and governance models for sustainable design systems</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Component Documentation</h4>
+                        <p class="text-gray-700 mb-3">Creating comprehensive component guides:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-book text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Usage Guidelines:</strong> When and how to use each component</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-puzzle-piece text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Anatomy:</strong> Breakdown of component parts and structure</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sliders-h text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Properties:</strong> Available variants and customization options</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-ban text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Do's & Don'ts:</strong> Common mistakes and best practices</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Usage Guidelines</h4>
+                        <p class="text-gray-700 mb-3">Providing practical implementation guidance:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Best Practices:</strong> Recommended implementation patterns</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-mobile-alt text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Responsive Behavior:</strong> How components adapt to screen sizes</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-universal-access text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Accessibility:</strong> Accessibility requirements and testing</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-code text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Developer Handoff:</strong> Implementation notes for developers</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Governance Models</h4>
+                        <p class="text-gray-700 mb-3">Managing design system evolution:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-users text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Contribution Models:</strong> How team members can contribute</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tasks text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Review Processes:</strong> How changes are reviewed and approved</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-calendar-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Release Cycles:</strong> Regular update schedules and processes</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-life-ring text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Support Models:</strong> How users get help and report issues</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="doc-section">
+                    <h4 class="font-bold text-gray-800 mb-3">Component Documentation Example</h4>
+                    
+                    <div class="bg-white p-6 rounded-lg border">
+                        <div class="flex items-start mb-6">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mr-4">
+                                <i class="fas fa-square"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-xl font-bold">Button Component</h5>
+                                <p class="text-gray-600">Interactive elements that trigger actions or events</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <h6 class="font-bold text-gray-800 mb-3">Variants</h6>
+                                <div class="space-y-2">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-blue-500 rounded mr-2"></div>
+                                        <span>Primary</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-white border border-gray-300 rounded mr-2"></div>
+                                        <span>Secondary</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-transparent border border-gray-300 rounded mr-2"></div>
+                                        <span>Tertiary</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h6 class="font-bold text-gray-800 mb-3">Sizes</h6>
+                                <div class="space-y-2">
+                                    <div class="flex items-center">
+                                        <div class="w-20 h-8 bg-blue-100 rounded mr-2"></div>
+                                        <span>Small</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-24 h-10 bg-blue-100 rounded mr-2"></div>
+                                        <span>Medium</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-28 h-12 bg-blue-100 rounded mr-2"></div>
+                                        <span>Large</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h6 class="font-bold text-gray-800 mb-3">Usage Guidelines</h6>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-green-50 p-3 rounded border border-green-200">
+                                    <div class="font-medium text-green-800 mb-1">Do</div>
+                                    <ul class="text-green-700 text-sm space-y-1">
+                                        <li>Use for primary actions</li>
+                                        <li>Maintain consistent sizing</li>
+                                        <li>Ensure sufficient contrast</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-red-50 p-3 rounded border border-red-200">
+                                    <div class="font-medium text-red-800 mb-1">Don't</div>
+                                    <ul class="text-red-700 text-sm space-y-1">
+                                        <li>Use for navigation</li>
+                                        <li>Override core styles</li>
+                                        <li>Use multiple primary buttons</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h6 class="font-bold text-gray-800 mb-3">Accessibility</h6>
+                            <ul class="text-gray-700 text-sm space-y-1">
+                                <li>Ensure color contrast ratio of at least 4.5:1</li>
+                                <li>Include focus states for keyboard navigation</li>
+                                <li>Use descriptive labels for screen readers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Design System Governance Models</h4>
+                    <table class="property-table">
+                        <thead>
+                            <tr>
+                                <th>Governance Model</th>
+                                <th>Team Structure</th>
+                                <th>Best For</th>
+                                <th>Considerations</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Centralized</td>
+                                <td>Dedicated design system team</td>
+                                <td>Large organizations, strict consistency</td>
+                                <td>Slower updates, controlled changes</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Federated</td>
+                                <td>Core team + product contributors</td>
+                                <td>Medium organizations, balance of speed/consistency</td>
+                                <td>Requires clear contribution guidelines</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Distributed</td>
+                                <td>Community-driven with lightweight oversight</td>
+                                <td>Small teams, startups, rapid iteration</td>
+                                <td>Risk of inconsistency, requires strong culture</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Hybrid</td>
+                                <td>Combination of models</td>
+                                <td>Evolving organizations, specific needs</td>
+                                <td>Complex to manage, flexible approach</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Component Documentation Pages</h4>
+                            <p class="text-gray-700">Select 3-5 key components from your design system and create comprehensive documentation pages with usage guidelines, variants, properties, and examples.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Design Usage Guidelines with Examples</h4>
+                            <p class="text-gray-700">Create visual examples showing correct and incorrect usage of components. Include accessibility considerations and implementation notes for developers.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Set Up Contribution Workflows</h4>
+                            <p class="text-gray-700">Define a process for team members to request new components, report issues, or suggest improvements. Create templates for contribution requests.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Establish Review Processes</h4>
+                            <p class="text-gray-700">Design a review workflow for new components and changes, including design review, accessibility review, and technical feasibility assessment.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Support Resources</h4>
+                            <p class="text-gray-700">Develop resources to help team members use the design system effectively, including getting started guides, FAQ sections, and troubleshooting tips.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Documentation Structure Template</h4>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-home text-blue-500 mr-3"></i>
+                                <span class="font-medium">Overview</span>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <i class="fas fa-palette text-purple-500 mr-3"></i>
+                                <span class="font-medium">Design Tokens</span>
+                            </div>
+                            <div class="ml-8 space-y-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-tint text-purple-500 mr-2"></i>
+                                    <span>Colors</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-text-height text-green-500 mr-2"></i>
+                                    <span>Typography</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-arrows-alt-h text-blue-500 mr-2"></i>
+                                    <span>Spacing</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <i class="fas fa-cube text-amber-500 mr-3"></i>
+                                <span class="font-medium">Components</span>
+                            </div>
+                            <div class="ml-8 space-y-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-square text-purple-500 mr-2"></i>
+                                    <span>Buttons</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-edit text-green-500 mr-2"></i>
+                                    <span>Forms</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-layer-group text-blue-500 mr-2"></i>
+                                    <span>Navigation</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <i class="fas fa-book text-red-500 mr-3"></i>
+                                <span class="font-medium">Guidelines</span>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <i class="fas fa-tools text-gray-500 mr-3"></i>
+                                <span class="font-medium">Resources</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Document a Complete Component</h4>
+                <p class="text-gray-700 mb-4">Select a complex component from your design system and create comprehensive documentation with usage guidelines and governance processes:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Choose a component with multiple variants and use cases (e.g., Data Table, Card, or Navigation).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Document the component anatomy, breaking down all elements and their purposes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Create visual examples showing correct and incorrect usage patterns.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Define all available properties, variants, and customization options.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Include accessibility requirements and implementation notes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Design a contribution process for suggesting improvements to the component.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Create a review checklist for evaluating changes to the component.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand how to create comprehensive component documentation, establish clear usage guidelines, design effective governance processes, and create resources that help team members use and contribute to the design system effectively.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Week 5 Project -->
+        <div class="project-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Week 5 Project: Complete Design System</h2>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Project Brief</h3>
+                <p class="text-gray-700 mb-4">
+                    Build a comprehensive design system with design tokens, component library, documentation, and publish it as a team library with version management.
+                </p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Design Tokens Foundation</h4>
+                            <p class="text-gray-700">Create a complete set of design tokens including color styles with semantic naming, typography scale, spacing system, and effect styles. Ensure all tokens follow consistent naming conventions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Component Library</h4>
+                            <p class="text-gray-700">Build 10+ core components using your design tokens. Include variants for different states, sizes, and types. Ensure components are built with proper Auto Layout and constraints.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Documentation</h4>
+                            <p class="text-gray-700">Create comprehensive documentation for your design system including overview, design tokens explanation, component usage guidelines, and best practices.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Library Publishing</h4>
+                            <p class="text-gray-700">Publish your design system as a team library. Set up proper organization, permissions, and version management. Write descriptive release notes for the initial version.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Governance Setup</h4>
+                            <p class="text-gray-700">Establish contribution guidelines, review processes, and support resources. Create templates for component requests and issue reporting.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Testing and Refinement</h4>
+                            <p class="text-gray-700">Test your design system by using it to create sample interfaces. Identify any gaps or inconsistencies and refine your system accordingly.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 mt-6">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Design Tokens</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Team Libraries</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Documentation</span>
+                    <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">Governance</span>
+                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Version Management</span>
+                </div>
+                
+                <div class="flex justify-between items-center mt-6">
+                    <span class="text-sm text-gray-600">Estimated time: 8 hours</span>
+                </div>
+            </div>
+            
+            <div class="tip-box mt-6">
+                <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-lightbulb mr-2"></i> Project Tips</h4>
+                <p class="text-gray-700">Focus on creating a scalable, well-documented system that would be easy for other designers to adopt. Pay attention to naming conventions, organization, and clarity of documentation. Think about how your system would evolve over time and build in flexibility for future updates. Consider both the designer experience (using the system) and the developer experience (implementing the system).</p>
+            </div>
+        </div>
+        
+        <!-- Learning Outcomes -->
+        <div class="learning-outcome">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">By the end of Week 5, you'll be able to:</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Create comprehensive design systems with design tokens, establishing semantic color systems, typography hierarchies, and consistent spacing scales</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Publish and maintain team libraries with version control, managing updates, release notes, and change notifications effectively</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Document components with comprehensive usage guidelines, examples, accessibility considerations, and implementation notes</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Establish governance models for design system maintenance, including contribution processes, review workflows, and support resources</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
+                <h4 class="font-bold text-green-800 mb-2"><i class="fas fa-graduation-cap mr-2"></i> Week 5 Completion</h4>
+                <p class="text-green-700">Congratulations! You've completed Week 5 of Figma Mastery. You now have advanced skills in creating, publishing, and maintaining comprehensive design systems. These skills are essential for working in professional design teams, ensuring consistency across products, and scaling design operations effectively. You're now equipped to build design systems that empower teams and improve collaboration between designers and developers.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity to skill badges
+        document.querySelectorAll('.skill-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                const skillName = this.textContent.trim();
+                alert(`You've selected: ${skillName}. This skill will be developed throughout Week 5.`);
+            });
+        });
+        
+        // Simple progress tracking
+        let completedLessons = 0;
+        const totalLessons = 3;
+        
+        document.querySelectorAll('.lesson-card').forEach(lesson => {
+            lesson.addEventListener('click', function() {
+                if (!this.classList.contains('completed')) {
+                    this.classList.add('completed');
+                    completedLessons++;
+                    
+                    if (completedLessons === totalLessons) {
+                        alert('Congratulations! You have completed all lessons for Week 5. You can now proceed to the Week 5 Project.');
+                    } else {
+                        alert(`Lesson marked as completed! Progress: ${completedLessons}/${totalLessons} lessons completed.`);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

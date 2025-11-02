@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figma Mastery | Complete Course</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --future: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --gradient: linear-gradient(135deg, #a259ff 0%, #f24e1e 50%, #1abe84 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #f5f3ff 50%, #fef7ed 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .course-hero {
+            background: var(--gradient);
+            color: white;
+            border-radius: 24px;
+            padding: 80px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(162, 89, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .week-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .week-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .lesson-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .progress-tracker {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .progress-bar {
+            background: #e5e7eb;
+            border-radius: 10px;
+            height: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: var(--gradient);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tool-tip {
+            background: #fef7ed;
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .exercise-box {
+            background: #f0fdf4;
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .week-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(162, 89, 255, 0.4);
+            margin: 10px;
+        }
+        
+        .lesson-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .lesson-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+        }
+        
+        .lesson-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .lesson-list li i {
+            color: var(--primary);
+            margin-right: 12px;
+        }
+        
+        .completed {
+            color: var(--secondary);
+        }
+        
+        .interactive-demo {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .demo-container {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(162, 89, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(162, 89, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(162, 89, 255, 0);
+            }
+        }
+        
+        .course-outcome {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .outcome-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        
+        .outcome-item i {
+            color: var(--secondary);
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+        
+        .tool-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        
+        .tool-feature-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .week-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .nav-button {
+            display: flex;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+        
+        .nav-button.disabled {
+            background: #e5e7eb;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        .nav-button.disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .course-nav {
+            position: sticky;
+            top: 20px;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-item:hover {
+            background: #f0f9ff;
+            color: var(--primary);
+        }
+        
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-item i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .course-hero {
+                padding: 40px 20px;
+            }
+            
+            .week-card {
+                padding: 24px;
+            }
+            
+            .course-nav {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <a href="../Tools_Certification.html#Figma" class="home-icon">
+    <i class="fas fa-home text-xl text-white"></i>
+</a>
+
+<style>
+    /* Home Button */
+    .home-icon {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 100;
+        background: var(--gradient);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+    }
+    
+    .home-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        background: var(--gradient-dark);
+    }
+</style>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Course Hero Section -->
+        <div class="course-hero">
+            <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-white bg-opacity-20 text-white text-3xl mb-6">
+                <i class="fab fa-figma"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Figma Mastery</h1>
+            <p class="text-xl max-w-3xl mx-auto mb-6 opacity-90">
+                Master advanced Figma techniques used by top designers at leading tech companies
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <span class="skill-badge"><i class="fas fa-clock mr-2"></i> 6 Weeks</span>
+                <span class="skill-badge"><i class="fas fa-signal mr-2"></i> Advanced Level</span>
+                <span class="skill-badge"><i class="fas fa-certificate mr-2"></i> Industry Certificate</span>
+                <span class="skill-badge"><i class="fas fa-users mr-2"></i> Mentorship Included</span>
+            </div>
+        </div>
+        
+        <!-- Course Navigation -->
+        <div class="course-nav" id="Nav">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Course Navigation</h3>
+            <div class="nav-item active" data-target="overview">
+                <i class="fas fa-info-circle"></i>
+                <span>Course Overview</span>
+            </div>
+            <a href="./Week 1 Foundations.HTML">
+            <div class="nav-item" data-target="week1">
+                <i class="fas fa-play-circle"></i>
+                <span>Week 1: Foundations</span>
+            </div>
+            </a>
+            <a href="./Week 2 Components.HTML">
+            <div class="nav-item" data-target="week2">
+                <i class="fas fa-cube"></i>
+                <span>Week 2: Components</span>
+            </div>
+            </a>
+            <a href="./Week 3 Auto Layout.HTML">
+            <div class="nav-item" data-target="week3">
+                <i class="fas fa-layer-group"></i>
+                <span>Week 3: Auto Layout</span>
+            </div>
+            </a>
+            <a href="./Week 4 Interactive Prototyping.HTML">
+            <div class="nav-item" data-target="week4">
+                <i class="fas fa-bolt"></i>
+                <span>Week 4: Prototyping</span>
+            </div>
+            </a>
+            <a href="./Week 5 Design Systems.HTML">
+            <div class="nav-item" data-target="week5">
+                <i class="fas fa-book"></i>
+                <span>Week 5: Design Systems</span>
+            </div>
+            </a>
+            <a href="./Week 6 Advanced Workflows.HTML">
+            <div class="nav-item" data-target="week6">
+                <i class="fas fa-plug"></i>
+                <span>Week 6: Workflows</span>
+            </div>
+            </a>
+            <a href="./Final Capstone Project.HTML">
+            <div class="nav-item" data-target="capstone">
+                <i class="fas fa-trophy"></i>
+                <span>Capstone Project</span>
+            </div>
+            </a>
+            <div class="nav-item" data-target="resources">
+                <i class="fas fa-download"></i>
+                <span>Resources</span>
+            </div>
+        </div>
+        
+        <!-- Course Overview Section -->
+        <div class="week-card" id="overview">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Course Overview</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">What You'll Master</h3>
+                    <ul class="lesson-list">
+                        <li><i class="fas fa-check-circle"></i> Advanced component systems with variants and properties</li>
+                        <li><i class="fas fa-check-circle"></i> Interactive prototyping with complex animations</li>
+                        <li><i class="fas fa-check-circle"></i> Auto layout mastery for responsive designs</li>
+                        <li><i class="fas fa-check-circle"></i> Team libraries and design system management</li>
+                        <li><i class="fas fa-check-circle"></i> Plugins and automation for workflow optimization</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Real-World Projects</h3>
+                    <ul class="lesson-list">
+                        <li><i class="fas fa-rocket"></i> Build a complete design system from scratch</li>
+                        <li><i class="fas fa-rocket"></i> Create interactive prototypes for mobile and web apps</li>
+                        <li><i class="fas fa-rocket"></i> Design and prototype a responsive e-commerce platform</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tool-tip">
+                <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-lightbulb mr-2"></i> Pro Tip</h4>
+                <p class="text-gray-700">This course is designed for designers who already have basic Figma knowledge. If you're completely new to Figma, we recommend taking our "Figma Fundamentals" course first.</p>
+            </div>
+        </div>
+        
+        <!-- Progress Tracker -->
+        <div class="progress-tracker">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Your Learning Progress</h2>
+            
+            <div class="flex justify-between mb-2">
+                <span class="text-gray-700">Course Progress</span>
+                <span class="text-gray-700" id="progress-percent">100%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 100%"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-4 mt-8">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-800">6</div>
+                    <div class="text-gray-600">Weeks</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-800">42</div>
+                    <div class="text-gray-600">Lessons</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-800">15</div>
+                    <div class="text-gray-600">Projects</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-800">12</div>
+                    <div class="text-gray-600">Hours</div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <!-- Week 1: Foundations & Interface Mastery -->
+        <div class="week-card" id="week1">
+            <div class="week-badge">Week 1</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Foundations & Interface Mastery</h2>
+            <p class="text-gray-600 mb-6">Deep dive into Figma's interface, tools, and fundamental concepts</p>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 1: Figma Workspace Deep Dive</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Understanding the Figma interface</li>
+                            <li>Layers panel and organization</li>
+                            <li>Toolbar and design tools</li>
+                            <li>Properties panel customization</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Customize your workspace</li>
+                            <li>Create and organize frames</li>
+                            <li>Master keyboard shortcuts</li>
+                            <li>Set up design preferences</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Resources</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Figma interface cheat sheet</li>
+                            <li>Keyboard shortcuts PDF</li>
+                            <li>Workspace setup guide</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h5 class="font-bold text-gray-800 mb-2"><i class="fas fa-tasks mr-2"></i> Practice Exercise</h5>
+                    <p class="text-gray-700 mb-3">Recreate a simple mobile app screen using basic shapes and tools. Focus on proper layer organization and workspace setup.</p>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 2: Frames, Groups & Constraints</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Frames vs Groups - when to use each</li>
+                            <li>Understanding constraints</li>
+                            <li>Responsive design principles</li>
+                            <li>Grids and layout guides</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create responsive layouts with constraints</li>
+                            <li>Set up grid systems for consistency</li>
+                            <li>Practice frame organization techniques</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Skills Assessment</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Layout recreation challenge</li>
+                            <li>Constraint implementation test</li>
+                            <li>Grid system setup exercise</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 3: Vector Editing & Boolean Operations</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Vector networks vs traditional paths</li>
+                            <li>Boolean operations (Union, Subtract, Intersect, Exclude)</li>
+                            <li>Pen tool mastery</li>
+                            <li>Shape manipulation techniques</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create custom icons using boolean operations</li>
+                            <li>Master the pen tool with tracing exercises</li>
+                            <li>Design complex shapes from basic forms</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h5 class="font-bold text-gray-800 mb-2"><i class="fas fa-tasks mr-2"></i> Practice Exercise</h5>
+                    <p class="text-gray-700 mb-3">Create a set of 5 custom icons using only basic shapes and boolean operations. Focus on clean, scalable vector design.</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Week 1 Project: Business Card Design</h3>
+                <p class="text-gray-700 mb-4">Design a professional business card that demonstrates your understanding of frames, vector editing, and layout principles.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Frames</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Vector Editing</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Layout</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-600">Estimated time: 2 hours</span>
+                </div>
+            </div>
+            
+            <div class="course-outcome">
+                <h4 class="font-bold text-gray-800 mb-4">By the end of Week 1, you'll be able to:</h4>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Navigate Figma's interface efficiently using keyboard shortcuts</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Create organized design files with proper layer structure</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Design responsive layouts using frames and constraints</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Create custom vector graphics using boolean operations</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Navigation -->
+        <div class="course-nav">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Course Navigation</h3>
+            <div class="nav-item active" data-target="overview">
+                <i class="fas fa-info-circle"></i>
+                <span>Course Overview</span>
+            </div>
+            <a href="./Week 1 Foundations.HTML">
+            <div class="nav-item" data-target="week1">
+                <i class="fas fa-play-circle"></i>
+                <span>Week 1: Foundations</span>
+            </div>
+            </a>
+            <a href="./Week 2 Components.HTML">
+            <div class="nav-item" data-target="week2">
+                <i class="fas fa-cube"></i>
+                <span>Week 2: Components</span>
+            </div>
+            </a>
+            <a href="./Week 3 Auto Layout.HTML">
+            <div class="nav-item" data-target="week3">
+                <i class="fas fa-layer-group"></i>
+                <span>Week 3: Auto Layout</span>
+            </div>
+            </a>
+            <a href="./Week 4 Interactive Prototyping.HTML">
+            <div class="nav-item" data-target="week4">
+                <i class="fas fa-bolt"></i>
+                <span>Week 4: Prototyping</span>
+            </div>
+            </a>
+            <a href="./Week 5 Design Systems.HTML">
+            <div class="nav-item" data-target="week5">
+                <i class="fas fa-book"></i>
+                <span>Week 5: Design Systems</span>
+            </div>
+            </a>
+            <a href="./Week 6 Advanced Workflows.HTML">
+            <div class="nav-item" data-target="week6">
+                <i class="fas fa-plug"></i>
+                <span>Week 6: Workflows</span>
+            </div>
+            </a>
+            <a href="./Final Capstone Project.HTML">
+            <div class="nav-item" data-target="capstone">
+                <i class="fas fa-trophy"></i>
+                <span>Capstone Project</span>
+            </div>
+            </a>
+            <div class="nav-item" data-target="resources">
+                <i class="fas fa-download"></i>
+                <span>Resources</span>
+            </div>
+        </div>
+
+        
+        <!-- Week 2: Components & Variants Mastery -->
+        <div class="week-card" id="week2">
+            <div class="week-badge">Week 2</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Components & Variants Mastery</h2>
+            <p class="text-gray-600 mb-6">Learn to create reusable components with variants and properties for scalable design systems</p>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 4: Component Fundamentals</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Understanding components and instances</li>
+                            <li>Main component vs instance relationships</li>
+                            <li>Overrides and detaching instances</li>
+                            <li>Component organization best practices</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create basic button components</li>
+                            <li>Practice instance overrides</li>
+                            <li>Organize components in pages</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 5: Variants & Component Properties</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Variant groups and their structure</li>
+                            <li>Component properties (Boolean, Text, Instance Swap)</li>
+                            <li>Organizing variants logically</li>
+                            <li>Naming conventions for variants</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create a button system with multiple states</li>
+                            <li>Build a form field component with variants</li>
+                            <li>Implement instance swap properties</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h5 class="font-bold text-gray-800 mb-2"><i class="fas fa-tasks mr-2"></i> Practice Exercise</h5>
+                    <p class="text-gray-700 mb-3">Create a comprehensive button component system with primary, secondary, and tertiary variants in default, hover, active, and disabled states.</p>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 6: Nested Components & Complex Structures</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Building complex components from simpler ones</li>
+                            <li>Pass-through properties in nested components</li>
+                            <li>Slot-based component architecture</li>
+                            <li>Best practices for component nesting</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create a card component with nested elements</li>
+                            <li>Build a navigation bar with slot-based items</li>
+                            <li>Design a modal component with flexible content areas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Week 2 Project: UI Component Library</h3>
+                <p class="text-gray-700 mb-4">Build a comprehensive UI component library with buttons, form elements, cards, and navigation components using variants and properties.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Components</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Variants</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Properties</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-600">Estimated time: 4 hours</span>
+                </div>
+            </div>
+            
+            <div class="course-outcome">
+                <h4 class="font-bold text-gray-800 mb-4">By the end of Week 2, you'll be able to:</h4>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Create reusable components with proper instance relationships</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Build complex variant systems for component states and types</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Implement component properties for flexible design systems</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Design nested component structures for complex UI elements</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Navigation -->
+        <div class="course-nav">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Course Navigation</h3>
+            <div class="nav-item active" data-target="overview">
+                <i class="fas fa-info-circle"></i>
+                <span>Course Overview</span>
+            </div>
+            <a href="./Week 1 Foundations.HTML">
+            <div class="nav-item" data-target="week1">
+                <i class="fas fa-play-circle"></i>
+                <span>Week 1: Foundations</span>
+            </div>
+            </a>
+            <a href="./Week 2 Components.HTML">
+            <div class="nav-item" data-target="week2">
+                <i class="fas fa-cube"></i>
+                <span>Week 2: Components</span>
+            </div>
+            </a>
+            <a href="./Week 3 Auto Layout.HTML">
+            <div class="nav-item" data-target="week3">
+                <i class="fas fa-layer-group"></i>
+                <span>Week 3: Auto Layout</span>
+            </div>
+            </a>
+            <a href="./Week 4 Interactive Prototyping.HTML">
+            <div class="nav-item" data-target="week4">
+                <i class="fas fa-bolt"></i>
+                <span>Week 4: Prototyping</span>
+            </div>
+            </a>
+            <a href="./Week 5 Design Systems.HTML">
+            <div class="nav-item" data-target="week5">
+                <i class="fas fa-book"></i>
+                <span>Week 5: Design Systems</span>
+            </div>
+            </a>
+            <a href="./Week 6 Advanced Workflows.HTML">
+            <div class="nav-item" data-target="week6">
+                <i class="fas fa-plug"></i>
+                <span>Week 6: Workflows</span>
+            </div>
+            </a>
+            <a href="./Final Capstone Project.HTML">
+            <div class="nav-item" data-target="capstone">
+                <i class="fas fa-trophy"></i>
+                <span>Capstone Project</span>
+            </div>
+            </a>
+            <div class="nav-item" data-target="resources">
+                <i class="fas fa-download"></i>
+                <span>Resources</span>
+            </div>
+        </div>
+
+        
+        <!-- Week 3: Auto Layout & Responsive Design -->
+        <div class="week-card" id="week3">
+            <div class="week-badge">Week 3</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Auto Layout & Responsive Design</h2>
+            <p class="text-gray-600 mb-6">Master Auto Layout for creating responsive, adaptive designs that work across multiple screen sizes</p>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 7: Auto Layout Fundamentals</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Direction (Horizontal/Vertical)</li>
+                            <li>Alignment and distribution</li>
+                            <li>Padding and spacing</li>
+                            <li>Resizing options (Hug, Fill)</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create simple lists with Auto Layout</li>
+                            <li>Build navigation bars</li>
+                            <li>Design card layouts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 8: Advanced Auto Layout Techniques</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Nested Auto Layouts</li>
+                            <li>Absolute positioning within Auto Layout</li>
+                            <li>Min/Max width and height constraints</li>
+                            <li>Responsive resizing behavior</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create complex card components</li>
+                            <li>Build responsive navigation menus</li>
+                            <li>Design adaptive form layouts</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h5 class="font-bold text-gray-800 mb-2"><i class="fas fa-tasks mr-2"></i> Practice Exercise</h5>
+                    <p class="text-gray-700 mb-3">Create a product card component that adapts to different content lengths and screen sizes using nested Auto Layout and min/max constraints.</p>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 9: Responsive Design Systems</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Breakpoint-based design</li>
+                            <li>Mobile-first vs desktop-first approaches</li>
+                            <li>Adaptive component design</li>
+                            <li>Testing across screen sizes</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create a responsive website layout</li>
+                            <li>Design adaptive components for different breakpoints</li>
+                            <li>Build a mobile-to-desktop design system</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Week 3 Project: Responsive Dashboard</h3>
+                <p class="text-gray-700 mb-4">Design a responsive admin dashboard that works seamlessly on mobile, tablet, and desktop screens using advanced Auto Layout techniques.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Auto Layout</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Responsive Design</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Breakpoints</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-600">Estimated time: 5 hours</span>
+                </div>
+            </div>
+            
+            <div class="course-outcome">
+                <h4 class="font-bold text-gray-800 mb-4">By the end of Week 3, you'll be able to:</h4>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Implement Auto Layout for consistent spacing and alignment</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Create complex nested Auto Layout structures</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Design responsive components that adapt to different content</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Build complete responsive design systems with breakpoints</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Navigation -->
+        <div class="course-nav">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Course Navigation</h3>
+            <div class="nav-item active" data-target="overview">
+                <i class="fas fa-info-circle"></i>
+                <span>Course Overview</span>
+            </div>
+            <a href="./Week 1 Foundations.HTML">
+            <div class="nav-item" data-target="week1">
+                <i class="fas fa-play-circle"></i>
+                <span>Week 1: Foundations</span>
+            </div>
+            </a>
+            <a href="./Week 2 Components.HTML">
+            <div class="nav-item" data-target="week2">
+                <i class="fas fa-cube"></i>
+                <span>Week 2: Components</span>
+            </div>
+            </a>
+            <a href="./Week 3 Auto Layout.HTML">
+            <div class="nav-item" data-target="week3">
+                <i class="fas fa-layer-group"></i>
+                <span>Week 3: Auto Layout</span>
+            </div>
+            </a>
+            <a href="./Week 4 Interactive Prototyping.HTML">
+            <div class="nav-item" data-target="week4">
+                <i class="fas fa-bolt"></i>
+                <span>Week 4: Prototyping</span>
+            </div>
+            </a>
+            <a href="./Week 5 Design Systems.HTML">
+            <div class="nav-item" data-target="week5">
+                <i class="fas fa-book"></i>
+                <span>Week 5: Design Systems</span>
+            </div>
+            </a>
+            <a href="./Week 6 Advanced Workflows.HTML">
+            <div class="nav-item" data-target="week6">
+                <i class="fas fa-plug"></i>
+                <span>Week 6: Workflows</span>
+            </div>
+            </a>
+            <a href="./Final Capstone Project.HTML">
+            <div class="nav-item" data-target="capstone">
+                <i class="fas fa-trophy"></i>
+                <span>Capstone Project</span>
+            </div>
+            </a>
+            <div class="nav-item" data-target="resources">
+                <i class="fas fa-download"></i>
+                <span>Resources</span>
+            </div>
+        </div>
+
+        
+        <!-- Week 4: Interactive Prototyping & Animations -->
+        <div class="week-card" id="week4">
+            <div class="week-badge">Week 4</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Interactive Prototyping & Animations</h2>
+            <p class="text-gray-600 mb-6">Create sophisticated prototypes with complex interactions, animations, and micro-interactions</p>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 10: Prototyping Fundamentals</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Connecting frames with interactions</li>
+                            <li>Trigger types (Tap, Drag, Hover, etc.)</li>
+                            <li>Action types (Navigate to, Open overlay, etc.)</li>
+                            <li>Animation types and easing curves</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create simple screen transitions</li>
+                            <li>Build a basic app navigation flow</li>
+                            <li>Add hover states to interactive elements</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 11: Smart Animate & Micro-Interactions</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Smart Animate principles</li>
+                            <li>Matching layer names for smooth transitions</li>
+                            <li>Micro-interaction design patterns</li>
+                            <li>Timing and easing for natural motion</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create expanding card animations</li>
+                            <li>Build loading states and transitions</li>
+                            <li>Design interactive form feedback</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h5 class="font-bold text-gray-800 mb-2"><i class="fas fa-tasks mr-2"></i> Practice Exercise</h5>
+                    <p class="text-gray-700 mb-3">Create a product detail page with Smart Animate transitions between product images, an expanding description section, and interactive size/color selection.</p>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 12: Interactive Components & Complex Flows</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Interactive component variants</li>
+                            <li>Prototyping within components</li>
+                            <li>Complex user flow mapping</li>
+                            <li>Overlay interactions and navigation</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create interactive form components</li>
+                            <li>Build a multi-step onboarding flow</li>
+                            <li>Design modal and overlay interactions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Week 4 Project: Mobile App Prototype</h3>
+                <p class="text-gray-700 mb-4">Create a fully interactive prototype of a mobile app with complex animations, micro-interactions, and a complete user flow from onboarding to core functionality.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Smart Animate</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Interactive Components</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">User Flows</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-600">Estimated time: 6 hours</span>
+                </div>
+            </div>
+            
+            <div class="course-outcome">
+                <h4 class="font-bold text-gray-800 mb-4">By the end of Week 4, you'll be able to:</h4>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Create complex interactive prototypes with multiple user flows</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Implement Smart Animate for smooth, polished transitions</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Design micro-interactions that enhance user experience</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Build interactive components with built-in prototype behaviors</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Navigation -->
+        <div class="course-nav">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Course Navigation</h3>
+            <div class="nav-item active" data-target="overview">
+                <i class="fas fa-info-circle"></i>
+                <span>Course Overview</span>
+            </div>
+            <a href="./Week 1 Foundations.HTML">
+            <div class="nav-item" data-target="week1">
+                <i class="fas fa-play-circle"></i>
+                <span>Week 1: Foundations</span>
+            </div>
+            </a>
+            <a href="./Week 2 Components.HTML">
+            <div class="nav-item" data-target="week2">
+                <i class="fas fa-cube"></i>
+                <span>Week 2: Components</span>
+            </div>
+            </a>
+            <a href="./Week 3 Auto Layout.HTML">
+            <div class="nav-item" data-target="week3">
+                <i class="fas fa-layer-group"></i>
+                <span>Week 3: Auto Layout</span>
+            </div>
+            </a>
+            <a href="./Week 4 Interactive Prototyping.HTML">
+            <div class="nav-item" data-target="week4">
+                <i class="fas fa-bolt"></i>
+                <span>Week 4: Prototyping</span>
+            </div>
+            </a>
+            <a href="./Week 5 Design Systems.HTML">
+            <div class="nav-item" data-target="week5">
+                <i class="fas fa-book"></i>
+                <span>Week 5: Design Systems</span>
+            </div>
+            </a>
+            <a href="./Week 6 Advanced Workflows.HTML">
+            <div class="nav-item" data-target="week6">
+                <i class="fas fa-plug"></i>
+                <span>Week 6: Workflows</span>
+            </div>
+            </a>
+            <a href="./Final Capstone Project.HTML">
+            <div class="nav-item" data-target="capstone">
+                <i class="fas fa-trophy"></i>
+                <span>Capstone Project</span>
+            </div>
+            </a>
+            <div class="nav-item" data-target="resources">
+                <i class="fas fa-download"></i>
+                <span>Resources</span>
+            </div>
+        </div>
+
+        
+        <!-- Week 5: Design Systems & Team Libraries -->
+        <div class="week-card" id="week5">
+            <div class="week-badge">Week 5</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Design Systems & Team Libraries</h2>
+            <p class="text-gray-600 mb-6">Build and maintain comprehensive design systems that scale across teams and projects</p>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 13: Design System Foundations</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Design tokens and their importance</li>
+                            <li>Color systems and semantic naming</li>
+                            <li>Typography scales and hierarchies</li>
+                            <li>Spacing and sizing systems</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create a color system with semantic tokens</li>
+                            <li>Build a typography scale</li>
+                            <li>Establish spacing and sizing guidelines</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 14: Team Libraries & Publishing</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Library publishing and updates</li>
+                            <li>Version history and change management</li>
+                            <li>Enabling and disabling libraries</li>
+                            <li>Library organization strategies</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Publish a component library</li>
+                            <li>Manage library updates and versioning</li>
+                            <li>Organize libraries for team adoption</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h5 class="font-bold text-gray-800 mb-2"><i class="fas fa-tasks mr-2"></i> Practice Exercise</h5>
+                    <p class="text-gray-700 mb-3">Create and publish a design system library with color styles, text styles, and a set of core components. Practice making updates and managing versions.</p>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 15: Documentation & Governance</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Component documentation best practices</li>
+                            <li>Usage guidelines and examples</li>
+                            <li>Design system governance models</li>
+                            <li>Contribution processes and workflows</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Create component documentation pages</li>
+                            <li>Design usage guidelines with examples</li>
+                            <li>Set up contribution workflows</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Week 5 Project: Complete Design System</h3>
+                <p class="text-gray-700 mb-4">Build a comprehensive design system with design tokens, component library, documentation, and publish it as a team library with version management.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Design Tokens</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Team Libraries</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Documentation</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-600">Estimated time: 8 hours</span>
+                </div>
+            </div>
+            
+            <div class="course-outcome">
+                <h4 class="font-bold text-gray-800 mb-4">By the end of Week 5, you'll be able to:</h4>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Create comprehensive design systems with design tokens</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Publish and maintain team libraries with version control</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Document components with usage guidelines and examples</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Establish governance models for design system maintenance</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Navigation -->
+        <div class="course-nav">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Course Navigation</h3>
+            <div class="nav-item active" data-target="overview">
+                <i class="fas fa-info-circle"></i>
+                <span>Course Overview</span>
+            </div>
+            <a href="./Week 1 Foundations.HTML">
+            <div class="nav-item" data-target="week1">
+                <i class="fas fa-play-circle"></i>
+                <span>Week 1: Foundations</span>
+            </div>
+            </a>
+            <a href="./Week 2 Components.HTML">
+            <div class="nav-item" data-target="week2">
+                <i class="fas fa-cube"></i>
+                <span>Week 2: Components</span>
+            </div>
+            </a>
+            <a href="./Week 3 Auto Layout.HTML">
+            <div class="nav-item" data-target="week3">
+                <i class="fas fa-layer-group"></i>
+                <span>Week 3: Auto Layout</span>
+            </div>
+            </a>
+            <a href="./Week 4 Interactive Prototyping.HTML">
+            <div class="nav-item" data-target="week4">
+                <i class="fas fa-bolt"></i>
+                <span>Week 4: Prototyping</span>
+            </div>
+            </a>
+            <a href="./Week 5 Design Systems.HTML">
+            <div class="nav-item" data-target="week5">
+                <i class="fas fa-book"></i>
+                <span>Week 5: Design Systems</span>
+            </div>
+            </a>
+            <a href="./Week 6 Advanced Workflows.HTML">
+            <div class="nav-item" data-target="week6">
+                <i class="fas fa-plug"></i>
+                <span>Week 6: Workflows</span>
+            </div>
+            </a>
+            <a href="./Final Capstone Project.HTML">
+            <div class="nav-item" data-target="capstone">
+                <i class="fas fa-trophy"></i>
+                <span>Capstone Project</span>
+            </div>
+            </a>
+            <div class="nav-item" data-target="resources">
+                <i class="fas fa-download"></i>
+                <span>Resources</span>
+            </div>
+        </div>
+
+        
+        <!-- Week 6: Advanced Workflows & Plugins -->
+        <div class="week-card" id="week6">
+            <div class="week-badge">Week 6</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Advanced Workflows & Plugins</h2>
+            <p class="text-gray-600 mb-6">Optimize your workflow with plugins, automation, and advanced techniques for professional design teams</p>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 16: Plugin Ecosystem</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Essential plugins for design workflow</li>
+                            <li>Plugin installation and management</li>
+                            <li>Automating repetitive tasks</li>
+                            <li>Collaboration and handoff plugins</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Install and configure essential plugins</li>
+                            <li>Automate design token application</li>
+                            <li>Set up content generation workflows</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 17: Developer Handoff & Collaboration</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Developer handoff best practices</li>
+                            <li>Inspect panel and code generation</li>
+                            <li>Export settings and asset preparation</li>
+                            <li>Collaboration with developers</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Prepare designs for developer handoff</li>
+                            <li>Set up export configurations</li>
+                            <li>Create design specification documents</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="exercise-box">
+                    <h5 class="font-bold text-gray-800 mb-2"><i class="fas fa-tasks mr-2"></i> Practice Exercise</h5>
+                    <p class="text-gray-700 mb-3">Prepare a complete design file for developer handoff, including proper organization, export settings, design specifications, and interactive prototype links.</p>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Lesson 18: Advanced Automation & Integration</h3>
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>API integration with Figma</li>
+                            <li>Automated design workflows</li>
+                            <li>Integration with other tools (Slack, Jira, etc.)</li>
+                            <li>Custom plugin development basics</li>
+                        </ul>
+                    </div>
+                    <div class="tool-feature-card">
+                        <h5 class="font-bold text-gray-800 mb-2">Hands-On Exercises</h5>
+                        <ul class="text-gray-700 text-sm space-y-1">
+                            <li>Set up automated design workflows</li>
+                            <li>Integrate Figma with project management tools</li>
+                            <li>Explore basic plugin development</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Week 6 Project: Optimized Design Workflow</h3>
+                <p class="text-gray-700 mb-4">Create a complete, optimized design workflow using plugins, automation, and integration tools to streamline your design process from concept to handoff.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Plugins</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Automation</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Integration</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-600">Estimated time: 6 hours</span>
+                </div>
+            </div>
+            
+            <div class="course-outcome">
+                <h4 class="font-bold text-gray-800 mb-4">By the end of Week 6, you'll be able to:</h4>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Leverage plugins to automate repetitive design tasks</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Prepare comprehensive developer handoff packages</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Integrate Figma with other tools in your workflow</span>
+                </div>
+                <div class="outcome-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Optimize your design process for efficiency and collaboration</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Navigation -->
+        <div class="course-nav">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Course Navigation</h3>
+            <div class="nav-item active" data-target="overview">
+                <i class="fas fa-info-circle"></i>
+                <span>Course Overview</span>
+            </div>
+            <a href="./Week 1 Foundations.HTML">
+            <div class="nav-item" data-target="week1">
+                <i class="fas fa-play-circle"></i>
+                <span>Week 1: Foundations</span>
+            </div>
+            </a>
+            <a href="./Week 2 Components.HTML">
+            <div class="nav-item" data-target="week2">
+                <i class="fas fa-cube"></i>
+                <span>Week 2: Components</span>
+            </div>
+            </a>
+            <a href="./Week 3 Auto Layout.HTML">
+            <div class="nav-item" data-target="week3">
+                <i class="fas fa-layer-group"></i>
+                <span>Week 3: Auto Layout</span>
+            </div>
+            </a>
+            <a href="./Week 4 Interactive Prototyping.HTML">
+            <div class="nav-item" data-target="week4">
+                <i class="fas fa-bolt"></i>
+                <span>Week 4: Prototyping</span>
+            </div>
+            </a>
+            <a href="./Week 5 Design Systems.HTML">
+            <div class="nav-item" data-target="week5">
+                <i class="fas fa-book"></i>
+                <span>Week 5: Design Systems</span>
+            </div>
+            </a>
+            <a href="./Week 6 Advanced Workflows.HTML">
+            <div class="nav-item" data-target="week6">
+                <i class="fas fa-plug"></i>
+                <span>Week 6: Workflows</span>
+            </div>
+            </a>
+            <a href="./Final Capstone Project.HTML">
+            <div class="nav-item" data-target="capstone">
+                <i class="fas fa-trophy"></i>
+                <span>Capstone Project</span>
+            </div>
+            </a>
+            <div class="nav-item" data-target="resources">
+                <i class="fas fa-download"></i>
+                <span>Resources</span>
+            </div>
+        </div>
+
+        
+        <!-- Final Capstone Project -->
+        <div class="week-card" id="capstone">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Final Capstone Project</h2>
+            
+            <div class="project-card">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Responsive E-Commerce Platform</h3>
+                <p class="text-gray-700 mb-4">Apply all the skills you've learned to design and prototype a complete responsive e-commerce platform with product listings, shopping cart, checkout flow, and user account management.</p>
+                
+                <div class="mb-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Project Requirements:</h4>
+                    <ul class="text-gray-700 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Complete design system with tokens, components, and documentation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Responsive design for mobile, tablet, and desktop</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Interactive prototype with complex user flows</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Advanced components with variants and properties</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Optimized workflow using plugins and automation</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Design System</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Responsive Design</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Interactive Prototype</span>
+                    <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">Advanced Components</span>
+                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Workflow Optimization</span>
+                </div>
+                
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-600">Estimated time: 15 hours</span>
+                </div>
+            </div>
+            
+            <div class="interactive-demo">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Ready to Start Your Figma Mastery Journey?</h3>
+                
+                <div class="demo-container">
+                    <h4 class="font-bold text-gray-800 mb-4">Enroll in Figma Mastery Today</h4>
+                    <p class="text-gray-700 mb-4">Join thousands of designers who have transformed their careers with our comprehensive Figma Mastery program.</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gray-800">42</div>
+                            <div class="text-gray-600">Lessons</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gray-800">15</div>
+                            <div class="text-gray-600">Projects</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gray-800">Certificate</div>
+                            <div class="text-gray-600">Included</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <button class="px-8 py-3 bg-purple-500 hover:bg-purple-600 rounded-lg text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all pulse">
+                        <i class="fas fa-rocket mr-2"></i> Enroll Now - $299
+                    </button>
+                    <p class="text-gray-600 mt-4">30-day money-back guarantee • Lifetime access</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Course Resources -->
+        <div class="week-card" id="resources">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Course Resources</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="resource-card">
+                    <h4 class="font-bold text-gray-800 mb-2">Figma Keyboard Shortcuts</h4>
+                    <p class="text-gray-700 mb-4">Comprehensive cheat sheet with all essential Figma keyboard shortcuts to speed up your workflow.</p>
+                </div>
+                
+                <div class="resource-card">
+                    <h4 class="font-bold text-gray-800 mb-2">Component Library Templates</h4>
+                    <p class="text-gray-700 mb-4">Starter templates for building your component library with pre-defined variants and properties.</p>
+                </div>
+                
+                <div class="resource-card">
+                    <h4 class="font-bold text-gray-800 mb-2">Design System Checklist</h4>
+                    <p class="text-gray-700 mb-4">Comprehensive checklist for building and maintaining a professional design system.</p>
+                </div>
+                
+                <div class="resource-card">
+                    <h4 class="font-bold text-gray-800 mb-2">Plugin Recommendations</h4>
+                    <p class="text-gray-700 mb-4">Curated list of essential Figma plugins for automation, collaboration, and workflow optimization.</p>
+                </div>
+                
+                <div class="resource-card">
+                    <h4 class="font-bold text-gray-800 mb-2">Prototyping Examples</h4>
+                    <p class="text-gray-700 mb-4">Collection of advanced prototyping examples with Smart Animate and interactive components.</p>
+                </div>
+                
+                <div class="resource-card">
+                    <h4 class="font-bold text-gray-800 mb-2">Developer Handoff Guide</h4>
+                    <p class="text-gray-700 mb-4">Step-by-step guide for preparing designs for developer handoff with best practices.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all nav items
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                // Add active class to clicked nav item
+                this.classList.add('active');
+                
+                // Get target section
+                const targetId = this.getAttribute('data-target');
+                const targetSection = document.getElementById(targetId);
+                
+                // Scroll to target section
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Progress tracking simulation
+        let progress = 100;
+        const progressFill = document.getElementById('progress-fill');
+        const progressPercent = document.getElementById('progress-percent');
+        
+        // Set initial progress
+        progressFill.style.width = `${progress}%`;
+        progressPercent.textContent = `${progress}%`;
+        
+        // Add click effects to skill badges
+        document.querySelectorAll('.skill-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                const skillName = this.textContent.trim();
+                alert(`Exploring ${skillName} content...`);
+            });
+        });
+        
+        // Simulate lesson completion
+        document.querySelectorAll('.lesson-card').forEach(lesson => {
+            lesson.addEventListener('click', function() {
+                if (!this.classList.contains('completed')) {
+                    this.classList.add('completed');
+                    alert('Lesson marked as completed! Progress updated.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

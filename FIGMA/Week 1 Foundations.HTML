@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 1: Foundations & Interface Mastery | Figma Mastery</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --future: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --gradient: linear-gradient(135deg, #a259ff 0%, #f24e1e 50%, #1abe84 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #f5f3ff 50%, #fef7ed 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .week-hero {
+            background: var(--gradient);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(162, 89, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .week-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .concept-section {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .exercise-section {
+            background: #f0fdf4;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .resource-section {
+            background: #fef7ed;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .practice-section {
+            background: #e0f2fe;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tool-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        
+        .tool-feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .keyboard-shortcut {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .week-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(162, 89, 255, 0.4);
+            margin: 10px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .learning-outcome {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .outcome-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        
+        .outcome-item i {
+            color: var(--secondary);
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #f3f4f6;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .tip-box {
+            background: #fef7ed;
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .step-by-step {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 16px;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .week-hero {
+                padding: 40px 20px;
+            }
+            
+            .lesson-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <a href="./index.html#Nav" class="home-icon">
+    <i class="fas fa-home text-xl text-white"></i>
+</a>
+
+<style>
+    /* Home Button */
+    .home-icon {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 100;
+        background: var(--gradient);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+    }
+    
+    .home-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        background: var(--gradient-dark);
+    }
+</style>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Week 1 Hero Section -->
+        <div class="week-hero">
+            <div class="week-badge">Week 1</div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Foundations & Interface Mastery</h1>
+            <p class="text-xl max-w-3xl mx-auto mb-6 opacity-90">
+                Deep dive into Figma's interface, tools, and fundamental concepts
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <span class="skill-badge"><i class="fas fa-clock mr-2"></i> 3 Lessons</span>
+                <span class="skill-badge"><i class="fas fa-tasks mr-2"></i> 15+ Exercises</span>
+                <span class="skill-badge"><i class="fas fa-project-diagram mr-2"></i> 1 Project</span>
+                <span class="skill-badge"><i class="fas fa-certificate mr-2"></i> Skills Assessment</span>
+            </div>
+        </div>
+        
+        <!-- Introduction -->
+        <div class="lesson-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Week 1 Overview</h2>
+            <p class="text-gray-700 mb-4">
+                In the first week, we delve into Figma's workspace and fundamental concepts. Figma's interface is divided into a main canvas and three tool areas. The Navigation (left) panel lists pages, frames, and the hierarchy of layers on each page. The Toolbar at the bottom gives access to drawing and selection tools (Move, Frame, Shape, Pen, Text, etc.). The Properties (right) panel displays editable settings for the selected element, with separate Design and Prototype tabs.
+            </p>
+            <p class="text-gray-700">
+                Together, these areas let you create designs, inspect and adjust layer properties, and set up interactions. Organizing your file and workspace efficiently will make design work smoother and more scalable.
+            </p>
+        </div>
+        
+        <!-- Lesson 1: Figma Workspace Deep Dive -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 1: Figma Workspace Deep Dive</h2>
+            <p class="text-gray-600 mb-6">Master Figma's interface, navigation, and essential tools</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Figma Workspace Overview</h4>
+                        <p class="text-gray-700 mb-3">Figma's workspace consists of a scrollable central Canvas flanked by:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-right text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Left Navigation Panel:</strong> Layers, pages, and assets</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-right text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Bottom Toolbar:</strong> Design tools and actions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-right text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Right Properties Panel:</strong> Layer settings and prototyping</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Layers Panel & Organization</h4>
+                        <p class="text-gray-700 mb-3">The layers panel shows a hierarchical view of all elements:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-layer-group text-purple-500 mt-1 mr-2"></i>
+                                <span>Figma automatically nests child layers under parent frames</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-eye text-purple-500 mt-1 mr-2"></i>
+                                <span>Toggle layer visibility and lock status</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sort text-purple-500 mt-1 mr-2"></i>
+                                <span>Collapse/expand layers to declutter the view</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Toolbar & Design Tools</h4>
+                        <p class="text-gray-700 mb-3">Essential tools for creating designs:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-mouse-pointer text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Move Tool (V):</strong> Select and move objects</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-square text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Frame Tool (F):</strong> Create layout containers</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-pen text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Pen Tool (P):</strong> Create custom vector paths</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-font text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Text Tool (T):</strong> Add text layers</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-lightbulb mr-2"></i> Pro Tip</h4>
+                    <p class="text-gray-700">Use keyboard shortcuts to speed up your workflow. For example, press <code class="bg-gray-100 px-1 rounded">F</code> for Frame tool, <code class="bg-gray-100 px-1 rounded">T</code> for Text tool, and <code class="bg-gray-100 px-1 rounded">V</code> to switch back to the Move tool.</p>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Customize Your Workspace</h4>
+                            <p class="text-gray-700">Toggle UI visibility (Shift+\ on Windows, ⌘+\ on Mac) to focus on the canvas. Adjust sidebar widths by dragging their edges. Enable "Highlight layers on hover" in Preferences.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create and Organize Frames</h4>
+                            <p class="text-gray-700">Use the Frame tool (F) to create frames of different sizes (iPhone, Desktop). Add elements inside frames and observe how they nest in the layers panel. Name your frames and layers descriptively.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Master Keyboard Shortcuts</h4>
+                            <p class="text-gray-700">Practice essential shortcuts: Ctrl/Cmd+D to duplicate, X to swap fill/stroke colors, G to toggle layout grids. Use Command/Ctrl+\ to hide/show the UI.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Set Up Design Preferences</h4>
+                            <p class="text-gray-700">Explore Menu > Preferences. Turn on "Show UI Labels" to see text on toolbar icons. Check "Layer Hover" to highlight layers on hover. These tweaks personalize your workspace.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Essential Keyboard Shortcuts</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Duplicate</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Ctrl/Cmd + D</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Frame Tool</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">F</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Text Tool</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">T</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Rectangle Tool</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">R</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Swap Fill/Stroke</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">X</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Toggle Grid</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">G</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Hide UI</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Ctrl/Cmd + \</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Zoom to 100%</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Shift + 0</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resource-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Resources</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-2">Figma Help Center</h4>
+                        <p class="text-gray-700 mb-3">Official documentation describing UI panels and tools with "Tour the interface" and "Access design tools" articles.</p>
+                        <div class="text-sm text-cyan-600 font-medium">https://help.figma.com</div>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-2">Keyboard Shortcut Cheat Sheet</h4>
+                        <p class="text-gray-700 mb-3">Concise list of essential shortcuts to improve workflow speed. Covers duplicate, swap fill/stroke, toggle grids, and more.</p>
+                        <div class="text-sm text-cyan-600 font-medium">https://designlab.com/blog/10-figma-keyboard-shortcuts</div>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-2">Workspace Setup Guide</h4>
+                        <p class="text-gray-700 mb-3">Community tutorials and videos on setting up a Figma workspace for UI design with tips for customizing panels and organizing files.</p>
+                        <div class="text-sm text-cyan-600 font-medium">Search "Figma workspace tutorial" on YouTube</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Recreate a Mobile App Screen</h4>
+                <p class="text-gray-700 mb-4">As practice, open a new Figma file and recreate a simple app login screen:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Draw a frame sized for a smartphone (e.g., iPhone 13 Pro at 390×844 pts).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Add a top header bar with a rectangle and title text.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Create text fields using rectangles and placeholder text.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Add a "Log In" button with a rectangle and text.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Organize layers logically with descriptive names.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Use at least three keyboard shortcuts during creation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Turn on a 4- or 12-column layout grid and align elements to it.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should be comfortable navigating the Figma UI, customizing your workspace, and starting a new file with a clear layer structure.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 2: Frames, Groups & Constraints -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 2: Frames, Groups & Constraints</h2>
+            <p class="text-gray-600 mb-6">Master layout containers and responsive design principles</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Frames vs. Groups</h4>
+                        <p class="text-gray-700 mb-3">Understanding when to use each:</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <h5 class="font-bold text-gray-800 mb-2 text-sm">Frames</h5>
+                                <ul class="text-gray-700 text-xs space-y-1">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-1"></i>
+                                        <span>Primary layout containers</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-1"></i>
+                                        <span>Support constraints</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-1"></i>
+                                        <span>Can have styling</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-1"></i>
+                                        <span>Act like artboards</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-gray-800 mb-2 text-sm">Groups</h5>
+                                <ul class="text-gray-700 text-xs space-y-1">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-purple-500 mt-1 mr-1"></i>
+                                        <span>Bundle layers together</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-purple-500 mt-1 mr-1"></i>
+                                        <span>No constraints</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-purple-500 mt-1 mr-1"></i>
+                                        <span>No independent styling</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-purple-500 mt-1 mr-1"></i>
+                                        <span>For organization only</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Constraints (Responsive Behavior)</h4>
+                        <p class="text-gray-700 mb-3">Define how layers behave when parent frames resize:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-left text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Left/Right/Top/Bottom:</strong> Pin to specific edges</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt-h text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Left & Right:</strong> Stretch horizontally</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt-v text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Top & Bottom:</strong> Stretch vertically</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-crosshairs text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Center:</strong> Maintain center position</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-expand text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Scale:</strong> Resize proportionally</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Grids & Layout Guides</h4>
+                        <p class="text-gray-700 mb-3">Maintain consistent alignment across designs:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-th text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Uniform Grid:</strong> Square cells for pixel-perfect design</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-columns text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Column Guides:</strong> Vertical divisions (e.g., 12-column)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bars text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Row Guides:</strong> Horizontal divisions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Stretch:</strong> Auto-adjust guide spacing</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-exclamation-triangle mr-2"></i> Important Note</h4>
+                    <p class="text-gray-700">Constraints only apply within frames, not groups. Always use frames when you need responsive behavior.</p>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Compare Frames vs. Groups</h4>
+                            <p class="text-gray-700">Draw several shapes and group them (Ctrl/Cmd+G). Notice constraints are disabled. Now select the same layers and create a frame (F). Set constraints on an element inside the frame and resize to see the difference.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Apply Constraints</h4>
+                            <p class="text-gray-700">Create a frame (600×400 px) with a circle at the bottom-right. Set horizontal constraint to Right and vertical to Bottom. Resize the frame to see the circle stay anchored. Try different constraint combinations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Experiment with Layout Grids</h4>
+                            <p class="text-gray-700">Select a frame and add a Columns guide (4 or 12 columns). Adjust margins and gutter. Place shapes aligned to guides. Try a Uniform grid (20px) for pixel-perfect design.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Frame Organization Techniques</h4>
+                            <p class="text-gray-700">Create multiple frames for app screens (Login, Home, Profile). Use Sections to group frames. Practice collapsing frames and switching between File and Assets views.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Common Constraint Scenarios</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="tool-feature-card">
+                            <h5 class="font-bold text-gray-800 mb-2">Header/Footer Layout</h5>
+                            <p class="text-gray-700 text-sm">Set header vertical constraint to Top and footer to Bottom. Middle area expands when frame resizes vertically.</p>
+                        </div>
+                        <div class="tool-feature-card">
+                            <h5 class="font-bold text-gray-800 mb-2">Centered Elements</h5>
+                            <p class="text-gray-700 text-sm">Set both horizontal and vertical constraints to Center to maintain position regardless of frame size.</p>
+                        </div>
+                        <div class="tool-feature-card">
+                            <h5 class="font-bold text-gray-800 mb-2">Sidebar Navigation</h5>
+                            <p class="text-gray-700 text-sm">Set left sidebar to Left + Top + Bottom to stretch vertically while staying pinned to the left.</p>
+                        </div>
+                        <div class="tool-feature-card">
+                            <h5 class="font-bold text-gray-800 mb-2">Background Images</h5>
+                            <p class="text-gray-700 text-sm">Set constraints to Scale to maintain proportions while filling available space.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Skills Assessment</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-2">Layout Recreation Challenge</h4>
+                        <p class="text-gray-700 mb-3">Replicate a simple webpage layout using frames to define sections. Apply constraints to fixed elements like navigation bars. Verify elements remain correctly positioned when frames resize.</p>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-2">Constraint Quiz</h4>
+                        <p class="text-gray-700 mb-3">Scenario: "You have a banner that must always be centered at the top of the frame, regardless of width." Which constraints do you apply? (Answer: Horizontal - Center; Vertical - Top)</p>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-2">Grid Setup Exercise</h4>
+                        <p class="text-gray-700 mb-3">Create a new frame and configure a responsive grid (12 columns with gutters). Lay out dummy text boxes or shapes following the grid alignment, demonstrating consistent spacing.</p>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-2">Group vs. Frame Test</h4>
+                        <p class="text-gray-700 mb-3">Given scenarios: "A button composed of an icon and label – group or frame?" (Answer: Use frame if you plan to add constraints or background styling, group if just moving together).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 3: Vector Editing & Boolean Operations -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 3: Vector Editing & Boolean Operations</h2>
+            <p class="text-gray-600 mb-6">Create custom graphics and icons with vector tools</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Vector Networks</h4>
+                        <p class="text-gray-700 mb-3">Figma's flexible vector model allows any points to connect, unlike traditional chained paths:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-project-diagram text-purple-500 mt-1 mr-2"></i>
+                                <span>Create junctions with three or more lines meeting</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-edit text-purple-500 mt-1 mr-2"></i>
+                                <span>Manipulate curves directly without path breaks</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-draw-polygon text-purple-500 mt-1 mr-2"></i>
+                                <span>Draw complex shapes as if sketching on paper</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Boolean Operations</h4>
+                        <p class="text-gray-700 mb-3">Combine or subtract shapes to build complex graphics:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-plus-circle text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Union:</strong> Merge shapes into one compound shape</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-minus-circle text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Subtract:</strong> Cut front shape from back shape</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times-circle text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Intersect:</strong> Keep only overlapping area</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-ban text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Exclude:</strong> Remove overlap, keep non-overlapping parts</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Pen and Pencil Tools</h4>
+                        <p class="text-gray-700 mb-3">Create custom vector paths with precision:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-mouse-pointer text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Pen Tool (P):</strong> Click for straight points, drag for curves</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-pencil-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Pencil Tool:</strong> Draw freehand with automatic smoothing</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-exchange-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Convert Point:</strong> Toggle sharp vs. smooth points</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-code-branch text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Vector Edit Mode:</strong> Double-click to fine-tune points and curves</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-lightbulb mr-2"></i> Pro Tip</h4>
+                    <p class="text-gray-700">After combining shapes with Boolean operations, you can still enter Vector Edit mode to tweak individual points. This makes custom shape creation much faster.</p>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Basic Shape Boolean Operations</h4>
+                            <p class="text-gray-700">Draw a rectangle and overlapping circle. Select both and try Union, Subtract, Intersect, and Exclude. Observe how each operation changes the shapes. Practice on different shape combinations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Pen Tool Practice</h4>
+                            <p class="text-gray-700">Use the Pen tool to draw a simple house shape. Click for base corners, drag to create a curved roof. Practice creating and adjusting bezier handles for smooth curves.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Vector Networks Demonstration</h4>
+                            <p class="text-gray-700">Draw a star or multi-point shape with the Pen tool by connecting non-adjacent points. Notice how Figma creates branches from a single point, demonstrating the vector network capability.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Flatten and Join Operations</h4>
+                            <p class="text-gray-700">Draw two overlapping shapes and Union them. Select the combined shape and Flatten (Ctrl+E) to create a single vector path. Double-click to edit points and practice joining points (Cmd+J).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Corner and Boolean Refinement</h4>
+                            <p class="text-gray-700">Draw a rectangle with corner radius (10px). Convert to vector (Outline Stroke or Flatten). Adjust points manually. Combine shapes with different corner radii to create complex logos.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Boolean Operation Examples</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="tool-feature-card">
+                            <h5 class="font-bold text-gray-800 mb-2">Document Icon</h5>
+                            <p class="text-gray-700 text-sm">Create a rectangle and subtract a triangle from the top-right corner to form a folded corner effect.</p>
+                        </div>
+                        <div class="tool-feature-card">
+                            <h5 class="font-bold text-gray-800 mb-2">Play Button</h5>
+                            <p class="text-gray-700 text-sm">Union a circle and triangle, then subtract a smaller circle to create the play symbol inside a ring.</p>
+                        </div>
+                        <div class="tool-feature-card">
+                            <h5 class="font-bold text-gray-800 mb-2">Heart Shape</h5>
+                            <p class="text-gray-700 text-sm">Union two circles and a triangle, then refine with vector editing to create a perfect heart.</p>
+                        </div>
+                        <div class="tool-feature-card">
+                            <h5 class="font-bold text-gray-800 mb-2">Camera Lens</h5>
+                            <p class="text-gray-700 text-sm">Subtract concentric circles from a larger circle, then add a small rectangle for the camera flash.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Create 5 Custom Icons</h4>
+                <p class="text-gray-700 mb-4">Design a set of 5 custom icons (home, star, phone, user, envelope) using only vector tools and Boolean operations:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Start with basic shapes: rectangles, circles, stars, etc.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Combine shapes using Boolean operations. For example, create a chat bubble by unioning a rounded rectangle and triangle.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Use the Pen tool for custom elements that primitives can't easily create.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Apply Boolean Subtract or Intersect to refine shapes (e.g., cut a circle from a rectangle for a camera lens).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Keep paths clean using Flatten to merge layers when shapes are final.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Ensure each icon scales properly by zooming in and out to check corner smoothness.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Rename each icon layer descriptively and organize them in one frame.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should be comfortable creating and editing vector graphics in Figma, using Boolean operations to combine shapes, and creating clean, scalable icons.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Week 1 Project -->
+        <div class="project-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Week 1 Project: Business Card Design</h2>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Project Brief</h3>
+                <p class="text-gray-700 mb-4">
+                    Design a professional business card (front and back) to demonstrate your new skills with frames, vector editing, and organized layer structure.
+                </p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Setup Frames</h4>
+                            <p class="text-gray-700">Create two frames at standard business card dimensions (3.5″ × 2″ or 88.9mm × 50.8mm). Label one "Front" and the other "Back".</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Layout Planning</h4>
+                            <p class="text-gray-700">Use rulers or layout guides to mark margins (e.g., 0.125″ inset). Add a layout grid for alignment if desired.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Add Graphics</h4>
+                            <p class="text-gray-700">Import or draw a logo using vector shapes and Boolean operations. Ensure the logo is a clean vector.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Text Content</h4>
+                            <p class="text-gray-700">Use the Text tool to add name, title, company, and contact details. Choose readable fonts and sizes. Place name prominently.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Organize Layers</h4>
+                            <p class="text-gray-700">Group or frame related elements. Name layers logically (e.g., "Logo", "Name", "Contact Info").</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Styling</h4>
+                            <p class="text-gray-700">Apply consistent colors, corner styles, and background fills. Use corner radius controls for rounded card corners if desired.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Check Constraints</h4>
+                            <p class="text-gray-700">Practice setting constraints on elements (e.g., pin an icon to bottom-left with Bottom & Left constraints).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">8</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Export</h4>
+                            <p class="text-gray-700">Set up export settings on frames to output PDF or PNG if required.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 mt-6">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Frames</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Vector Editing</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Layout</span>
+                    <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">Boolean Operations</span>
+                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Layer Organization</span>
+                </div>
+                
+                <div class="flex justify-between items-center mt-6">
+                    <span class="text-sm text-gray-600">Estimated time: 2 hours</span>
+                </div>
+            </div>
+            
+            <div class="tip-box mt-6">
+                <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-lightbulb mr-2"></i> Project Tips</h4>
+                <p class="text-gray-700">The front of your card might feature your name and company logo, while the back could include contact information and a simple graphic. Use this project to reinforce concepts from all three lessons: proper frame usage, vector editing for the logo, and organized layer structure.</p>
+            </div>
+        </div>
+        
+        <!-- Learning Outcomes -->
+        <div class="learning-outcome">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">By the end of Week 1, you'll be able to:</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Navigate Figma's interface efficiently using keyboard shortcuts and customize your workspace for optimal workflow</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Create organized design files with proper layer structure, naming conventions, and logical grouping</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Design responsive layouts using frames and apply constraints so elements stay positioned correctly when frames resize</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Create custom vector graphics using Boolean operations and vector editing tools to produce clean, scalable designs</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
+                <h4 class="font-bold text-green-800 mb-2"><i class="fas fa-graduation-cap mr-2"></i> Week 1 Completion</h4>
+                <p class="text-green-700">Congratulations! You've completed Week 1 of Figma Mastery. You now have a solid foundation in Figma's interface, tools, and fundamental concepts. These skills will serve as the building blocks for more advanced techniques in the coming weeks.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity to skill badges
+        document.querySelectorAll('.skill-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                const skillName = this.textContent.trim();
+                alert(`You've selected: ${skillName}. This skill will be developed throughout Week 1.`);
+            });
+        });
+        
+        // Simple progress tracking
+        let completedLessons = 0;
+        const totalLessons = 3;
+        
+        document.querySelectorAll('.lesson-card').forEach(lesson => {
+            lesson.addEventListener('click', function() {
+                if (!this.classList.contains('completed')) {
+                    this.classList.add('completed');
+                    completedLessons++;
+                    
+                    if (completedLessons === totalLessons) {
+                        alert('Congratulations! You have completed all lessons for Week 1. You can now proceed to the Week 1 Project.');
+                    } else {
+                        alert(`Lesson marked as completed! Progress: ${completedLessons}/${totalLessons} lessons completed.`);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

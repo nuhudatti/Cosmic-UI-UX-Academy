@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Capstone Project | Figma Mastery</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --future: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --gradient: linear-gradient(135deg, #a259ff 0%, #f24e1e 50%, #1abe84 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #f5f3ff 50%, #fef7ed 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .week-hero {
+            background: var(--gradient);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(162, 89, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .week-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .concept-section {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .exercise-section {
+            background: #f0fdf4;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .resource-section {
+            background: #fef7ed;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .practice-section {
+            background: #e0f2fe;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tool-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        
+        .tool-feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .keyboard-shortcut {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .week-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(162, 89, 255, 0.4);
+            margin: 10px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .learning-outcome {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .outcome-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        
+        .outcome-item i {
+            color: var(--secondary);
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #f3f4f6;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .tip-box {
+            background: #fef7ed;
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .step-by-step {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 16px;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .component-diagram {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .property-table th, .property-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .property-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        
+        .capstone-hero {
+            background: var(--gradient);
+            color: white;
+            border-radius: 24px;
+            padding: 80px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(162, 89, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .capstone-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+        
+        .enrollment-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.15);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .checklist {
+            background: #f0fdf4;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .checklist-item i {
+            color: var(--secondary);
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(162, 89, 255, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(162, 89, 255, 0.6);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .week-hero, .capstone-hero {
+                padding: 40px 20px;
+            }
+            
+            .lesson-card {
+                padding: 24px;
+            }
+            
+            .enrollment-section {
+                padding: 24px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Home Button -->
+    <a href="./index.html#Nav" class="home-icon">
+    <i class="fas fa-home text-xl text-white"></i>
+</a>
+
+<style>
+    /* Home Button */
+    .home-icon {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 100;
+        background: var(--gradient);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+    }
+    
+    .home-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        background: var(--gradient-dark);
+    }
+</style>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Capstone Hero Section -->
+        <div class="capstone-hero">
+            <div class="week-badge">Final Capstone Project</div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">Responsive E-Commerce Platform</h1>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-6 opacity-90">
+                Apply all the skills you've learned to design and prototype a complete responsive e-commerce platform
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <span class="skill-badge"><i class="fas fa-shopping-cart mr-2"></i> Product Listings</span>
+                <span class="skill-badge"><i class="fas fa-cart-plus mr-2"></i> Shopping Cart</span>
+                <span class="skill-badge"><i class="fas fa-credit-card mr-2"></i> Checkout Flow</span>
+                <span class="skill-badge"><i class="fas fa-user-circle mr-2"></i> Account Management</span>
+            </div>
+            <div class="mt-8">
+                <a href="#enroll" class="btn-primary text-lg">
+                    <i class="fas fa-rocket mr-2"></i> Start Your Project
+                </a>
+            </div>
+        </div>
+        
+        <!-- Project Introduction -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Project Overview</h2>
+            <p class="text-gray-700 mb-6">
+                This final capstone project brings together all the skills and techniques you've mastered throughout the Figma Mastery course. You'll design a comprehensive e-commerce platform that demonstrates your ability to create professional, production-ready designs.
+            </p>
+            <p class="text-gray-700">
+                The project covers the complete user journey from product discovery to purchase, requiring you to implement responsive design principles, create complex interactive prototypes, build a comprehensive design system, and optimize your workflow with plugins and automation.
+            </p>
+        </div>
+        
+        <!-- Project Requirements -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Project Requirements</h2>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Complete Design System</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #8b5cf6;">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Design Tokens</h4>
+                        <p class="text-gray-700 text-sm">Color system, typography scale, spacing, and effects</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #10b981;">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Component Library</h4>
+                        <p class="text-gray-700 text-sm">Reusable components with variants and properties</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #f59e0b;">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Documentation</h4>
+                        <p class="text-gray-700 text-sm">Usage guidelines and design principles</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Responsive Design</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #06b6d4;">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Mobile Design</h4>
+                        <p class="text-gray-700 text-sm">320px - 767px breakpoint</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #ef4444;">
+                            <i class="fas fa-tablet-alt"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Tablet Design</h4>
+                        <p class="text-gray-700 text-sm">768px - 1023px breakpoint</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #10b981;">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Desktop Design</h4>
+                        <p class="text-gray-700 text-sm">1024px+ breakpoint</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Interactive Prototype</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #8b5cf6;">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Complex User Flows</h4>
+                        <p class="text-gray-700 text-sm">Complete shopping journey</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #f59e0b;">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Smart Animate</h4>
+                        <p class="text-gray-700 text-sm">Smooth transitions and micro-interactions</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #ef4444;">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Interactive Components</h4>
+                        <p class="text-gray-700 text-sm">Self-contained interactive elements</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Advanced Components</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #06b6d4;">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Variants & Properties</h4>
+                        <p class="text-gray-700 text-sm">Multiple states and customization options</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #10b981;">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Nested Components</h4>
+                        <p class="text-gray-700 text-sm">Complex component hierarchies</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #8b5cf6;">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Slot-Based Design</h4>
+                        <p class="text-gray-700 text-sm">Flexible placeholder structures</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Workflow Optimization</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #f59e0b;">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Plugin Ecosystem</h4>
+                        <p class="text-gray-700 text-sm">Automate repetitive tasks</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #ef4444;">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Automation</h4>
+                        <p class="text-gray-700 text-sm">Streamline design processes</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: #10b981;">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">Integration</h4>
+                        <p class="text-gray-700 text-sm">Connect with other tools</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Detailed Project Scope -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Detailed Project Scope</h2>
+            
+            <div class="step-by-step">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Design System Foundation</h4>
+                        <p class="text-gray-700 mb-3">Create a comprehensive design system that includes:</p>
+                        <ul class="text-gray-700 text-sm space-y-1 ml-4">
+                            <li>• Color tokens with semantic naming (primary, secondary, success, error, etc.)</li>
+                            <li>• Typography scale with 8+ text styles</li>
+                            <li>• Spacing system based on 8px increments</li>
+                            <li>• Effect styles for shadows and borders</li>
+                            <li>• Icon library with consistent styling</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Core Components</h4>
+                        <p class="text-gray-700 mb-3">Build 15+ reusable components including:</p>
+                        <ul class="text-gray-700 text-sm space-y-1 ml-4">
+                            <li>• Buttons with multiple variants and states</li>
+                            <li>• Product cards with image, title, price, and actions</li>
+                            <li>• Navigation bars with responsive behavior</li>
+                            <li>• Form elements (inputs, selects, checkboxes)</li>
+                            <li>• Modal dialogs and overlays</li>
+                            <li>• Breadcrumb navigation</li>
+                            <li>• Pagination components</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Responsive Layouts</h4>
+                        <p class="text-gray-700 mb-3">Design complete layouts for all screen sizes:</p>
+                        <ul class="text-gray-700 text-sm space-y-1 ml-4">
+                            <li>• Mobile: Single column layouts with touch-friendly interactions</li>
+                            <li>• Tablet: Two-column layouts with expanded navigation</li>
+                            <li>• Desktop: Multi-column layouts with full feature sets</li>
+                            <li>• Ensure proper content hierarchy across all breakpoints</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">User Flows & Interactions</h4>
+                        <p class="text-gray-700 mb-3">Create interactive prototypes for key user journeys:</p>
+                        <ul class="text-gray-700 text-sm space-y-1 ml-4">
+                            <li>• Product browsing and filtering</li>
+                            <li>• Product detail exploration</li>
+                            <li>• Shopping cart management</li>
+                            <li>• Checkout process (3-step flow)</li>
+                            <li>• User account creation and management</li>
+                            <li>• Order history and tracking</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Advanced Features</h4>
+                        <p class="text-gray-700 mb-3">Implement sophisticated design patterns:</p>
+                        <ul class="text-gray-700 text-sm space-y-1 ml-4">
+                            <li>• Image galleries with zoom and navigation</li>
+                            <li>• Size and color selectors with visual feedback</li>
+                            <li>• Product recommendations</li>
+                            <li>• Search with autocomplete</li>
+                            <li>• Loading states and empty states</li>
+                            <li>• Error handling and validation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Workflow Optimization</h4>
+                        <p class="text-gray-700 mb-3">Apply advanced workflow techniques:</p>
+                        <ul class="text-gray-700 text-sm space-y-1 ml-4">
+                            <li>• Use 5+ plugins to automate repetitive tasks</li>
+                            <li>• Set up auto-layout for all components</li>
+                            <li>• Create reusable styles and components</li>
+                            <li>• Implement version control and organization</li>
+                            <li>• Prepare comprehensive developer handoff</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Project Deliverables -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Project Deliverables</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #8b5cf6;">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Design System File</h4>
+                    <p class="text-gray-700 text-sm">Complete design system with tokens, components, and documentation</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #10b981;">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Responsive Designs</h4>
+                    <p class="text-gray-700 text-sm">Mobile, tablet, and desktop versions of all screens</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #f59e0b;">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Interactive Prototype</h4>
+                    <p class="text-gray-700 text-sm">Fully clickable prototype with complex user flows</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #ef4444;">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Component Library</h4>
+                    <p class="text-gray-700 text-sm">Published team library with all reusable components</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #06b6d4;">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Workflow Documentation</h4>
+                    <p class="text-gray-700 text-sm">Documented process with plugins and automation</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #8b5cf6;">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Developer Handoff</h4>
+                    <p class="text-gray-700 text-sm">Complete specifications and assets for development</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Success Checklist -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Success Checklist</h2>
+            
+            <div class="checklist">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Design System Requirements</h3>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Color system with semantic tokens (primary, secondary, success, error, warning)</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Typography scale with 8+ text styles (headings, body, captions, etc.)</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Spacing system based on 8px increments with 5+ spacing tokens</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Effect styles for shadows, borders, and other visual treatments</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>15+ reusable components with variants and properties</span>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Responsive Design Requirements</h3>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Complete mobile designs (320px - 767px) for all screens</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Complete tablet designs (768px - 1023px) for all screens</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Complete desktop designs (1024px+) for all screens</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Consistent content hierarchy across all breakpoints</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Touch-friendly interactions for mobile devices</span>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Interactive Prototype Requirements</h3>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Complete product browsing and discovery flow</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Product detail page with image gallery and selection options</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Shopping cart management with add/remove/update functionality</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>3-step checkout process (information, shipping, payment)</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>User account creation and management flows</span>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Workflow Requirements</h3>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Use of 5+ plugins to automate repetitive tasks</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Proper auto-layout implementation for all components</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Clean layer organization and naming conventions</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Published team library with version management</span>
+                </div>
+                
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Comprehensive developer handoff preparation</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Timeline & Milestones -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Project Timeline & Milestones</h2>
+            
+            <div class="step-by-step">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Week 1: Foundation & Planning (3 hours)</h4>
+                        <p class="text-gray-700">Define project scope, create design system foundation, and plan component architecture.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Design Tokens</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Component Planning</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">User Flow Mapping</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Week 2: Component Development (4 hours)</h4>
+                        <p class="text-gray-700">Build reusable components with variants, properties, and proper auto-layout.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Button System</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Product Cards</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Form Elements</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Week 3: Responsive Layouts (3 hours)</h4>
+                        <p class="text-gray-700">Create mobile, tablet, and desktop versions of all key screens and layouts.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Mobile Design</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Tablet Design</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Desktop Design</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Week 4: Interactive Prototyping (3 hours)</h4>
+                        <p class="text-gray-700">Build interactive prototypes with complex user flows and micro-interactions.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">User Flows</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Smart Animate</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Micro-interactions</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Week 5: Polish & Handoff (2 hours)</h4>
+                        <p class="text-gray-700">Refine designs, prepare developer handoff, and document the workflow.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Design Refinement</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Developer Handoff</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Documentation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 p-4 bg-amber-50 rounded-lg border border-amber-200">
+                <h4 class="font-bold text-amber-800 mb-2"><i class="fas fa-clock mr-2"></i> Estimated Time: 15 hours</h4>
+                <p class="text-amber-700">This comprehensive project is designed to be completed over approximately 15 hours, allowing you to deeply apply all the skills you've learned throughout the Figma Mastery course.</p>
+            </div>
+        </div>
+        
+        <!-- Enrollment Section -->
+        <div class="enrollment-section" id="enroll">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Ready to Start Your Figma Mastery Journey?</h2>
+            <p class="text-xl text-gray-600 mb-8">Enroll in Figma Mastery Today</p>
+            <p class="text-gray-700 mb-8 max-w-2xl mx-auto">
+                Join thousands of designers who have transformed their careers with our comprehensive Figma Mastery program.
+            </p>
+            
+            <div class="pricing-card">
+                <div class="text-center mb-6">
+                    <div class="text-4xl font-bold text-gray-800">$299</div>
+                    <div class="text-gray-600">One-time payment</div>
+                </div>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-gray-700">42 Comprehensive Lessons</span>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-gray-700">15 Hands-on Projects</span>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-gray-700">Certificate of Completion</span>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-gray-700">Lifetime Access</span>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-gray-700">Community Support</span>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn-primary w-full text-center block">
+                    Enroll Now
+                </a>
+                
+                <div class="text-center mt-4 text-sm text-gray-600">
+                    30-day money-back guarantee
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity to skill badges
+        document.querySelectorAll('.skill-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                const skillName = this.textContent.trim();
+                alert(`You've selected: ${skillName}. This skill will be applied in the Final Capstone Project.`);
+            });
+        });
+        
+        // Simple enrollment form interaction
+        document.querySelector('.btn-primary').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Thank you for your interest in Figma Mastery! You would be redirected to the enrollment page.');
+        });
+    </script>
+</body>
+</html>

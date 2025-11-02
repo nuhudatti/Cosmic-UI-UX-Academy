@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 3: Auto Layout & Responsive Design | Figma Mastery</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --future: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --gradient: linear-gradient(135deg, #a259ff 0%, #f24e1e 50%, #1abe84 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #f5f3ff 50%, #fef7ed 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .week-hero {
+            background: var(--gradient);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(162, 89, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .week-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .concept-section {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .exercise-section {
+            background: #f0fdf4;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .resource-section {
+            background: #fef7ed;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .practice-section {
+            background: #e0f2fe;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tool-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        
+        .tool-feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .keyboard-shortcut {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .week-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(162, 89, 255, 0.4);
+            margin: 10px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .learning-outcome {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .outcome-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        
+        .outcome-item i {
+            color: var(--secondary);
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #f3f4f6;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .tip-box {
+            background: #fef7ed;
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .step-by-step {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 16px;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .component-diagram {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .property-table th, .property-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .property-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        
+        .layout-visual {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .layout-example {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .layout-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            border-radius: 4px;
+            padding: 8px 12px;
+            margin: 4px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .breakpoint-visual {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        
+        .breakpoint {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .breakpoint-bar {
+            height: 8px;
+            background: var(--primary);
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .breakpoint-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        @media (max-width: 768px) {
+            .week-hero {
+                padding: 40px 20px;
+            }
+            
+            .lesson-card {
+                padding: 24px;
+            }
+            
+            .breakpoint-visual {
+                flex-direction: column;
+            }
+            
+            .breakpoint {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Home Button -->
+    <a href="./index.html#Nav" class="home-icon">
+    <i class="fas fa-home text-xl text-white"></i>
+</a>
+
+<style>
+    /* Home Button */
+    .home-icon {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 100;
+        background: var(--gradient);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+    }
+    
+    .home-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        background: var(--gradient-dark);
+    }
+</style>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Week 3 Hero Section -->
+        <div class="week-hero">
+            <div class="week-badge">Week 3</div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Auto Layout & Responsive Design</h1>
+            <p class="text-xl max-w-3xl mx-auto mb-6 opacity-90">
+                Master Auto Layout for creating responsive, adaptive designs that work across multiple screen sizes
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <span class="skill-badge"><i class="fas fa-clock mr-2"></i> 3 Lessons</span>
+                <span class="skill-badge"><i class="fas fa-tasks mr-2"></i> 12+ Exercises</span>
+                <span class="skill-badge"><i class="fas fa-project-diagram mr-2"></i> 1 Project</span>
+                <span class="skill-badge"><i class="fas fa-certificate mr-2"></i> Skills Assessment</span>
+            </div>
+        </div>
+        
+        <!-- Introduction -->
+        <div class="lesson-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Week 3 Overview</h2>
+            <p class="text-gray-700 mb-4">
+                This week, we'll dive deep into Figma's powerful Auto Layout feature and responsive design principles. You'll learn how to create flexible, adaptive designs that automatically adjust to different content and screen sizes.
+            </p>
+            <p class="text-gray-700">
+                Mastering Auto Layout is essential for modern UI design workflows, enabling you to build consistent, responsive interfaces faster and collaborate more effectively with developers. By the end of this week, you'll be able to create complex layouts that work seamlessly across multiple devices.
+            </p>
+        </div>
+        
+        <!-- Lesson 7: Auto Layout Fundamentals -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 7: Auto Layout Fundamentals</h2>
+            <p class="text-gray-600 mb-6">Master the core concepts of Auto Layout for consistent spacing and alignment</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Direction & Distribution</h4>
+                        <p class="text-gray-700 mb-3">Understanding layout flow:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt-v text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Vertical:</strong> Stack elements from top to bottom</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt-h text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Horizontal:</strong> Arrange elements from left to right</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-align-left text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Alignment:</strong> Control how items align within the container</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-object-group text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Distribution:</strong> Space items evenly or pack them together</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Spacing & Padding</h4>
+                        <p class="text-gray-700 mb-3">Containing and separating elements:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Item Spacing:</strong> Space between elements in the layout</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-border-all text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Padding:</strong> Space between container edge and elements</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-compress-arrows-alt text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Nested Padding:</strong> Multiple padding layers in nested layouts</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-ruler-combined text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Consistent Values:</strong> Use spacing tokens for uniformity</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Resizing Behavior</h4>
+                        <p class="text-gray-700 mb-3">How elements respond to content changes:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-compress text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Hug Contents:</strong> Container shrinks to fit its children</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-expand text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Fill Container:</strong> Element expands to fill available space</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt-h text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Fixed Width/Height:</strong> Maintain specific dimensions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-text-width text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Text Constraints:</strong> Control how text elements resize</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="layout-visual">
+                    <h4 class="font-bold text-gray-800 mb-3">Auto Layout Direction Examples</h4>
+                    
+                    <div class="mb-6">
+                        <h5 class="font-medium text-gray-700 mb-2">Vertical Layout</h5>
+                        <div class="layout-example">
+                            <div style="display: flex; flex-direction: column; gap: 12px; width: 200px;">
+                                <div class="layout-box">Item 1</div>
+                                <div class="layout-box">Item 2</div>
+                                <div class="layout-box">Item 3</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h5 class="font-medium text-gray-700 mb-2">Horizontal Layout</h5>
+                        <div class="layout-example">
+                            <div style="display: flex; gap: 12px;">
+                                <div class="layout-box">Item 1</div>
+                                <div class="layout-box">Item 2</div>
+                                <div class="layout-box">Item 3</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h5 class="font-medium text-gray-700 mb-2">Horizontal Layout with Fill Container</h5>
+                        <div class="layout-example">
+                            <div style="display: flex; gap: 12px; width: 300px;">
+                                <div class="layout-box" style="flex: 0 0 auto;">Fixed</div>
+                                <div class="layout-box" style="flex: 1;">Fill</div>
+                                <div class="layout-box" style="flex: 0 0 auto;">Fixed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Simple Lists</h4>
+                            <p class="text-gray-700">Design a vertical list of items (text layers) and apply Auto Layout to create consistent spacing between them. Experiment with different spacing values and alignment options.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Build Navigation Bars</h4>
+                            <p class="text-gray-700">Create a horizontal navigation bar with multiple menu items. Use Auto Layout to ensure consistent spacing and alignment. Add padding to create space around the menu items.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Design Card Layouts</h4>
+                            <p class="text-gray-700">Build a card component with an image, title, description, and button. Use vertical Auto Layout to stack these elements and horizontal Auto Layout for the button section.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Experiment with Resizing</h4>
+                            <p class="text-gray-700">Test different resizing behaviors (Hug, Fill) on various elements in your layouts. See how changing text content affects containers with different resizing settings.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Combine Layouts</h4>
+                            <p class="text-gray-700">Create a complex interface by combining multiple Auto Layout containers. For example, build a sidebar with a vertical navigation and a main content area with horizontal card layouts.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Essential Auto Layout Shortcuts</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Add Auto Layout</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Shift+A</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Remove Auto Layout</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Shift+Alt+A</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Increase Spacing</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Alt+→</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Decrease Spacing</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Alt+←</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Build a User Profile Card</h4>
+                <p class="text-gray-700 mb-4">Create a responsive user profile card using Auto Layout fundamentals:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Design a card container with padding and a subtle background.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Add a horizontal layout for the profile image and user info.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Create a vertical layout for the user details (name, title, bio).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Add a horizontal button group with "Follow" and "Message" buttons.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Experiment with different resizing behaviors for each element.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Test how the card responds to different content lengths.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand Auto Layout direction, spacing, padding, and resizing behaviors. Your card should maintain proper spacing and alignment regardless of content length.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 8: Advanced Auto Layout Techniques -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 8: Advanced Auto Layout Techniques</h2>
+            <p class="text-gray-600 mb-6">Master nested layouts, constraints, and responsive behaviors</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Nested Auto Layouts</h4>
+                        <p class="text-gray-700 mb-3">Building complex structures:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-sitemap text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Hierarchical Structure:</strong> Auto Layout containers within containers</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-layer-group text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Complex Components:</strong> Build sophisticated UI elements</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-crop-alt text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Independent Control:</strong> Each level has its own layout rules</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-code-branch text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Flexible Architecture:</strong> Easy to modify and extend</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Absolute Positioning</h4>
+                        <p class="text-gray-700 mb-3">Breaking out of the layout flow:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Manual Positioning:</strong> Place elements anywhere in container</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bullseye text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Overlay Elements:</strong> Create badges, indicators, and icons</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-compress text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Ignored by Layout:</strong> Absolute elements don't affect spacing</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-crosshairs text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Precise Control:</strong> Position with pixel accuracy</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Constraints & Sizing</h4>
+                        <p class="text-gray-700 mb-3">Advanced sizing controls:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-compress-arrows-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Min/Max Width:</strong> Set boundaries for element sizing</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt-v text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Min/Max Height:</strong> Control vertical dimension limits</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-text-height text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Text Constraints:</strong> Fixed, Auto, or Truncate text behavior</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-expand-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Responsive Behavior:</strong> Elements adapt to container changes</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="layout-visual">
+                    <h4 class="font-bold text-gray-800 mb-3">Nested Auto Layout Example</h4>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="text-center mb-4 font-medium">Card Component</div>
+                        
+                        <!-- Main Card Container -->
+                        <div style="border: 2px solid #06b6d4; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                            <div class="text-center text-sm text-cyan-600 mb-2">Vertical Auto Layout (Card)</div>
+                            
+                            <!-- Header Section -->
+                            <div style="border: 2px solid #10b981; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
+                                <div class="text-center text-sm text-green-600 mb-2">Horizontal Auto Layout (Header)</div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div class="layout-box" style="background: #10b981;">Title</div>
+                                    <div class="layout-box" style="background: #10b981;">Actions</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Content Section -->
+                            <div style="border: 2px solid #f59e0b; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
+                                <div class="text-center text-sm text-amber-600 mb-2">Vertical Auto Layout (Content)</div>
+                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                    <div class="layout-box" style="background: #f59e0b;">Content Line 1</div>
+                                    <div class="layout-box" style="background: #f59e0b;">Content Line 2</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Footer Section -->
+                            <div style="border: 2px solid #8b5cf6; border-radius: 6px; padding: 12px;">
+                                <div class="text-center text-sm text-purple-600 mb-2">Horizontal Auto Layout (Footer)</div>
+                                <div style="display: flex; gap: 8px;">
+                                    <div class="layout-box" style="background: #8b5cf6; flex: 1;">Button 1</div>
+                                    <div class="layout-box" style="background: #8b5cf6; flex: 1;">Button 2</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center text-sm text-gray-600">
+                            Each colored section represents a separate Auto Layout container with its own properties
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Complex Card Components</h4>
+                            <p class="text-gray-700">Build a product card with nested Auto Layouts for the image, content, and action sections. Use absolute positioning for a "Sale" badge overlay on the image.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Build Responsive Navigation Menus</h4>
+                            <p class="text-gray-700">Create a navigation bar that adapts to different screen widths. Use nested horizontal and vertical layouts with constraints to handle wrapping on smaller screens.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Design Adaptive Form Layouts</h4>
+                            <p class="text-gray-700">Build a multi-field form that rearranges from horizontal to vertical layout based on container width. Use min/max constraints to control the breakpoints.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Implement Absolute Positioning</h4>
+                            <p class="text-gray-700">Add absolutely positioned elements to your components, such as notification badges, status indicators, or decorative elements that overlay the main content.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Test Min/Max Constraints</h4>
+                            <p class="text-gray-700">Apply minimum and maximum width/height constraints to various elements in your layouts. Test how they respond to content changes and container resizing.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Auto Layout Constraints Matrix</h4>
+                    <table class="property-table">
+                        <thead>
+                            <tr>
+                                <th>Constraint Type</th>
+                                <th>Use Case</th>
+                                <th>Example</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Hug Contents</td>
+                                <td>Elements with variable content</td>
+                                <td>Buttons with different text lengths</td>
+                                <td>Container sizes to fit content</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Fill Container</td>
+                                <td>Elements that should expand</td>
+                                <td>Main content area</td>
+                                <td>Element fills available space</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Fixed Size</td>
+                                <td>Elements with consistent dimensions</td>
+                                <td>Icons, avatars</td>
+                                <td>Maintains exact dimensions</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Min/Max Constraints</td>
+                                <td>Elements with flexible but bounded sizes</td>
+                                <td>Text containers, responsive cards</td>
+                                <td>Stays within size boundaries</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Create a Responsive Product Card</h4>
+                <p class="text-gray-700 mb-4">Build a product card component that adapts to different content lengths and screen sizes using nested Auto Layout and min/max constraints:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Create the main card container with vertical Auto Layout and padding.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Add an image section with fixed aspect ratio and an absolute-positioned "Sale" badge.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Build a content section with product title, description, and price using vertical Auto Layout.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Create an action section with horizontal Auto Layout for buttons.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Apply min/max width constraints to prevent the card from becoming too narrow or wide.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Test the card with different product titles and descriptions to ensure proper adaptation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Create multiple card instances in a grid layout to test responsive behavior.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should be able to create complex nested Auto Layout structures, use absolute positioning effectively, apply min/max constraints for responsive behavior, and build components that adapt gracefully to different content and container sizes.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 9: Responsive Design Systems -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 9: Responsive Design Systems</h2>
+            <p class="text-gray-600 mb-6">Create adaptive designs that work across all screen sizes and devices</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Breakpoint-Based Design</h4>
+                        <p class="text-gray-700 mb-3">Designing for different screen sizes:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-mobile-alt text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Mobile:</strong> 320px - 767px (single column layouts)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tablet-alt text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Tablet:</strong> 768px - 1023px (expanded layouts)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-laptop text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Desktop:</strong> 1024px+ (full multi-column layouts)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tv text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Large Screens:</strong> 1440px+ (expanded content areas)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Design Approaches</h4>
+                        <p class="text-gray-700 mb-3">Strategies for responsive design:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-mobile text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Mobile-First:</strong> Design for mobile then scale up</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-desktop text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Desktop-First:</strong> Design for desktop then scale down</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt-h text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Adaptive Design:</strong> Discrete layouts for breakpoints</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-compress-arrows-alt text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Fluid Design:</strong> Continuous scaling between breakpoints</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Adaptive Components</h4>
+                        <p class="text-gray-700 mb-3">Components that respond to context:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-th text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Layout Changes:</strong> Rearrange elements for different screens</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-eye-slash text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Content Priority:</strong> Show/hide elements based on space</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-compress text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Size Adaptation:</strong> Adjust sizing and spacing</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-swatchbook text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Variant Systems:</strong> Different variants for breakpoints</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="layout-visual">
+                    <h4 class="font-bold text-gray-800 mb-3">Responsive Breakpoints Visualization</h4>
+                    
+                    <div class="breakpoint-visual">
+                        <div class="breakpoint">
+                            <div class="breakpoint-bar" style="background: #ef4444; width: 80%;"></div>
+                            <div class="breakpoint-label">Mobile</div>
+                            <div class="text-sm text-gray-600">320px - 767px</div>
+                        </div>
+                        
+                        <div class="breakpoint">
+                            <div class="breakpoint-bar" style="background: #f59e0b; width: 90%;"></div>
+                            <div class="breakpoint-label">Tablet</div>
+                            <div class="text-sm text-gray-600">768px - 1023px</div>
+                        </div>
+                        
+                        <div class="breakpoint">
+                            <div class="breakpoint-bar" style="background: #10b981; width: 95%;"></div>
+                            <div class="breakpoint-label">Desktop</div>
+                            <div class="text-sm text-gray-600">1024px - 1439px</div>
+                        </div>
+                        
+                        <div class="breakpoint">
+                            <div class="breakpoint-bar" style="background: #3b82f6; width: 100%;"></div>
+                            <div class="breakpoint-label">Large Desktop</div>
+                            <div class="text-sm text-gray-600">1440px+</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <div class="bg-red-100 p-4 rounded-lg">
+                                <i class="fas fa-mobile-alt text-red-500 text-2xl mb-2"></i>
+                                <div class="font-medium">Mobile Layout</div>
+                                <div class="text-sm text-gray-600 mt-1">Single column, stacked elements</div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="bg-amber-100 p-4 rounded-lg">
+                                <i class="fas fa-tablet-alt text-amber-500 text-2xl mb-2"></i>
+                                <div class="font-medium">Tablet Layout</div>
+                                <div class="text-sm text-gray-600 mt-1">Two columns, expanded navigation</div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="bg-green-100 p-4 rounded-lg">
+                                <i class="fas fa-desktop text-green-500 text-2xl mb-2"></i>
+                                <div class="font-medium">Desktop Layout</div>
+                                <div class="text-sm text-gray-600 mt-1">Multi-column, full navigation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create a Responsive Website Layout</h4>
+                            <p class="text-gray-700">Design a website layout that adapts from mobile to desktop. Create separate frames for each breakpoint and use Auto Layout to ensure elements rearrange properly.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Design Adaptive Components</h4>
+                            <p class="text-gray-700">Build navigation components, card layouts, and form elements that change their appearance and behavior across different breakpoints.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Build a Mobile-to-Desktop Design System</h4>
+                            <p class="text-gray-700">Create a comprehensive design system that includes components, spacing, and typography scales for multiple breakpoints.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Test Across Screen Sizes</h4>
+                            <p class="text-gray-700">Use Figma's prototyping features to create interactions between different breakpoint versions and test the responsive behavior.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Implement Responsive Grid Systems</h4>
+                            <p class="text-gray-700">Create layout grids that adapt to different screen sizes, with appropriate column counts and gutters for each breakpoint.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Mobile-First vs Desktop-First Approaches</h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                            <h5 class="font-bold text-blue-800 mb-2">Mobile-First Approach</h5>
+                            <ul class="text-blue-700 text-sm space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Start with constraints of mobile screens</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Focus on essential content and functionality</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Progressive enhancement for larger screens</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Better performance on mobile devices</span>
+                                </li>
+                            </ul>
+                            <div class="mt-3 text-xs text-blue-600">Recommended for content-focused sites</div>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                            <h5 class="font-bold text-purple-800 mb-2">Desktop-First Approach</h5>
+                            <ul class="text-purple-700 text-sm space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Start with full feature set on desktop</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Graceful degradation for smaller screens</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Easier to maintain complex layouts</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Better for data-intensive applications</span>
+                                </li>
+                            </ul>
+                            <div class="mt-3 text-xs text-purple-600">Recommended for complex web applications</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Build a Responsive Blog Layout</h4>
+                <p class="text-gray-700 mb-4">Create a blog layout that adapts seamlessly across mobile, tablet, and desktop breakpoints:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Design the mobile version with a stacked layout (header, navigation, content, sidebar, footer).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Create the tablet version with a two-column layout (content and sidebar side by side).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Design the desktop version with a multi-column layout and expanded navigation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Ensure all components (navigation, cards, forms) adapt appropriately at each breakpoint.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Use consistent spacing and typography scales across all breakpoints.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Test the layout by resizing frames and checking how elements reflow.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Create interactive prototypes to demonstrate the responsive behavior.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand breakpoint-based design principles, be able to create adaptive components that work across screen sizes, and know how to build comprehensive responsive design systems that maintain consistency while adapting to different contexts.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Week 3 Project -->
+        <div class="project-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Week 3 Project: Responsive Dashboard</h2>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Project Brief</h3>
+                <p class="text-gray-700 mb-4">
+                    Design a responsive admin dashboard that works seamlessly on mobile, tablet, and desktop screens using advanced Auto Layout techniques.
+                </p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Mobile Layout</h4>
+                            <p class="text-gray-700">Design a mobile-first dashboard with collapsible navigation, stacked cards, and touch-friendly interactive elements. Use vertical Auto Layout throughout.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Tablet Adaptation</h4>
+                            <p class="text-gray-700">Adapt the dashboard for tablet screens with a sidebar navigation, two-column card layouts, and more detailed data visualizations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Desktop Experience</h4>
+                            <p class="text-gray-700">Create a comprehensive desktop dashboard with full sidebar navigation, multi-column card grids, detailed charts, and advanced filtering options.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Adaptive Components</h4>
+                            <p class="text-gray-700">Design navigation, data cards, charts, and form elements that adapt their layout and information density across breakpoints.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Interactive Prototyping</h4>
+                            <p class="text-gray-700">Create connections between breakpoints to demonstrate how the dashboard adapts when resizing the browser window.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 mt-6">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Auto Layout</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Responsive Design</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Breakpoints</span>
+                    <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">Nested Layouts</span>
+                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Adaptive Components</span>
+                </div>
+                
+                <div class="flex justify-between items-center mt-6">
+                    <span class="text-sm text-gray-600">Estimated time: 5 hours</span>
+                </div>
+            </div>
+            
+            <div class="tip-box mt-6">
+                <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-lightbulb mr-2"></i> Project Tips</h4>
+                <p class="text-gray-700">Focus on creating a consistent user experience across all screen sizes while adapting the layout to best utilize the available space. Use nested Auto Layout extensively to build flexible components. Pay attention to information hierarchy and ensure that the most important data remains accessible regardless of screen size.</p>
+            </div>
+        </div>
+        
+        <!-- Learning Outcomes -->
+        <div class="learning-outcome">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">By the end of Week 3, you'll be able to:</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Implement Auto Layout for consistent spacing and alignment, using direction, distribution, padding, and resizing options effectively</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Create complex nested Auto Layout structures with absolute positioning and min/max constraints for sophisticated UI components</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Design responsive components that adapt to different content and screen sizes using breakpoint-based design principles</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Build complete responsive design systems with mobile-first or desktop-first approaches that work across multiple devices</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
+                <h4 class="font-bold text-green-800 mb-2"><i class="fas fa-graduation-cap mr-2"></i> Week 3 Completion</h4>
+                <p class="text-green-700">Congratulations! You've completed Week 3 of Figma Mastery. You now have advanced skills in Auto Layout and responsive design, enabling you to create flexible, adaptive interfaces that work seamlessly across all screen sizes. These skills are essential for modern UI/UX design and will significantly improve your workflow efficiency.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity to skill badges
+        document.querySelectorAll('.skill-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                const skillName = this.textContent.trim();
+                alert(`You've selected: ${skillName}. This skill will be developed throughout Week 3.`);
+            });
+        });
+        
+        // Simple progress tracking
+        let completedLessons = 0;
+        const totalLessons = 3;
+        
+        document.querySelectorAll('.lesson-card').forEach(lesson => {
+            lesson.addEventListener('click', function() {
+                if (!this.classList.contains('completed')) {
+                    this.classList.add('completed');
+                    completedLessons++;
+                    
+                    if (completedLessons === totalLessons) {
+                        alert('Congratulations! You have completed all lessons for Week 3. You can now proceed to the Week 3 Project.');
+                    } else {
+                        alert(`Lesson marked as completed! Progress: ${completedLessons}/${totalLessons} lessons completed.`);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced UX/UI Design Skills</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library for animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #faf5ff 0%, #f0fdf4 50%, #fef7ed 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .section-card {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            margin: 32px 0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-primary {
+            border-top: 6px solid var(--primary);
+        }
+        
+        .card-secondary {
+            border-top: 6px solid var(--secondary);
+        }
+        
+        .card-accent {
+            border-top: 6px solid var(--accent);
+        }
+        
+        .progress-container {
+            background: #e5e7eb;
+            border-radius: 12px;
+            height: 12px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            transition: width 0.5s ease;
+        }
+        
+        .interactive-exercise {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 32px 0;
+            border-left: 6px solid var(--primary);
+        }
+        
+        .quiz-option {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: #e0f2fe;
+        }
+        
+        .quiz-option.correct {
+            border-color: var(--secondary);
+            background: #dcfce7;
+        }
+        
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+        
+        .color-palette {
+            display: flex;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .color-swatch {
+            flex: 1;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .side-nav {
+            position: sticky;
+            top: 100px;
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+        
+        .nav-item {
+            padding: 14px 18px;
+            margin: 6px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+        
+        .nav-item:hover {
+            background: #f3f4f6;
+            color: var(--primary);
+        }
+        
+        .nav-item.active {
+            background: #e0e7ff;
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .badge-primary {
+            background: #e0e7ff;
+            color: var(--primary);
+        }
+        
+        .badge-secondary {
+            background: #d1fae5;
+            color: var(--secondary);
+        }
+        
+        .badge-accent {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .completion-badge {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        
+        .project-submission {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border: 2px dashed #cbd5e1;
+        }
+        
+        .submission-area {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            margin: 16px 0;
+        }
+        
+        .marking-area {
+            background: #f0f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #bae6fd;
+            margin: 16px 0;
+        }
+        
+        .marking-criteria {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .score-display {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 10px;
+        }
+        
+        .typography-sample {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .layout-example {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .grid-visual {
+            display: grid;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .grid-item {
+            background: #e0e7ff;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .interaction-demo {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .demo-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 8px;
+        }
+        
+        .demo-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+        
+        .demo-button:active {
+            transform: translateY(0);
+        }
+        
+        .accessibility-check {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .check-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .section-card {
+                padding: 32px 24px;
+                margin: 24px 0;
+            }
+            
+            .side-nav {
+                position: relative;
+                top: 0;
+                margin-bottom: 32px;
+            }
+        }
+        
+        .color-wheel {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
+            margin: 20px auto;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .type-scale {
+            margin: 24px 0;
+        }
+        
+        .type-item {
+            margin: 16px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+        }
+        
+        .tool-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: white;
+        }
+        
+        .icon-primary {
+            background: var(--primary);
+        }
+        
+        .icon-secondary {
+            background: var(--secondary);
+        }
+        
+        .icon-accent {
+            background: var(--accent);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--secondary);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .floating-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            transform: translateY(100px);
+            opacity: 0;
+        }
+        
+        .floating-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .download-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .download-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+        
+        .certificate-preview {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .certificate-preview:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%238b5cf6" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .certificate-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .certificate-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            margin-bottom: 30px;
+        }
+        
+        .certificate-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 20px 0;
+            padding: 10px 0;
+            border-top: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .certificate-date {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-top: 20px;
+        }
+        
+        .certificate-seal {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-size: 2rem;
+            border: 4px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .persona-example {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .journey-map {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .journey-stage {
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .wireframe-demo {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .testing-method {
+            background: #f0f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            border: 1px solid #bae6fd;
+        }
+
+        .real-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .responsive-demo {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .screen-size {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+        
+        .design-system-preview {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .component-showcase {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .prototype-preview {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prototype-frame {
+            width: 100%;
+            height: 400px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin: 16px 0;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prototype-nav {
+            height: 60px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .prototype-content {
+            padding: 20px;
+            height: calc(100% - 60px);
+            overflow-y: auto;
+        }
+        
+        .prototype-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .prototype-button:hover {
+            background: var(--primary-dark);
+        }
+        
+        .handoff-demo {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #f9fafb;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        
+        .specification-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            border-left: 4px solid var(--primary);
+        }
+             /* Home Button */
+        .home-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(10, 15, 46, 0.7);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(96, 130, 182, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .home-icon:hover {
+            transform: scale(1.1);
+            background: rgba(74, 30, 109, 0.7);
+            border-color: var(--nigeria-green);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+        }
+       
+        
+
+    </style>
+</head>
+<body class="relative">
+        <!-- Home Button -->
+    <a href="./index.html#path" class="home-icon">
+        <i class="fas fa-home text-xl text-blue-300"></i>
+    </a>
+    <!-- Floating Notification -->
+    <div id="notification" class="floating-notification">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="notification-text">Progress saved successfully!</span>
+    </div>
+    
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Side Navigation -->
+            <div class="lg:col-span-1">
+                <div class="side-nav">
+                    <h3 class="font-bold text-lg mb-4 text-gray-800">Advanced UX/UI Skills</h3>
+                    <div class="nav-item active" data-target="overview">Course Overview</div>
+                    <div class="nav-item" data-target="prototyping">Advanced Prototyping</div>
+                    <div class="nav-item" data-target="responsive">Responsive Design</div>
+                    <div class="nav-item" data-target="design-system">Design System Creation</div>
+                    <div class="nav-item" data-target="handoff">Developer Handoff</div>
+                    <div class="nav-item" data-target="projects">Hands-On Projects</div>
+                    <div class="nav-item" data-target="quiz">Knowledge Check</div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold text-sm mb-2 text-gray-600">Your Progress</h4>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Advanced Skills Completion</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">Complete all sections to finish the course</p>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold text-sm mb-2 text-gray-600">Your Scores</h4>
+                        <div class="text-sm space-y-1">
+                            <div class="flex justify-between">
+                                <span>Advanced Prototyping:</span>
+                                <span id="quiz-score-1">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Responsive Design:</span>
+                                <span id="quiz-score-2">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Design Systems:</span>
+                                <span id="quiz-score-3">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Developer Handoff:</span>
+                                <span id="quiz-score-4">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Final Assessment:</span>
+                                <span id="quiz-score-5">Not taken</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold text-sm mb-2 text-gray-600">Course Data</h4>
+                        <div class="flex space-x-2">
+                            <button id="save-progress" class="flex-1 px-3 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-save mr-1"></i> Save
+                            </button>
+                            <button id="load-progress" class="flex-1 px-3 py-2 bg-green-100 hover:bg-green-200 text-green-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-download mr-1"></i> Load
+                            </button>
+                            <button id="reset-progress" class="flex-1 px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-undo mr-1"></i> Reset
+                            </button>
+                        </div>
+                        <div class="mt-3">
+                            <button id="export-data" class="w-full px-3 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-file-export mr-1"></i> Export Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="lg:col-span-3">
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-white bg-opacity-20 text-white text-3xl mb-6">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Advanced UX/UI Design Skills</h1>
+                    <p class="text-xl max-w-3xl mx-auto mb-6 opacity-90">
+                        Professional workflows for modern design teams
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="badge badge-primary"><i class="fas fa-clock mr-1"></i> 6 Weeks</span>
+                        <span class="badge badge-secondary"><i class="fas fa-signal mr-1"></i> Advanced</span>
+                        <span class="badge badge-accent"><i class="fas fa-tasks mr-1"></i> 2 Projects</span>
+                        <span class="badge badge-primary"><i class="fas fa-star mr-1"></i> 5 Quizzes</span>
+                    </div>
+                </div>
+                
+                <!-- Course Overview -->
+                <section id="overview" class="content-section active">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Master Advanced UX/UI Design</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            This advanced course teaches professional workflows and techniques used by top design teams. You'll learn to create sophisticated prototypes, build responsive designs, develop comprehensive design systems, and collaborate effectively with developers.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-bullseye text-purple-500 mr-3"></i> What You'll Master
+                                </h3>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Advanced prototyping with micro-interactions</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Responsive design principles and implementation</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Design system creation and maintenance</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Developer handoff best practices</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Advanced Figma techniques and plugins</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Design workflow optimization</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-tasks text-green-500 mr-3"></i> Course Projects
+                                </h3>
+                                <div class="mb-6">
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Design System</h4>
+                                    <p class="text-gray-700 mb-3">
+                                        Create a comprehensive design system with components, tokens, documentation, and usage guidelines.
+                                    </p>
+                                    <span class="badge badge-primary">Week 1-3</span>
+                                    <span class="badge badge-accent">40 points</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Full App Design</h4>
+                                    <p class="text-gray-700 mb-3">
+                                        Design a complete application with responsive layouts, advanced interactions, and developer handoff documentation.
+                                    </p>
+                                    <span class="badge badge-primary">Week 4-6</span>
+                                    <span class="badge badge-accent">60 points</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="module-card card-accent">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Professional Workflow</h3>
+                            <div class="grid md:grid-cols-3 gap-8 text-center">
+                                <div>
+                                    <div class="tool-icon icon-primary">
+                                        <i class="fas fa-magic"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Prototype</h4>
+                                    <p class="text-gray-700">
+                                        Create interactive prototypes with complex animations and user flows.
+                                    </p>
+                                </div>
+                                <div>
+                                    <div class="tool-icon icon-secondary">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Responsive</h4>
+                                    <p class="text-gray-700">
+                                        Design for all screen sizes with adaptive layouts and components.
+                                    </p>
+                                </div>
+                                <div>
+                                    <div class="tool-icon icon-accent">
+                                        <i class="fas fa-cubes"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Systemize</h4>
+                                    <p class="text-gray-700">
+                                        Build scalable design systems for consistency and efficiency.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10 p-6 bg-purple-50 rounded-2xl border border-purple-200">
+                            <h3 class="text-xl font-bold text-purple-800 mb-3 flex items-center">
+                                <i class="fas fa-info-circle mr-2"></i> Course Completion & Certification
+                            </h3>
+                            <p class="text-purple-700 mb-4">
+                                To earn your certificate:
+                            </p>
+                            <ul class="text-purple-700 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Complete all modules</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Pass quizzes with 80%+</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Submit both projects</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Overall 85%+</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Advanced Prototyping Section -->
+                <section id="prototyping" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Advanced Prototyping</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Advanced prototyping goes beyond simple click-throughs to create realistic, interactive experiences that test complex user flows and micro-interactions.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-magic text-purple-500 mr-3"></i> Micro-Interactions
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Small animations and feedback that enhance user experience and provide meaningful feedback.
+                                </p>
+                                
+                                <div class="prototype-preview">
+                                    <h4 class="font-bold text-gray-800 mb-4">Interactive Button Demo</h4>
+                                    <div class="prototype-frame">
+                                        <div class="prototype-nav">
+                                            <span>Prototype Demo</span>
+                                        </div>
+                                        <div class="prototype-content">
+                                            <p class="mb-4">Click the buttons to see different micro-interactions:</p>
+                                            <div class="flex flex-wrap">
+                                                <button class="prototype-button" id="bounce-btn">Bounce</button>
+                                                <button class="prototype-button" id="pulse-btn">Pulse</button>
+                                                <button class="prototype-button" id="shake-btn">Shake</button>
+                                                <button class="prototype-button" id="rotate-btn">Rotate</button>
+                                            </div>
+                                            <div class="mt-6 p-4 bg-gray-100 rounded-lg">
+                                                <p id="interaction-feedback">No interaction yet</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Types of Micro-Interactions</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-hand-pointer text-purple-500 mt-1 mr-3"></i>
+                                        <span>Button feedback (hover, active states)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-exchange-alt text-purple-500 mt-1 mr-3"></i>
+                                        <span>Page transitions and loading animations</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-bell text-purple-500 mt-1 mr-3"></i>
+                                        <span>Notification indicators and alerts</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-sliders-h text-purple-500 mt-1 mr-3"></i>
+                                        <span>Toggle switches and form interactions</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-sitemap text-green-500 mr-3"></i> Complex User Flows
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Create prototypes that test multi-step processes, conditional logic, and error states.
+                                </p>
+                                
+                                <div class="prototype-preview">
+                                    <h4 class="font-bold text-gray-800 mb-4">Multi-Step Form Demo</h4>
+                                    <div class="prototype-frame">
+                                        <div class="prototype-nav">
+                                            <span>Sign Up Process</span>
+                                        </div>
+                                        <div class="prototype-content">
+                                            <div id="step-1" class="step active">
+                                                <h3 class="font-bold mb-4">Step 1: Account Details</h3>
+                                                <div class="mb-4">
+                                                    <label class="block text-sm font-medium mb-1">Email</label>
+                                                    <input type="email" class="w-full p-2 border rounded" placeholder="your@email.com">
+                                                </div>
+                                                <div class="mb-4">
+                                                    <label class="block text-sm font-medium mb-1">Password</label>
+                                                    <input type="password" class="w-full p-2 border rounded" placeholder="••••••••">
+                                                </div>
+                                                <button class="prototype-button next-step" data-next="2">Continue</button>
+                                            </div>
+                                            <div id="step-2" class="step hidden">
+                                                <h3 class="font-bold mb-4">Step 2: Personal Information</h3>
+                                                <div class="mb-4">
+                                                    <label class="block text-sm font-medium mb-1">Full Name</label>
+                                                    <input type="text" class="w-full p-2 border rounded" placeholder="John Doe">
+                                                </div>
+                                                <div class="mb-4">
+                                                    <label class="block text-sm font-medium mb-1">Phone Number</label>
+                                                    <input type="tel" class="w-full p-2 border rounded" placeholder="(123) 456-7890">
+                                                </div>
+                                                <div class="flex space-x-2">
+                                                    <button class="prototype-button prev-step" data-prev="1">Back</button>
+                                                    <button class="prototype-button next-step" data-next="3">Continue</button>
+                                                </div>
+                                            </div>
+                                            <div id="step-3" class="step hidden">
+                                                <h3 class="font-bold mb-4">Step 3: Confirmation</h3>
+                                                <div class="p-4 bg-green-50 rounded-lg mb-4">
+                                                    <p class="text-green-700">Your account has been created successfully!</p>
+                                                </div>
+                                                <button class="prototype-button prev-step" data-prev="2">Back</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Advanced Prototyping Tools</h4>
+                                <p class="text-gray-700">Figma, Principle, ProtoPie, Framer.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Best Practices
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">For Micro-Interactions</h4>
+                                    <p class="text-sm">Keep animations under 300ms, use easing curves, maintain consistency across the product.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">For User Flows</h4>
+                                    <p class="text-sm">Test edge cases, include error states, prototype the complete journey.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Prototyping Exercise -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-brain text-purple-500 mr-3"></i> Prototyping Exercise
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Match each scenario with the best prototyping approach:
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 1: Testing a complex multi-step checkout process.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="1" data-answer="flow">Complex User Flow</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="1" data-answer="micro">Micro-Interaction</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="1" data-answer="static">Static Mockup</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="1" data-answer="wireframe">Wireframe</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Complex user flows test multi-step processes.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 2: Demonstrating button feedback when clicked.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="2" data-answer="flow">Complex User Flow</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="2" data-answer="micro">Micro-Interaction</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="2" data-answer="static">Static Mockup</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="2" data-answer="wireframe">Wireframe</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Micro-interactions handle button feedback.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 3: Presenting initial layout concepts to stakeholders.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="3" data-answer="flow">Complex User Flow</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="3" data-answer="micro">Micro-Interaction</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="3" data-answer="static">Static Mockup</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="3" data-answer="wireframe">Wireframe</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Static mockups are good for initial concepts.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 4: Exploring page structure without visual design.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="4" data-answer="flow">Complex User Flow</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="4" data-answer="micro">Micro-Interaction</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="4" data-answer="static">Static Mockup</button>
+                                        <button class="quiz-option prototyping-option w-full text-left" data-question="4" data-answer="wireframe">Wireframe</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Wireframes focus on structure without visuals.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-6 py-3 bg-purple-500 hover:bg-purple-600 rounded-lg text-white font-bold check-answers" data-quiz="prototyping">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="prototyping-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Exercise Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="prototyping-score-text">Your score: <span id="prototyping-score">0</span>/<span id="prototyping-total">4</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="prototyping">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Responsive Design Section -->
+                <section id="responsive" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Responsive Design</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Responsive design ensures your interfaces work beautifully across all devices and screen sizes, from mobile phones to desktop monitors.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-mobile-alt text-purple-500 mr-3"></i> Breakpoints & Adaptive Layouts
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Design for multiple screen sizes using strategic breakpoints and adaptive components.
+                                </p>
+                                
+                                <div class="responsive-demo">
+                                    <div class="screen-size">Desktop</div>
+                                    <h4 class="font-bold text-gray-800 mb-4">Layout Adaptation Demo</h4>
+                                    <div class="grid grid-cols-3 gap-4 mb-4">
+                                        <div class="bg-purple-100 rounded-lg p-4 text-center">Nav</div>
+                                        <div class="bg-purple-200 rounded-lg p-4 text-center col-span-2">Content</div>
+                                    </div>
+                                    <div class="flex justify-center space-x-4">
+                                        <button class="demo-button" id="desktop-view">Desktop</button>
+                                        <button class="demo-button" id="tablet-view">Tablet</button>
+                                        <button class="demo-button" id="mobile-view">Mobile</button>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Common Breakpoints</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-mobile text-purple-500 mt-1 mr-3"></i>
+                                        <span>Mobile: &lt; 768px</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-tablet-alt text-purple-500 mt-1 mr-3"></i>
+                                        <span>Tablet: 768px - 1024px</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-laptop text-purple-500 mt-1 mr-3"></i>
+                                        <span>Desktop: &gt; 1024px</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-th text-green-500 mr-3"></i> Flexible Grid Systems
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Create layouts that adapt to available space using flexible grids and relative units.
+                                </p>
+                                
+                                <div class="responsive-demo">
+                                    <div class="screen-size">Flexible Grid</div>
+                                    <h4 class="font-bold text-gray-800 mb-4">Grid Adaptation</h4>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                        <div class="bg-green-100 rounded-lg p-4 text-center">Item 1</div>
+                                        <div class="bg-green-200 rounded-lg p-4 text-center">Item 2</div>
+                                        <div class="bg-green-300 rounded-lg p-4 text-center">Item 3</div>
+                                        <div class="bg-green-400 rounded-lg p-4 text-center">Item 4</div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mt-4">This grid adapts from 1 column (mobile) to 4 columns (desktop).</p>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Relative Units</h4>
+                                <p class="text-gray-700">Use percentages, em, rem, vw, vh instead of fixed pixels for flexible sizing.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Best Practices
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Mobile-First Approach</h4>
+                                    <p class="text-sm">Design for mobile first, then enhance for larger screens.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Content Priority</h4>
+                                    <p class="text-sm">Determine what content is most important on smaller screens.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Touch Targets</h4>
+                                    <p class="text-sm">Ensure interactive elements are at least 44x44px for touch.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Performance</h4>
+                                    <p class="text-sm">Optimize images and assets for different screen sizes.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Responsive Design Exercise -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-tablet-alt text-purple-500 mr-3"></i> Responsive Design Exercise
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Select the best approach for each responsive design scenario:
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 1: Navigation menu on a small screen.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="1" data-answer="hamburger">Hamburger Menu</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="1" data-answer="tabs">Tab Bar</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="1" data-answer="full">Full Menu</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="1" data-answer="dropdown">Dropdown</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Hamburger menus save space on small screens.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 2: Image gallery that works on all devices.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="2" data-answer="grid">Responsive Grid</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="2" data-answer="carousel">Carousel</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="2" data-answer="fixed">Fixed Layout</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="2" data-answer="list">List View</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Responsive grid adapts to different screen sizes.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 3: Ensuring text remains readable on all screens.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="3" data-answer="relative">Relative Units</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="3" data-answer="fixed">Fixed Sizes</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="3" data-answer="breakpoints">Breakpoints</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="3" data-answer="images">Image Scaling</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Relative units (em, rem) scale with screen size.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 4: Designing for touch interaction on mobile.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="4" data-answer="targets">Touch Targets</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="4" data-answer="hover">Hover Effects</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="4" data-answer="keyboard">Keyboard Navigation</button>
+                                        <button class="quiz-option responsive-option w-full text-left" data-question="4" data-answer="mouse">Mouse Precision</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Touch targets ensure buttons are easily tappable.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-6 py-3 bg-purple-500 hover:bg-purple-600 rounded-lg text-white font-bold check-answers" data-quiz="responsive">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="responsive-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Exercise Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="responsive-score-text">Your score: <span id="responsive-score">0</span>/<span id="responsive-total">4</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="responsive">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Design System Creation Section -->
+                <section id="design-system" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Design System Creation</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Design systems create consistency, efficiency, and scalability across products and teams by establishing reusable components and clear guidelines.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-palette text-purple-500 mr-3"></i> Foundations
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    The core elements that define your visual language: color, typography, spacing, and iconography.
+                                </p>
+                                
+                                <div class="design-system-preview">
+                                    <h4 class="font-bold text-gray-800 mb-4">Color System</h4>
+                                    <div class="color-palette">
+                                        <div class="color-swatch" style="background: #8b5cf6;">Primary</div>
+                                        <div class="color-swatch" style="background: #10b981;">Secondary</div>
+                                        <div class="color-swatch" style="background: #f59e0b;">Accent</div>
+                                        <div class="color-swatch" style="background: #1f2937; color: white;">Neutral</div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-gray-800 mb-4 mt-6">Typography Scale</h4>
+                                    <div class="type-scale">
+                                        <div class="type-item">
+                                            <h1 class="text-4xl font-bold">Heading 1</h1>
+                                            <p class="text-sm text-gray-600">Playfair Display, 36px, Bold</p>
+                                        </div>
+                                        <div class="type-item">
+                                            <h2 class="text-2xl font-bold">Heading 2</h2>
+                                            <p class="text-sm text-gray-600">Playfair Display, 24px, Bold</p>
+                                        </div>
+                                        <div class="type-item">
+                                            <p class="text-lg">Body Large</p>
+                                            <p class="text-sm text-gray-600">Inter, 18px, Regular</p>
+                                        </div>
+                                        <div class="type-item">
+                                            <p>Body Regular</p>
+                                            <p class="text-sm text-gray-600">Inter, 16px, Regular</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Foundation Elements</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-fill-drip text-purple-500 mt-1 mr-3"></i>
+                                        <span>Color palette with semantic names</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-font text-purple-500 mt-1 mr-3"></i>
+                                        <span>Typography scale and hierarchy</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-ruler-combined text-purple-500 mt-1 mr-3"></i>
+                                        <span>Spacing system (4px or 8px base)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-icons text-purple-500 mt-1 mr-3"></i>
+                                        <span>Icon library with consistent style</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-puzzle-piece text-green-500 mr-3"></i> Components & Patterns
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Reusable UI components and interaction patterns that maintain consistency across the product.
+                                </p>
+                                
+                                <div class="design-system-preview">
+                                    <h4 class="font-bold text-gray-800 mb-4">Component Examples</h4>
+                                    
+                                    <div class="component-showcase">
+                                        <h5 class="font-bold mb-2">Buttons</h5>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <button class="px-4 py-2 bg-purple-500 text-white rounded-lg">Primary</button>
+                                            <button class="px-4 py-2 bg-white text-purple-500 border border-purple-500 rounded-lg">Secondary</button>
+                                            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg">Tertiary</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="component-showcase">
+                                        <h5 class="font-bold mb-2">Form Elements</h5>
+                                        <div class="space-y-4">
+                                            <div>
+                                                <label class="block text-sm font-medium mb-1">Input Field</label>
+                                                <input type="text" class="w-full p-2 border rounded-lg" placeholder="Enter text">
+                                            </div>
+                                            <div>
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="mr-2">
+                                                    <span>Checkbox</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="component-showcase">
+                                        <h5 class="font-bold mb-2">Cards</h5>
+                                        <div class="bg-white border rounded-lg p-4 shadow-sm">
+                                            <h6 class="font-bold mb-2">Card Title</h6>
+                                            <p class="text-sm text-gray-600">This is a card component with consistent styling.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Component Documentation</h4>
+                                <p class="text-gray-700">Include usage guidelines, variants, states, and code examples for each component.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Design System Benefits
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Consistency</h4>
+                                    <p class="text-sm">Uniform experience across all products and platforms.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Efficiency</h4>
+                                    <p class="text-sm">Reusable components speed up design and development.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Scalability</h4>
+                                    <p class="text-sm">Easy to maintain and expand as products grow.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Collaboration</h4>
+                                    <p class="text-sm">Shared language between designers and developers.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Design System Exercise -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-cubes text-purple-500 mr-3"></i> Design System Exercise
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Identify which design system element is needed for each scenario:
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 1: Ensuring all buttons look and behave consistently.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="1" data-answer="component">Button Component</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="1" data-answer="color">Color Token</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="1" data-answer="spacing">Spacing Scale</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="1" data-answer="typography">Typography Scale</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Button components ensure consistent appearance and behavior.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 2: Maintaining consistent text hierarchy across the application.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="2" data-answer="component">Button Component</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="2" data-answer="color">Color Token</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="2" data-answer="spacing">Spacing Scale</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="2" data-answer="typography">Typography Scale</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Typography scale defines text hierarchy consistently.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 3: Ensuring consistent spacing between elements.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="3" data-answer="component">Button Component</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="3" data-answer="color">Color Token</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="3" data-answer="spacing">Spacing Scale</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="3" data-answer="typography">Typography Scale</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Spacing scale provides consistent margins and padding.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 4: Maintaining brand colors across all interfaces.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="4" data-answer="component">Button Component</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="4" data-answer="color">Color Token</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="4" data-answer="spacing">Spacing Scale</button>
+                                        <button class="quiz-option design-system-option w-full text-left" data-question="4" data-answer="typography">Typography Scale</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Color tokens ensure consistent brand colors.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-6 py-3 bg-purple-500 hover:bg-purple-600 rounded-lg text-white font-bold check-answers" data-quiz="design-system">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="design-system-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Exercise Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="design-system-score-text">Your score: <span id="design-system-score">0</span>/<span id="design-system-total">4</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="design-system">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Developer Handoff Section -->
+                <section id="handoff" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Developer Handoff</h2>
+                        
+                        <p class="text-gray-800 mb-6 text-lg">
+                            Effective developer handoff ensures designs are implemented accurately by providing clear specifications, assets, and documentation.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-code text-purple-500 mr-3"></i> Specifications & Documentation
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Clear documentation that communicates design decisions, measurements, and interactions to developers.
+                                </p>
+                                
+                                <div class="handoff-demo">
+                                    <h4 class="font-bold text-gray-800 mb-4">Component Specifications</h4>
+                                    
+                                    <div class="specification-box">
+                                        <h5 class="font-bold mb-2">Button Component</h5>
+                                        <div class="flex items-center justify-between mb-3">
+                                            <div class="flex space-x-2">
+                                                <button class="px-4 py-2 bg-purple-500 text-white rounded-lg">Primary Button</button>
+                                            </div>
+                                            <div class="text-sm text-gray-600">Height: 40px</div>
+                                        </div>
+                                        
+                                        <div class="grid grid-cols-2 gap-4 text-sm">
+                                            <div>
+                                                <p class="font-medium">Padding</p>
+                                                <p>16px horizontal, 8px vertical</p>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">Border Radius</p>
+                                                <p>8px</p>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">Background Color</p>
+                                                <p>Primary-500 (#8b5cf6)</p>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">Text Color</p>
+                                                <p>White (#FFFFFF)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="specification-box mt-4">
+                                        <h5 class="font-bold mb-2">Spacing Example</h5>
+                                        <div class="flex items-center justify-between p-4 bg-gray-100 rounded-lg">
+                                            <div class="text-sm">Card padding</div>
+                                            <div class="text-sm font-medium">16px (1rem)</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Specification Elements</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-ruler text-purple-500 mt-1 mr-3"></i>
+                                        <span>Measurements and spacing</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-fill-drip text-purple-500 mt-1 mr-3"></i>
+                                        <span>Color values and tokens</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-font text-purple-500 mt-1 mr-3"></i>
+                                        <span>Typography details</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-arrows-alt text-purple-500 mt-1 mr-3"></i>
+                                        <span>Responsive behavior</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-file-export text-green-500 mr-3"></i> Assets & Export
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Preparing and exporting design assets in formats and sizes needed for development.
+                                </p>
+                                
+                                <div class="handoff-demo">
+                                    <h4 class="font-bold text-gray-800 mb-4">Asset Export Example</h4>
+                                    
+                                    <div class="flex items-center justify-between p-4 bg-gray-100 rounded-lg mb-4">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-image text-purple-500 mr-3"></i>
+                                            <div>
+                                                <p class="font-medium">User Avatar</p>
+                                                <p class="text-sm text-gray-600">avatar.png</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-sm">
+                                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded">@1x, @2x, @3x</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between p-4 bg-gray-100 rounded-lg">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-icons text-green-500 mr-3"></i>
+                                            <div>
+                                                <p class="font-medium">Search Icon</p>
+                                                <p class="text-sm text-gray-600">search.svg</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-sm">
+                                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded">SVG</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                                        <h5 class="font-bold mb-2">Export Settings</h5>
+                                        <div class="text-sm space-y-1">
+                                            <p>• PNG for complex images</p>
+                                            <p>• SVG for icons and simple graphics</p>
+                                            <p>• JPG for photographs</p>
+                                            <p>• Export multiple sizes for different resolutions</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Handoff Tools</h4>
+                                <p class="text-gray-700">Figma, Zeplin, Avocode, Abstract.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Best Practices
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Clear Communication</h4>
+                                    <p class="text-sm">Use descriptive names, provide context, and document interactions.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Organized Files</h4>
+                                    <p class="text-sm">Keep design files clean with proper layers and groups.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Consistent Naming</h4>
+                                    <p class="text-sm">Use consistent naming conventions for layers and assets.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Version Control</h4>
+                                    <p class="text-sm">Maintain version history and document changes.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Developer Handoff Exercise -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-handshake text-purple-500 mr-3"></i> Developer Handoff Exercise
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Select the best practice for each handoff scenario:
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 1: Communicating button padding to developers.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="1" data-answer="specs">Provide specifications</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="1" data-answer="screenshot">Send a screenshot</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="1" data-answer="verbal">Explain verbally</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="1" data-answer="code">Write the code yourself</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Clear specifications ensure accurate implementation.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 2: Preparing icons for development.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="2" data-answer="svg">Export as SVG</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="2" data-answer="png">Export as PNG</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="2" data-answer="jpg">Export as JPG</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="2" data-answer="pdf">Export as PDF</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            SVG is scalable and maintains quality at any size.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 3: Organizing design files for handoff.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="3" data-answer="organized">Use clear naming and grouping</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="3" data-answer="messy">Keep original messy layers</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="3" data-answer="hidden">Hide unnecessary layers</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="3" data-answer="flatten">Flatten all layers</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Clear naming and grouping helps developers understand the structure.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 4: Documenting interactive components.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="4" data-answer="states">Document all states</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="4" data-answer="default">Show only default state</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="4" data-answer="prototype">Create a prototype</button>
+                                        <button class="quiz-option handoff-option w-full text-left" data-question="4" data-answer="video">Record a video</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Documenting all states ensures complete implementation.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-6 py-3 bg-purple-500 hover:bg-purple-600 rounded-lg text-white font-bold check-answers" data-quiz="handoff">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="handoff-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Exercise Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="handoff-score-text">Your score: <span id="handoff-score">0</span>/<span id="handoff-total">4</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="handoff">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Hands-On Projects Section -->
+                <section id="projects" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Hands-On Projects</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Apply your advanced skills to real-world projects that demonstrate professional workflows and techniques.
+                        </p>
+                        
+                        <div class="project-card card-primary">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-cubes text-purple-500 mr-3"></i> Project 1: Design System
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Create a comprehensive design system for a fictional company or product, including all foundational elements and reusable components.
+                            </p>
+                            
+                            <div class="project-submission">
+                                <h4 class="font-bold text-gray-800 mb-3">Project Requirements</h4>
+                                <ul class="text-gray-700 space-y-2 mb-6">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Define color palette with semantic tokens</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Establish typography scale and hierarchy</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Create spacing system and layout grids</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Design 10+ reusable UI components</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Document usage guidelines and best practices</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Create example screens demonstrating the system</span>
+                                    </li>
+                                </ul>
+                                
+                                <div class="submission-area">
+                                    <h4 class="font-bold text-gray-800 mb-3">Submit Your Project</h4>
+                                    <textarea class="w-full bg-gray-50 border border-gray-200 rounded-lg p-4 text-gray-700 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 project-submission-text" rows="6" data-project="1" placeholder="Provide a link to your design system (e.g., Figma file) or paste key details here. Include any attachments via the button below."></textarea>
+                                    <div class="mt-4 flex items-center space-x-4">
+                                        <input type="file" id="project1-file" class="hidden" multiple>
+                                        <label for="project1-file" class="inline-flex items-center px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 cursor-pointer transition-colors">
+                                            <i class="fas fa-paperclip mr-2"></i> Attach Files (Figma, PDF, Images)
+                                        </label>
+                                        <button class="px-4 py-2 bg-purple-500 hover:bg-purple-600 rounded-lg text-white font-medium submit-project" data-project="1">
+                                            Submit Project 1
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="marking-area mt-6">
+                                <h4 class="font-bold text-gray-800 mb-3">Assessment Criteria</h4>
+                                <div class="marking-criteria">
+                                    <h5 class="font-semibold text-gray-700 mb-2">Foundations (15 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Comprehensive color, typography, spacing systems.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Components (20 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Well-designed, reusable components with variants.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Documentation (10 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Clear usage guidelines and examples.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Consistency (10 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Cohesive visual language throughout.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Examples (5 points)</h5>
+                                    <p class="text-gray-600 text-sm">Screens demonstrating the system in use.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card card-secondary mt-8">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-mobile-alt text-green-500 mr-3"></i> Project 2: Full App Design
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Design a complete mobile or web application from concept to developer handoff, using your design system and advanced prototyping techniques.
+                            </p>
+                            
+                            <div class="project-submission">
+                                <h4 class="font-bold text-gray-800 mb-3">Project Requirements</h4>
+                                <ul class="text-gray-700 space-y-2 mb-6">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Define user flows and information architecture</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Create wireframes for key screens</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Design high-fidelity mockups for all screens</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Build interactive prototype with complex flows</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Ensure responsive design for multiple breakpoints</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Create comprehensive developer handoff documentation</span>
+                                    </li>
+                                </ul>
+                                
+                                <div class="submission-area">
+                                    <h4 class="font-bold text-gray-800 mb-3">Submit Your Project</h4>
+                                    <textarea class="w-full bg-gray-50 border border-gray-200 rounded-lg p-4 text-gray-700 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 project-submission-text" rows="6" data-project="2" placeholder="Provide a link to your app design (e.g., Figma prototype) or paste key details here. Include any attachments via the button below."></textarea>
+                                    <div class="mt-4 flex items-center space-x-4">
+                                        <input type="file" id="project2-file" class="hidden" multiple>
+                                        <label for="project2-file" class="inline-flex items-center px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 cursor-pointer transition-colors">
+                                            <i class="fas fa-paperclip mr-2"></i> Attach Files (Figma, videos, documentation)
+                                        </label>
+                                        <button class="px-4 py-2 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium submit-project" data-project="2">
+                                            Submit Project 2
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="marking-area mt-6">
+                                <h4 class="font-bold text-gray-800 mb-3">Assessment Criteria</h4>
+                                <div class="marking-criteria">
+                                    <h5 class="font-semibold text-gray-700 mb-2">User Experience (15 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Intuitive flows, clear information architecture.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Visual Design (20 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Polished, consistent visual execution.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Prototyping (15 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Interactive prototype with complex flows.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Responsive Design (10 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Adaptive layouts for multiple screen sizes.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Handoff Documentation (10 points)</h5>
+                                    <p class="text-gray-600 text-sm">Comprehensive specs for development.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 bg-amber-50 rounded-2xl border border-amber-200 mt-8">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Project Tips
+                            </h3>
+                            <ul class="text-amber-700 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Start with user research and problem definition</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Use your design system consistently throughout</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Test prototypes with real users when possible</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Document your design decisions and process</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Knowledge Check Section -->
+                <section id="quiz" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Final Knowledge Check</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Review all advanced concepts with this comprehensive quiz.
+                        </p>
+                        
+                        <div class="interactive-exercise">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-graduation-cap text-purple-500 mr-3"></i> Final Assessment
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Score 80%+ to pass.
+                            </p>
+                            
+                            <div class="space-y-8">
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">1. Which is NOT a benefit of design systems?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="consistency">Consistency</button>
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="efficiency">Efficiency</button>
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="rigidity">Rigidity</button>
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="scalability">Scalability</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Rigidity is not a benefit; good design systems allow for flexibility.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">2. What's the recommended touch target size for mobile?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="32">32x32px</button>
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="44">44x44px</button>
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="24">24x24px</button>
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="56">56x56px</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            44x44px is the recommended minimum touch target size.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">3. Which file format is best for icons?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="jpg">JPG</button>
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="png">PNG</button>
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="svg">SVG</button>
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="gif">GIF</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            SVG is scalable and maintains quality at any size.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">4. What does a design system foundation include?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="colors">Colors, typography, spacing</button>
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="components">Buttons, forms, cards</button>
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="templates">Page templates</button>
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="content">Content guidelines</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Foundations include colors, typography, and spacing.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">5. What is the purpose of micro-interactions?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="decoration">Visual decoration</button>
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="feedback">Provide user feedback</button>
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="entertainment">Entertain users</button>
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="complexity">Add complexity</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Micro-interactions provide meaningful feedback to users.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 text-center">
+                                <button class="px-6 py-3 bg-purple-500 hover:bg-purple-600 rounded-lg text-white font-bold check-answers" data-quiz="final">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="final-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Final Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="final-score-text">Your score: <span id="final-score">0</span>/<span id="final-total">5</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="final">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Certificate Section -->
+                        <div class="mt-10 p-6 bg-purple-50 rounded-2xl border border-purple-200">
+                            <h3 class="text-xl font-bold text-purple-800 mb-3 flex items-center">
+                                <i class="fas fa-award mr-2"></i> Course Completion
+                            </h3>
+                            <p class="text-purple-700 mb-4">
+                                Complete all requirements to earn your certificate.
+                            </p>
+                            <ul class="text-purple-700 space-y-2 mb-4">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>100% module progress</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>80%+ on quizzes</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Submit both projects</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>85%+ overall</span>
+                                </li>
+                            </ul>
+                            
+                            <div class="certificate-preview">
+                                <div class="certificate-title">Certificate of Completion</div>
+                                <div class="certificate-subtitle">Advanced UX/UI Design Skills</div>
+                                <div class="certificate-seal">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <div class="certificate-name" id="certificate-name">Student Name</div>
+                                <div class="text-gray-700">has successfully completed the Advanced UX/UI Design Skills course, demonstrating proficiency in advanced prototyping, responsive design, design system creation, and developer handoff.</div>
+                                <div class="certificate-date" id="certificate-date">Issued on: </div>
+                            </div>
+                            
+                            <div class="text-center mt-6">
+                                <input type="text" id="student-name" class="px-4 py-2 border border-gray-300 rounded-lg mb-4 w-full max-w-md" placeholder="Enter your name for the certificate">
+                                <button class="completion-badge" id="request-certificate">
+                                    <i class="fas fa-certificate mr-2"></i> Request Certificate
+                                </button>
+                                <button class="download-btn ml-4 hidden" id="download-certificate">
+                                    <i class="fas fa-download mr-2"></i> Download Certificate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-16 py-8 text-center border-t border-gray-200">
+            <p class="text-gray-600">© 2025 Advanced UX/UI Design Skills</p>
+            <p class="text-gray-500 text-sm mt-2">Professional workflows for modern design teams</p>
+        </footer>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Student progress
+        let studentProgress = {
+            'prototyping-quiz': 0,
+            'responsive-quiz': 0,
+            'design-system-quiz': 0,
+            'handoff-quiz': 0,
+            'final-quiz': 0,
+            'prototyping-answers': {},
+            'responsive-answers': {},
+            'design-system-answers': {},
+            'handoff-answers': {},
+            'final-answers': {},
+            'project1-submitted': false,
+            'project2-submitted': false,
+            'project1-text': '',
+            'project2-text': '',
+            'active-section': 'overview',
+            'student-name': '',
+            'certificate-issued': false
+        };
+
+        // Correct answers
+        const correctAnswers = {
+            'prototyping': {
+                '1': 'flow',
+                '2': 'micro',
+                '3': 'static',
+                '4': 'wireframe'
+            },
+            'responsive': {
+                '1': 'hamburger',
+                '2': 'grid',
+                '3': 'relative',
+                '4': 'targets'
+            },
+            'design-system': {
+                '1': 'component',
+                '2': 'typography',
+                '3': 'spacing',
+                '4': 'color'
+            },
+            'handoff': {
+                '1': 'specs',
+                '2': 'svg',
+                '3': 'organized',
+                '4': 'states'
+            },
+            'final': {
+                '1': 'rigidity',
+                '2': '44',
+                '3': 'svg',
+                '4': 'colors',
+                '5': 'feedback'
+            }
+        };
+
+        // Quiz class map
+        const quizClassMap = {
+            'prototyping': 'prototyping-option',
+            'responsive': 'responsive-option',
+            'design-system': 'design-system-option',
+            'handoff': 'handoff-option',
+            'final': 'final-quiz-option'
+        };
+
+        // Navigation setup
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    contentSections.forEach(section => {
+                        section.classList.add('hidden');
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(targetId).classList.remove('hidden');
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    studentProgress['active-section'] = targetId;
+                    updateProgress();
+                    saveProgress();
+                });
+            });
+            
+            if (studentProgress['active-section']) {
+                const activeNav = document.querySelector(`[data-target="${studentProgress['active-section']}"]`);
+                if (activeNav) activeNav.click();
+            }
+        }
+
+        // Interactions setup
+        function setupInteractions() {
+            // Quiz options
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const parent = this.closest('.bg-white');
+                    if (parent) {
+                        const qId = this.getAttribute('data-question');
+                        parent.querySelectorAll('.quiz-option').forEach(opt => {
+                            if (opt.getAttribute('data-question') === qId) opt.classList.remove('selected');
+                        });
+                    }
+                    this.classList.add('selected');
+                    saveAnswer(this);
+                });
+            });
+
+            // Check answers buttons
+            document.querySelectorAll('.check-answers').forEach(button => {
+                button.addEventListener('click', function() {
+                    const quizType = this.getAttribute('data-quiz');
+                    checkQuizAnswers(quizType);
+                });
+            });
+
+            // Save score buttons
+            document.querySelectorAll('.save-score').forEach(button => {
+                button.addEventListener('click', function() {
+                    const quizType = this.getAttribute('data-quiz');
+                    saveQuizScore(quizType);
+                });
+            });
+
+            // Submit project buttons
+            document.querySelectorAll('.submit-project').forEach(button => {
+                button.addEventListener('click', function() {
+                    const projectNum = this.getAttribute('data-project');
+                    submitProject(projectNum);
+                });
+            });
+
+            // Project text areas
+            document.querySelectorAll('.project-submission-text').forEach(textarea => {
+                textarea.addEventListener('input', function() {
+                    const projectNum = this.getAttribute('data-project');
+                    studentProgress[`project${projectNum}-text`] = this.value;
+                    saveProgress();
+                });
+            });
+
+            // Student name input
+            const studentName = document.getElementById('student-name');
+            if (studentName) {
+                studentName.addEventListener('input', function() {
+                    studentProgress['student-name'] = this.value;
+                    document.getElementById('certificate-name').textContent = this.value || 'Student Name';
+                    saveProgress();
+                });
+            }
+
+            // Certificate buttons
+            document.getElementById('request-certificate').addEventListener('click', requestCertificate);
+            document.getElementById('download-certificate').addEventListener('click', downloadCertificate);
+            
+            // Progress management buttons
+            document.getElementById('save-progress').addEventListener('click', () => {
+                saveProgress();
+                showNotification('Progress saved!');
+            });
+
+            document.getElementById('load-progress').addEventListener('click', () => {
+                loadProgress();
+                showNotification('Progress loaded!');
+            });
+
+            document.getElementById('reset-progress').addEventListener('click', () => {
+                if (confirm('Reset all progress?')) {
+                    resetProgress();
+                    showNotification('Progress reset!');
+                }
+            });
+
+            document.getElementById('export-data').addEventListener('click', exportData);
+
+            // Prototype interactions
+            setupPrototypeInteractions();
+            
+            // Responsive demo interactions
+            setupResponsiveInteractions();
+        }
+
+        // Setup prototype interactions
+        function setupPrototypeInteractions() {
+            // Micro-interaction buttons
+            const bounceBtn = document.getElementById('bounce-btn');
+            const pulseBtn = document.getElementById('pulse-btn');
+            const shakeBtn = document.getElementById('shake-btn');
+            const rotateBtn = document.getElementById('rotate-btn');
+            const feedback = document.getElementById('interaction-feedback');
+
+            if (bounceBtn) {
+                bounceBtn.addEventListener('click', () => {
+                    bounceBtn.style.animation = 'bounce 0.5s';
+                    feedback.textContent = 'Bounce animation applied!';
+                    setTimeout(() => { bounceBtn.style.animation = ''; }, 500);
+                });
+            }
+
+            if (pulseBtn) {
+                pulseBtn.addEventListener('click', () => {
+                    pulseBtn.style.animation = 'pulse 0.5s';
+                    feedback.textContent = 'Pulse animation applied!';
+                    setTimeout(() => { pulseBtn.style.animation = ''; }, 500);
+                });
+            }
+
+            if (shakeBtn) {
+                shakeBtn.addEventListener('click', () => {
+                    shakeBtn.style.animation = 'shake 0.5s';
+                    feedback.textContent = 'Shake animation applied!';
+                    setTimeout(() => { shakeBtn.style.animation = ''; }, 500);
+                });
+            }
+
+            if (rotateBtn) {
+                rotateBtn.addEventListener('click', () => {
+                    rotateBtn.style.animation = 'rotate 0.5s';
+                    feedback.textContent = 'Rotate animation applied!';
+                    setTimeout(() => { rotateBtn.style.animation = ''; }, 500);
+                });
+            }
+
+            // Multi-step form
+            const nextButtons = document.querySelectorAll('.next-step');
+            const prevButtons = document.querySelectorAll('.prev-step');
+            const steps = document.querySelectorAll('.step');
+
+            nextButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const nextStep = this.getAttribute('data-next');
+                    const currentStep = this.closest('.step');
+                    
+                    currentStep.classList.remove('active');
+                    currentStep.classList.add('hidden');
+                    
+                    document.getElementById(`step-${nextStep}`).classList.remove('hidden');
+                    document.getElementById(`step-${nextStep}`).classList.add('active');
+                });
+            });
+
+            prevButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const prevStep = this.getAttribute('data-prev');
+                    const currentStep = this.closest('.step');
+                    
+                    currentStep.classList.remove('active');
+                    currentStep.classList.add('hidden');
+                    
+                    document.getElementById(`step-${prevStep}`).classList.remove('hidden');
+                    document.getElementById(`step-${prevStep}`).classList.add('active');
+                });
+            });
+        }
+
+        // Setup responsive interactions
+        function setupResponsiveInteractions() {
+            const desktopBtn = document.getElementById('desktop-view');
+            const tabletBtn = document.getElementById('tablet-view');
+            const mobileBtn = document.getElementById('mobile-view');
+            const screenSize = document.querySelector('.screen-size');
+            const layoutDemo = document.querySelector('.responsive-demo .grid');
+
+            if (desktopBtn && layoutDemo) {
+                desktopBtn.addEventListener('click', () => {
+                    layoutDemo.className = 'grid grid-cols-3 gap-4 mb-4';
+                    screenSize.textContent = 'Desktop';
+                });
+            }
+
+            if (tabletBtn && layoutDemo) {
+                tabletBtn.addEventListener('click', () => {
+                    layoutDemo.className = 'grid grid-cols-2 gap-4 mb-4';
+                    screenSize.textContent = 'Tablet';
+                });
+            }
+
+            if (mobileBtn && layoutDemo) {
+                mobileBtn.addEventListener('click', () => {
+                    layoutDemo.className = 'grid grid-cols-1 gap-4 mb-4';
+                    screenSize.textContent = 'Mobile';
+                });
+            }
+        }
+
+        // Save answer
+        function saveAnswer(option) {
+            const quizType = getQuizTypeFromElement(option);
+            const questionId = option.getAttribute('data-question');
+            const answer = option.getAttribute('data-answer');
+            studentProgress[`${quizType}-answers`][questionId] = answer;
+            saveProgress();
+        }
+
+        // Check quiz
+        function checkQuizAnswers(quizType) {
+            const options = document.querySelectorAll(`.${quizClassMap[quizType]}`);
+            let score = 0;
+            let total = Object.keys(correctAnswers[quizType]).length;
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+                if (option.classList.contains('selected')) {
+                    const qId = option.getAttribute('data-question');
+                    const userAns = option.getAttribute('data-answer');
+                    if (userAns === correctAnswers[quizType][qId]) {
+                        option.classList.add('correct');
+                        score++;
+                    } else {
+                        option.classList.add('incorrect');
+                    }
+                    const parent = option.closest('.bg-white');
+                    parent.querySelector('.explanation').classList.remove('hidden');
+                }
+            });
+            document.getElementById(`${quizType}-score`).textContent = score;
+            document.getElementById(`${quizType}-total`).textContent = total;
+            document.getElementById(`${quizType}-results`).classList.remove('hidden');
+            studentProgress[`${quizType}-quiz`] = score;
+            saveProgress();
+            updateProgress();
+        }
+
+        // Save score
+        function saveQuizScore(quizType) {
+            showNotification(`${formatQuizName(quizType)} score saved!`);
+            const index = getQuizIndex(quizType);
+            const scoreEl = document.getElementById(`quiz-score-${index}`);
+            const score = studentProgress[`${quizType}-quiz`];
+            const total = Object.keys(correctAnswers[quizType]).length;
+            scoreEl.textContent = `${score}/${total}`;
+            updateProgress();
+        }
+
+        // Submit project
+        function submitProject(projectNum) {
+            studentProgress[`project${projectNum}-submitted`] = true;
+            showNotification(`Project ${projectNum} submitted!`);
+            saveProgress();
+            updateProgress();
+        }
+
+        // Request certificate
+        function requestCertificate() {
+            const allQuizzesPassed = Object.keys(correctAnswers).every(type => {
+                const min = Math.ceil(Object.keys(correctAnswers[type]).length * 0.8);
+                return studentProgress[`${type}-quiz`] >= min;
+            });
+            const projectsSubmitted = studentProgress['project1-submitted'] && studentProgress['project2-submitted'];
+            if (allQuizzesPassed && projectsSubmitted && studentProgress['student-name']) {
+                studentProgress['certificate-issued'] = true;
+                document.getElementById('certificate-date').textContent = 'Issued on: ' + new Date().toLocaleDateString();
+                document.getElementById('download-certificate').classList.remove('hidden');
+                showNotification('Certificate issued!');
+                saveProgress();
+            } else {
+                showNotification('Complete all requirements!', 'error');
+            }
+        }
+
+        // Download certificate
+        function downloadCertificate() {
+            // Simulate download
+            const link = document.createElement('a');
+            link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('Your Advanced UX/UI Design Certificate');
+            link.download = 'advanced-ux-ui-certificate.txt';
+            link.click();
+            showNotification('Certificate downloaded!');
+        }
+
+        // Save progress
+        function saveProgress() {
+            localStorage.setItem('advancedUxProgress', JSON.stringify(studentProgress));
+        }
+
+        // Load progress
+        function loadProgress() {
+            const saved = localStorage.getItem('advancedUxProgress');
+            if (saved) {
+                studentProgress = JSON.parse(saved);
+                restoreQuizAnswers();
+                restoreProjectSubmissions();
+                if (studentProgress['student-name']) document.getElementById('student-name').value = studentProgress['student-name'];
+                if (studentProgress['certificate-issued']) {
+                    document.getElementById('certificate-date').textContent = 'Issued on: ' + new Date().toLocaleDateString();
+                    document.getElementById('download-certificate').classList.remove('hidden');
+                }
+                updateAllScoreDisplays();
+                updateProgress();
+            }
+        }
+
+        // Restore quizzes
+        function restoreQuizAnswers() {
+            Object.keys(quizClassMap).forEach(type => {
+                const answers = studentProgress[`${type}-answers`];
+                for (const [qId, ans] of Object.entries(answers)) {
+                    const option = document.querySelector(`.${quizClassMap[type]}[data-question="${qId}"][data-answer="${ans}"]`);
+                    if (option) option.classList.add('selected');
+                }
+            });
+        }
+
+        // Restore projects
+        function restoreProjectSubmissions() {
+            ['1', '2'].forEach(num => {
+                const text = studentProgress[`project${num}-text`];
+                const textarea = document.querySelector(`[data-project="${num}"]`);
+                if (textarea) textarea.value = text;
+            });
+        }
+
+        // Update scores
+        function updateAllScoreDisplays() {
+            const types = ['prototyping', 'responsive', 'design-system', 'handoff', 'final'];
+            types.forEach((type, idx) => {
+                const el = document.getElementById(`quiz-score-${idx + 1}`);
+                const score = studentProgress[`${type}-quiz`];
+                if (el && score > 0) {
+                    const total = Object.keys(correctAnswers[type]).length;
+                    el.textContent = `${score}/${total}`;
+                }
+            });
+        }
+
+        // Reset progress
+        function resetProgress() {
+            localStorage.removeItem('advancedUxProgress');
+            location.reload();
+        }
+
+        // Export data
+        function exportData() {
+            const blob = new Blob([JSON.stringify(studentProgress, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'advanced-ux-progress.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('Data exported!');
+        }
+
+        // Show notification
+        function showNotification(msg, type = 'success') {
+            const notif = document.getElementById('notification');
+            document.getElementById('notification-text').textContent = msg;
+            notif.style.background = type === 'error' ? '#ef4444' : 'var(--secondary)';
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 3000);
+        }
+
+        // Get quiz type
+        function getQuizTypeFromElement(el) {
+            for (const [type, className] of Object.entries(quizClassMap)) {
+                if (el.classList.contains(className)) return type;
+            }
+            return null;
+        }
+
+        // Format quiz name
+        function formatQuizName(type) {
+            const map = {
+                'prototyping': 'Advanced Prototyping',
+                'responsive': 'Responsive Design',
+                'design-system': 'Design System',
+                'handoff': 'Developer Handoff',
+                'final': 'Final Assessment'
+            };
+            return map[type] || type;
+        }
+
+        // Get quiz index
+        function getQuizIndex(type) {
+            const map = {
+                'prototyping': 1,
+                'responsive': 2,
+                'design-system': 3,
+                'handoff': 4,
+                'final': 5
+            };
+            return map[type];
+        }
+
+        // Update progress
+        function updateProgress() {
+            const sections = ['overview', 'prototyping', 'responsive', 'design-system', 'handoff', 'projects', 'quiz'];
+            const activeId = document.querySelector('.content-section.active')?.id || 'overview';
+            const index = sections.indexOf(activeId);
+            const progress = Math.round(((index + 1) / sections.length) * 100);
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('progress-percent').textContent = `${progress}%`;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            setupNavigation();
+            setupInteractions();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>

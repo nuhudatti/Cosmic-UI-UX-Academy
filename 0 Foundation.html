@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete UI/UX Foundation Course</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library for animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Raleway:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary-blue: #2563eb;
+            --primary-green: #10b981;
+            --primary-purple: #8b5cf6;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-medium: #475569;
+            --text-light: #64748b;
+            --border-light: #e2e8f0;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Raleway', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        .section-light {
+            background-color: var(--light-bg);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-white {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-light);
+        }
+        
+        .learning-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .learning-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-blue {
+            border-top: 4px solid var(--primary-blue);
+        }
+        
+        .card-green {
+            border-top: 4px solid var(--primary-green);
+        }
+        
+        .card-purple {
+            border-top: 4px solid var(--primary-purple);
+        }
+        
+        .progress-container {
+            background: #e2e8f0;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .interactive-exercise {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .quiz-option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--primary-blue);
+            background: #f0f9ff;
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary-blue);
+            background: #dbeafe;
+        }
+        
+        .quiz-option.correct {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+        
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background: #fee2e2;
+        }
+        
+        .video-placeholder {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            margin: 25px 0;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .side-nav {
+            position: sticky;
+            top: 100px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-light);
+        }
+        
+        .nav-item {
+            padding: 12px 16px;
+            margin: 5px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+        
+        .nav-item:hover {
+            background: #f1f5f9;
+            color: var(--primary-blue);
+        }
+        
+        .nav-item.active {
+            background: #dbeafe;
+            color: var(--primary-blue);
+            border-left: 3px solid var(--primary-blue);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .badge-blue {
+            background: #dbeafe;
+            color: var(--primary-blue);
+        }
+        
+        .badge-green {
+            background: #d1fae5;
+            color: var(--primary-green);
+        }
+        
+        .badge-purple {
+            background: #ede9fe;
+            color: var(--primary-purple);
+        }
+        
+        .completion-badge {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+        }
+        
+        .process-step {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .process-step:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .process-step.step-1:before { content: '1'; }
+        .process-step.step-2:before { content: '2'; }
+        .process-step.step-3:before { content: '3'; }
+        .process-step.step-4:before { content: '4'; }
+        .process-step.step-5:before { content: '5'; }
+        
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-light);
+            margin-bottom: 20px;
+        }
+        
+        .project-submission {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px dashed #cbd5e1;
+        }
+        
+        .submission-area {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            margin: 10px 0;
+        }
+        
+        .marking-area {
+            background: #f0f9ff;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #bae6fd;
+            margin: 10px 0;
+        }
+        
+        .marking-criteria {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .score-display {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 10px;
+        }
+        
+        .psychology-principle {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary-purple);
+        }
+        
+        @media (max-width: 768px) {
+            .section-light, .section-white {
+                padding: 25px;
+                margin: 20px 0;
+            }
+            
+            .side-nav {
+                position: relative;
+                top: 0;
+                margin-bottom: 30px;
+            }
+        }
+
+        
+     /* Home Button */
+        .home-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(10, 15, 46, 0.7);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(96, 130, 182, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .home-icon:hover {
+            transform: scale(1.1);
+            background: rgba(74, 30, 109, 0.7);
+            border-color: var(--nigeria-green);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+        }
+       
+        
+    </style>
+</head>
+<body class="relative">
+    <!-- Home Button -->
+    <a href="./index.html#path" class="home-icon">
+        <i class="fas fa-home text-xl text-blue-300"></i>
+    </a>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Side Navigation -->
+            <div class="lg:col-span-1">
+                <div class="side-nav">
+                    <h3 class="font-bold text-lg mb-4 text-slate-800">Course Content</h3>
+                    <div class="nav-item active" data-target="overview">Course Overview</div>
+                    <div class="nav-item" data-target="ui-vs-ux">UI vs UX Fundamentals</div>
+                    <div class="nav-item" data-target="design-thinking">Design Thinking Process</div>
+                    <div class="nav-item" data-target="tools-setup">Essential Tools Setup</div>
+                    <div class="nav-item" data-target="psychology">Psychology of Design</div>
+                    <div class="nav-item" data-target="projects">Hands-On Projects</div>
+                    <div class="nav-item" data-target="quiz">Knowledge Check</div>
+                    
+                    <div class="mt-8 pt-6 border-t border-slate-200">
+                        <h4 class="font-bold text-sm mb-2 text-slate-600">Your Progress</h4>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Phase 0 Completion</span>
+                            <span id="progress-percent">5%</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progress-bar" style="width: 5%"></div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">Complete all sections to finish Phase 0</p>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-slate-200">
+                        <h4 class="font-bold text-sm mb-2 text-slate-600">Your Scores</h4>
+                        <div class="text-sm space-y-1">
+                            <div class="flex justify-between">
+                                <span>UI/UX Quiz:</span>
+                                <span id="quiz-score-1">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Design Thinking:</span>
+                                <span id="quiz-score-2">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Psychology Quiz:</span>
+                                <span id="quiz-score-3">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Final Assessment:</span>
+                                <span id="quiz-score-4">Not taken</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="lg:col-span-3">
+                <!-- Header -->
+                <header class="text-center mb-12 py-8 px-6 bg-white rounded-2xl shadow-sm border border-slate-200">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-100 text-blue-600 text-2xl mb-6">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h1 class="text-4xl font-bold text-slate-800 mb-4">Complete UI/UX Design Foundation</h1>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto mb-6">
+                        Master the fundamentals of UI/UX design with this comprehensive course featuring interactive exercises, real projects, and detailed feedback.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="badge badge-blue"><i class="fas fa-clock mr-1"></i> 4 Weeks</span>
+                        <span class="badge badge-green"><i class="fas fa-signal mr-1"></i> Beginner</span>
+                        <span class="badge badge-purple"><i class="fas fa-tasks mr-1"></i> 2 Projects</span>
+                        <span class="badge badge-blue"><i class="fas fa-star mr-1"></i> 4 Quizzes</span>
+                    </div>
+                </header>
+                
+                <!-- Course Overview -->
+                <section id="overview" class="content-section active">
+                    <div class="section-white">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-6">Welcome to Your UI/UX Journey</h2>
+                        <p class="text-slate-700 mb-6">
+                            This comprehensive foundation course will take you from complete beginner to having a solid understanding of UI/UX design principles. 
+                            You'll learn the essential concepts, processes, and tools that professional designers use every day, with hands-on projects and interactive exercises.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-8">
+                            <div class="learning-card card-blue">
+                                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                                    <i class="fas fa-bullseye text-blue-500 mr-3"></i> What You'll Learn
+                                </h3>
+                                <ul class="space-y-3 text-slate-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>The fundamental difference between UI and UX design</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>The 5-stage Design Thinking process</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>How to set up and use essential design tools</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Psychological principles that influence design</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>How to conduct basic user research and testing</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Creating wireframes and basic prototypes</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="learning-card card-green">
+                                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                                    <i class="fas fa-tasks text-green-500 mr-3"></i> Course Projects
+                                </h3>
+                                <div class="mb-4">
+                                    <h4 class="font-bold text-slate-800 mb-2">Design Diary & Observation Journal</h4>
+                                    <p class="text-slate-700 text-sm mb-3">
+                                        Document your daily design observations and build your critical thinking skills through structured exercises.
+                                    </p>
+                                    <span class="badge badge-blue">Week 1-2</span>
+                                    <span class="badge badge-purple">30 points</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-2">App Analysis & Redesign Proposal</h4>
+                                    <p class="text-slate-700 text-sm mb-3">
+                                        Critically evaluate a popular application's UI/UX and present your findings with redesign suggestions.
+                                    </p>
+                                    <span class="badge badge-blue">Week 3-4</span>
+                                    <span class="badge badge-purple">70 points</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="learning-card card-purple">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 text-center">How This Course Works</h3>
+                            <div class="grid md:grid-cols-3 gap-6 text-center">
+                                <div>
+                                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-blue-600 text-xl mb-4">
+                                        <i class="fas fa-play-circle"></i>
+                                    </div>
+                                    <h4 class="font-bold text-slate-800 mb-2">Learn Concepts</h4>
+                                    <p class="text-slate-700 text-sm">
+                                        Interactive lessons with clear explanations, examples, and short videos.
+                                    </p>
+                                </div>
+                                <div>
+                                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 text-green-600 text-xl mb-4">
+                                        <i class="fas fa-hands-helping"></i>
+                                    </div>
+                                    <h4 class="font-bold text-slate-800 mb-2">Practice Skills</h4>
+                                    <p class="text-slate-700 text-sm">
+                                        Hands-on exercises to apply what you've learned in realistic scenarios.
+                                    </p>
+                                </div>
+                                <div>
+                                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-purple-100 text-purple-600 text-xl mb-4">
+                                        <i class="fas fa-rocket"></i>
+                                    </div>
+                                    <h4 class="font-bold text-slate-800 mb-2">Build Portfolio</h4>
+                                    <p class="text-slate-700 text-sm">
+                                        Complete projects that demonstrate your skills and enhance your portfolio.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-blue-50 rounded-xl border border-blue-200">
+                            <h3 class="text-lg font-bold text-blue-800 mb-3 flex items-center">
+                                <i class="fas fa-info-circle mr-2"></i> Course Completion & Certification
+                            </h3>
+                            <p class="text-blue-700 mb-4">
+                                To complete this course and earn your certificate, you need to:
+                            </p>
+                            <ul class="text-blue-700 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Complete all learning modules (100% progress)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Score at least 70% on all quizzes</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Submit both projects for evaluation</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- UI vs UX Section -->
+                <section id="ui-vs-ux" class="content-section hidden">
+                    <div class="section-white">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-6">UI vs UX: Understanding the Difference</h2>
+                        
+                        <p class="text-slate-700 mb-6">
+                            Many people use UI and UX interchangeably, but they represent distinct aspects of the design process. 
+                            Understanding this distinction is crucial for your development as a designer.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-8">
+                            <div class="learning-card card-blue">
+                                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                                    <i class="fas fa-paint-brush text-blue-500 mr-3"></i> User Interface (UI)
+                                </h3>
+                                <p class="text-slate-700 mb-4">
+                                    UI focuses on the <strong class="text-blue-600">visual elements</strong> that users interact with - the look and feel of a product.
+                                </p>
+                                <ul class="space-y-2 mb-4 text-slate-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <span>Colors, typography, and visual hierarchy</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <span>Buttons, icons, and spacing</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <span>Responsive design and animations</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <span>Consistency and brand alignment</span>
+                                    </li>
+                                </ul>
+                                <div class="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                                    <p class="font-bold text-blue-700 text-center">
+                                        UI is about <span class="text-blue-600">HOW</span> the product looks
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="learning-card card-purple">
+                                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                                    <i class="fas fa-users text-purple-500 mr-3"></i> User Experience (UX)
+                                </h3>
+                                <p class="text-slate-700 mb-4">
+                                    UX focuses on the <strong class="text-purple-600">overall experience</strong> a user has with a product - how it feels to use it.
+                                </p>
+                                <ul class="space-y-2 mb-4 text-slate-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                                        <span>User research and testing</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                                        <span>Information architecture and user flows</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                                        <span>Usability and accessibility</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                                        <span>User satisfaction and task completion</span>
+                                    </li>
+                                </ul>
+                                <div class="p-4 bg-purple-50 rounded-lg border border-purple-100">
+                                    <p class="font-bold text-purple-700 text-center">
+                                        UX is about <span class="text-purple-600">HOW</span> the product works
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="learning-card card-green mb-8">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 text-center">The Perfect Combination</h3>
+                            <p class="text-slate-700 text-center mb-4 max-w-2xl mx-auto">
+                                Great products need both excellent UI and UX. They work together to create experiences that are 
+                                <span class="text-green-600 font-semibold">beautiful, functional, and enjoyable</span>.
+                            </p>
+                            <div class="flex justify-center">
+                                <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full font-bold">
+                                    UI + UX = Successful Product
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Interactive Exercise -->
+                        <div class="interactive-exercise">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                                <i class="fas fa-puzzle-piece text-blue-500 mr-3"></i> Interactive Exercise: UI vs UX Identification
+                            </h3>
+                            <p class="text-slate-700 mb-4">
+                                For each scenario below, identify whether it relates more to UI or UX design:
+                            </p>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-2">1. "The checkout button is hard to find on this e-commerce site."</p>
+                                    <div class="flex flex-wrap gap-3">
+                                        <button class="quiz-option ui-ux-option" data-correct="ux" data-quiz="1">UX Issue</button>
+                                        <button class="quiz-option ui-ux-option" data-quiz="1">UI Issue</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            This is a UX issue because it relates to the user's ability to complete a task efficiently.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-2">2. "The color contrast between text and background is too low."</p>
+                                    <div class="flex flex-wrap gap-3">
+                                        <button class="quiz-option ui-ux-option" data-quiz="2">UX Issue</button>
+                                        <button class="quiz-option ui-ux-option" data-correct="ui" data-quiz="2">UI Issue</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            This is a UI issue because it relates to visual design and accessibility.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-2">3. "Users get confused about where they are in the app navigation."</p>
+                                    <div class="flex flex-wrap gap-3">
+                                        <button class="quiz-option ui-ux-option" data-correct="ux" data-quiz="3">UX Issue</button>
+                                        <button class="quiz-option ui-ux-option" data-quiz="3">UI Issue</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            This is a UX issue because it relates to information architecture and wayfinding.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-5 py-2.5 bg-blue-500 hover:bg-blue-600 rounded-lg text-white font-medium check-answers" data-quiz="ui-ux">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="ui-ux-results" class="mt-4 hidden p-4 bg-green-50 rounded-lg border border-green-200">
+                                <h4 class="font-bold text-green-800 mb-2 flex items-center">
+                                    <i class="fas fa-trophy mr-2"></i> Quiz Results
+                                </h4>
+                                <p class="text-green-700" id="ui-ux-score-text">Your score: <span id="ui-ux-score">0</span>/3</p>
+                                <div class="mt-2">
+                                    <button class="px-4 py-2 bg-green-500 hover:bg-green-600 rounded text-white text-sm save-score" data-quiz="ui-ux">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Video Resource -->
+                        <div class="mt-10">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4">Video Explanation</h3>
+                            <div class="video-placeholder">
+                                <i class="fas fa-play-circle text-5xl mb-4"></i>
+                                <p class="text-xl font-bold mb-2">UI vs UX: What's the Difference?</p>
+                                <p class="opacity-90">A comprehensive 8-minute video explaining the distinction with real-world examples</p>
+                                <div class="mt-4 inline-flex items-center bg-white bg-opacity-20 px-4 py-2 rounded-full">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>Duration: 8:24</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Design Thinking Section -->
+                <section id="design-thinking" class="content-section hidden">
+                    <div class="section-white">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-6">Design Thinking Process</h2>
+                        
+                        <p class="text-slate-700 mb-6">
+                            Design Thinking is a human-centered approach to problem-solving used by the world's most innovative companies. 
+                            It helps designers understand users, challenge assumptions, and create innovative solutions.
+                        </p>
+                        
+                        <div class="learning-card card-green mb-8">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 text-center">The 5 Stages of Design Thinking</h3>
+                            
+                            <div class="grid md:grid-cols-5 gap-4 text-center">
+                                <div class="tool-card">
+                                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-blue-100 text-blue-600 text-lg font-bold mb-3">1</div>
+                                    <h4 class="font-bold text-slate-800 mb-2">Empathize</h4>
+                                    <p class="text-slate-700 text-sm">Understand users and their needs</p>
+                                </div>
+                                <div class="tool-card">
+                                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-purple-100 text-purple-600 text-lg font-bold mb-3">2</div>
+                                    <h4 class="font-bold text-slate-800 mb-2">Define</h4>
+                                    <p class="text-slate-700 text-sm">Articulate the problem clearly</p>
+                                </div>
+                                <div class="tool-card">
+                                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal-100 text-teal-600 text-lg font-bold mb-3">3</div>
+                                    <h4 class="font-bold text-slate-800 mb-2">Ideate</h4>
+                                    <p class="text-slate-700 text-sm">Generate potential solutions</p>
+                                </div>
+                                <div class="tool-card">
+                                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-amber-100 text-amber-600 text-lg font-bold mb-3">4</div>
+                                    <h4 class="font-bold text-slate-800 mb-2">Prototype</h4>
+                                    <p class="text-slate-700 text-sm">Create tangible representations</p>
+                                </div>
+                                <div class="tool-card">
+                                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-100 text-green-600 text-lg font-bold mb-3">5</div>
+                                    <h4 class="font-bold text-slate-800 mb-2">Test</h4>
+                                    <p class="text-slate-700 text-sm">Gather feedback and refine</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-8">
+                            <div class="learning-card card-blue">
+                                <h3 class="text-xl font-bold text-slate-800 mb-4">Why Design Thinking Matters</h3>
+                                <ul class="space-y-3 text-slate-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <span>Puts real user needs at the center of design</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <span>Encourages creativity and innovation</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <span>Reduces risk by testing ideas early</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <span>Creates solutions that are both feasible and desirable</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="learning-card card-purple">
+                                <h3 class="text-xl font-bold text-slate-800 mb-4">Design Thinking in Action</h3>
+                                <p class="text-slate-700 mb-3">
+                                    Companies like Apple, Google, and Airbnb use design thinking to create products that users love.
+                                </p>
+                                <div class="p-4 bg-purple-50 rounded-lg border border-purple-100">
+                                    <p class="font-bold text-purple-700 mb-2">Case Study: Airbnb</p>
+                                    <p class="text-purple-700 text-sm">
+                                        Airbnb used design thinking to transform from a failing startup to a billion-dollar company 
+                                        by focusing on high-quality photos and building trust between hosts and guests.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Interactive Exercise -->
+                        <div class="interactive-exercise">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                                <i class="fas fa-lightbulb text-amber-500 mr-3"></i> Design Thinking Challenge
+                            </h3>
+                            <p class="text-slate-700 mb-4">
+                                Imagine you're designing a mobile app for a local library. Apply the design thinking process:
+                            </p>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-2 text-blue-600">1. Empathize</h4>
+                                    <p class="text-slate-700 mb-2">What would you do to understand library users' needs?</p>
+                                    <textarea class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Type your ideas here..."></textarea>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-2 text-purple-600">2. Define</h4>
+                                    <p class="text-slate-700 mb-2">Based on your research, what is the main problem to solve?</p>
+                                    <textarea class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-slate-700 focus:ring-2 focus:ring-purple-500 focus:border-purple-500" rows="2" placeholder="Type your problem statement here..."></textarea>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-2 text-teal-600">3. Ideate</h4>
+                                    <p class="text-slate-700 mb-2">Brainstorm at least 3 potential solutions:</p>
+                                    <textarea class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-slate-700 focus:ring-2 focus:ring-teal-500 focus:border-teal-500" rows="3" placeholder="List your ideas here..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-exercise">
+                                    Save My Work
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Design Thinking Quiz -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                                <i class="fas fa-question-circle text-blue-500 mr-3"></i> Design Thinking Quiz
+                            </h3>
+                            <p class="text-slate-700 mb-4">
+                                Test your understanding of the Design Thinking process:
+                            </p>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-2">1. Which stage of Design Thinking involves creating low-fidelity representations of ideas?</p>
+                                    <div class="flex flex-wrap gap-3">
+                                        <button class="quiz-option design-thinking-option" data-quiz="4">Empathize</button>
+                                        <button class="quiz-option design-thinking-option" data-quiz="4">Define</button>
+                                        <button class="quiz-option design-thinking-option" data-quiz="4">Ideate</button>
+                                        <button class="quiz-option design-thinking-option" data-correct="true" data-quiz="4">Prototype</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            The Prototype stage involves creating tangible representations of ideas to test with users.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-2">2. What is the primary goal of the Empathize stage?</p>
+                                    <div class="flex flex-wrap gap-3">
+                                        <button class="quiz-option design-thinking-option" data-correct="true" data-quiz="5">To understand user needs and experiences</button>
+                                        <button class="quiz-option design-thinking-option" data-quiz="5">To generate as many ideas as possible</button>
+                                        <button class="quiz-option design-thinking-option" data-quiz="5">To create the final product design</button>
+                                        <button class="quiz-option design-thinking-option" data-quiz="5">To test the product with users</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            The Empathize stage focuses on understanding user needs, behaviors, and pain points through research and observation.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-2">3. Which of these is NOT typically part of the Ideate stage?</p>
+                                    <div class="flex flex-wrap gap-3">
+                                        <button class="quiz-option design-thinking-option" data-quiz="6">Brainstorming sessions</button>
+                                        <button class="quiz-option design-thinking-option" data-quiz="6">Mind mapping</button>
+                                        <button class="quiz-option design-thinking-option" data-correct="true" data-quiz="6">User testing</button>
+                                        <button class="quiz-option design-thinking-option" data-quiz="6">Sketching ideas</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            User testing typically happens in the Test stage, not the Ideate stage. Ideation is about generating ideas without judgment.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-5 py-2.5 bg-blue-500 hover:bg-blue-600 rounded-lg text-white font-medium check-answers" data-quiz="design-thinking">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="design-thinking-results" class="mt-4 hidden p-4 bg-green-50 rounded-lg border border-green-200">
+                                <h4 class="font-bold text-green-800 mb-2 flex items-center">
+                                    <i class="fas fa-trophy mr-2"></i> Quiz Results
+                                </h4>
+                                <p class="text-green-700" id="design-thinking-score-text">Your score: <span id="design-thinking-score">0</span>/3</p>
+                                <div class="mt-2">
+                                    <button class="px-4 py-2 bg-green-500 hover:bg-green-600 rounded text-white text-sm save-score" data-quiz="design-thinking">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Tools Setup Section -->
+                <section id="tools-setup" class="content-section hidden">
+                    <div class="section-white">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-6">Essential Tools Setup</h2>
+                        
+                        <p class="text-slate-700 mb-6">
+                            Professional UI/UX designers use a variety of tools to create, prototype, and test their designs. 
+                            In this section, you'll learn about the essential tools and how to set them up.
+                        </p>
+                        
+                        <div class="learning-card card-blue mb-8">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 text-center">Core Design Tools</h3>
+                            
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="tool-card">
+                                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-purple-100 text-purple-600 text-2xl mb-4">
+                                        <i class="fab fa-figma"></i>
+                                    </div>
+                                    <h4 class="font-bold text-slate-800 mb-2">Figma</h4>
+                                    <p class="text-slate-700 text-sm mb-4">
+                                        Collaborative interface design tool with powerful prototyping features.
+                                    </p>
+                                    <div class="text-center">
+                                        <span class="badge badge-purple">Free Plan Available</span>
+                                    </div>
+                                    <div class="mt-4">
+                                        <button class="w-full px-4 py-2 bg-purple-500 hover:bg-purple-600 rounded-lg text-white text-sm">
+                                            Setup Guide
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="tool-card">
+                                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-pink-100 text-pink-600 text-2xl mb-4">
+                                        <i class="fas fa-pen-nib"></i>
+                                    </div>
+                                    <h4 class="font-bold text-slate-800 mb-2">Adobe XD</h4>
+                                    <p class="text-slate-700 text-sm mb-4">
+                                        Vector-based tool for designing and prototyping user experiences.
+                                    </p>
+                                    <div class="text-center">
+                                        <span class="badge badge-blue">Free Trial</span>
+                                    </div>
+                                    <div class="mt-4">
+                                        <button class="w-full px-4 py-2 bg-pink-500 hover:bg-pink-600 rounded-lg text-white text-sm">
+                                            Setup Guide
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="tool-card">
+                                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-orange-100 text-orange-600 text-2xl mb-4">
+                                        <i class="fas fa-paint-brush"></i>
+                                    </div>
+                                    <h4 class="font-bold text-slate-800 mb-2">Sketch</h4>
+                                    <p class="text-slate-700 text-sm mb-4">
+                                        Digital design toolkit with focus on interface and experience design.
+                                    </p>
+                                    <div class="text-center">
+                                        <span class="badge badge-blue">Paid</span>
+                                    </div>
+                                    <div class="mt-4">
+                                        <button class="w-full px-4 py-2 bg-orange-500 hover:bg-orange-600 rounded-lg text-white text-sm">
+                                            Setup Guide
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-8">
+                            <div class="learning-card card-green">
+                                <h3 class="text-xl font-bold text-slate-800 mb-4">Getting Started with Figma</h3>
+                                <p class="text-slate-700 mb-4">
+                                    Figma is the most popular UI design tool today, especially for collaborative work. Here's how to get started:
+                                </p>
+                                <ol class="text-slate-700 space-y-3">
+                                    <li class="flex items-start">
+                                        <span class="font-bold mr-2">1.</span>
+                                        <span>Create a free account at figma.com</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="font-bold mr-2">2.</span>
+                                        <span>Download the desktop app for better performance</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="font-bold mr-2">3.</span>
+                                        <span>Explore the interface and create your first frame</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="font-bold mr-2">4.</span>
+                                        <span>Learn basic tools: shapes, text, pen tool, and components</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="font-bold mr-2">5.</span>
+                                        <span>Practice creating simple layouts and buttons</span>
+                                    </li>
+                                </ol>
+                            </div>
+                            
+                            <div class="learning-card card-purple">
+                                <h3 class="text-xl font-bold text-slate-800 mb-4">Additional Helpful Tools</h3>
+                                <ul class="text-slate-700 space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Miro</strong> - for collaborative brainstorming and wireframing</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Notion</strong> - for project documentation and organization</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Coolors</strong> - for generating color palettes</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Google Fonts</strong> - for typography selection</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span><strong>Unsplash</strong> - for high-quality stock images</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Tool Setup Exercise -->
+                        <div class="interactive-exercise">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                                <i class="fas fa-tools text-amber-500 mr-3"></i> Tool Setup Checklist
+                            </h3>
+                            <p class="text-slate-700 mb-4">
+                                Track your progress in setting up your design environment:
+                            </p>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="figma-setup" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+                                        <label for="figma-setup" class="ml-3 text-slate-700 font-medium">Create Figma account and explore the interface</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="xd-setup" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+                                        <label for="xd-setup" class="ml-3 text-slate-700 font-medium">Download and install Adobe XD (or alternative)</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="practice-setup" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+                                        <label for="practice-setup" class="ml-3 text-slate-700 font-medium">Create a simple practice design in your chosen tool</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="resources-setup" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+                                        <label for="resources-setup" class="ml-3 text-slate-700 font-medium">Bookmark helpful design resources (fonts, colors, images)</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-checklist">
+                                    Save My Progress
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Psychology of Design Section -->
+                <section id="psychology" class="content-section hidden">
+                    <div class="section-white">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-6">Psychology of Design</h2>
+                        
+                        <p class="text-slate-700 mb-6">
+                            Understanding how people perceive, process, and interact with designs is crucial for creating effective user experiences. 
+                            In this section, we'll explore key psychological principles that influence design.
+                        </p>
+                        
+                        <div class="psychology-principle">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Hick's Law</h3>
+                            <p class="text-slate-700 mb-3">
+                                <strong>Definition:</strong> The time it takes to make a decision increases with the number and complexity of choices.
+                            </p>
+                            <p class="text-slate-700 mb-3">
+                                <strong>Design Application:</strong> Simplify choices for users by limiting options and breaking complex tasks into smaller steps.
+                            </p>
+                            <div class="p-3 bg-blue-50 rounded-lg">
+                                <p class="text-blue-700 text-sm flex items-start">
+                                    <i class="fas fa-lightbulb text-blue-500 mt-0.5 mr-2"></i>
+                                    <span><strong>Example:</strong> Instead of showing all settings on one screen, categorize them into logical groups.</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="psychology-principle">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Fitts's Law</h3>
+                            <p class="text-slate-700 mb-3">
+                                <strong>Definition:</strong> The time to acquire a target is a function of the distance to and size of the target.
+                            </p>
+                            <p class="text-slate-700 mb-3">
+                                <strong>Design Application:</strong> Make important buttons larger and place them within easy reach of the user's cursor or finger.
+                            </p>
+                            <div class="p-3 bg-blue-50 rounded-lg">
+                                <p class="text-blue-700 text-sm flex items-start">
+                                    <i class="fas fa-lightbulb text-blue-500 mt-0.5 mr-2"></i>
+                                    <span><strong>Example:</strong> Mobile app navigation bars with large, easy-to-tap icons.</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="psychology-principle">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Gestalt Principles</h3>
+                            <p class="text-slate-700 mb-3">
+                                <strong>Definition:</strong> Principles that describe how humans naturally perceive visual elements as organized patterns or wholes.
+                            </p>
+                            <p class="text-slate-700 mb-3">
+                                <strong>Key Principles:</strong>
+                            </p>
+                            <ul class="text-slate-700 space-y-2 ml-4">
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 mr-2"></i>
+                                    <span><strong>Proximity:</strong> Elements close together are perceived as related</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 mr-2"></i>
+                                    <span><strong>Similarity:</strong> Similar elements are perceived as related</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 mr-2"></i>
+                                    <span><strong>Closure:</strong> We perceive complete shapes even when parts are missing</span>
+                                </li>
+                            </ul>
+                            <div class="p-3 bg-blue-50 rounded-lg mt-3">
+                                <p class="text-blue-700 text-sm flex items-start">
+                                    <i class="fas fa-lightbulb text-blue-500 mt-0.5 mr-2"></i>
+                                    <span><strong>Example:</strong> Using consistent styling for all primary buttons to indicate they serve similar functions.</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="psychology-principle">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Miller's Law</h3>
+                            <p class="text-slate-700 mb-3">
+                                <strong>Definition:</strong> The average person can only keep 7 (±2) items in their working memory.
+                            </p>
+                            <p class="text-slate-700 mb-3">
+                                <strong>Design Application:</strong> Chunk information into groups of 5-9 items to improve comprehension and recall.
+                            </p>
+                            <div class="p-3 bg-blue-50 rounded-lg">
+                                <p class="text-blue-700 text-sm flex items-start">
+                                    <i class="fas fa-lightbulb text-blue-500 mt-0.5 mr-2"></i>
+                                    <span><strong>Example:</strong> Breaking long forms into multiple steps with 5-7 questions per step.</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Psychology Quiz -->
+                        <div class="interactive-exercise mt-8">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                                <i class="fas fa-brain text-purple-500 mr-3"></i> Psychology of Design Quiz
+                            </h3>
+                            <p class="text-slate-700 mb-4">
+                                Test your understanding of psychological principles in design:
+                            </p>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-2">1. According to Hick's Law, how does the number of choices affect decision time?</p>
+                                    <div class="flex flex-wrap gap-3">
+                                        <button class="quiz-option psychology-option" data-quiz="7">More choices decrease decision time</button>
+                                        <button class="quiz-option psychology-option" data-correct="true" data-quiz="7">More choices increase decision time</button>
+                                        <button class="quiz-option psychology-option" data-quiz="7">Number of choices has no effect on decision time</button>
+                                        <button class="quiz-option psychology-option" data-quiz="7">Fewer choices increase decision time</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Hick's Law states that increasing the number of choices will increase the decision time logarithmically.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-2">2. Which Gestalt principle explains why we perceive elements close together as related?</p>
+                                    <div class="flex flex-wrap gap-3">
+                                        <button class="quiz-option psychology-option" data-quiz="8">Similarity</button>
+                                        <button class="quiz-option psychology-option" data-correct="true" data-quiz="8">Proximity</button>
+                                        <button class="quiz-option psychology-option" data-quiz="8">Closure</button>
+                                        <button class="quiz-option psychology-option" data-quiz="8">Continuity</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            The Principle of Proximity states that objects that are close to each other tend to be grouped together.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-2">3. According to Miller's Law, how many items can the average person hold in working memory?</p>
+                                    <div class="flex flex-wrap gap-3">
+                                        <button class="quiz-option psychology-option" data-quiz="9">3-5 items</button>
+                                        <button class="quiz-option psychology-option" data-correct="true" data-quiz="9">7±2 items</button>
+                                        <button class="quiz-option psychology-option" data-quiz="9">10-12 items</button>
+                                        <button class="quiz-option psychology-option" data-quiz="9">15+ items</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Miller's Law suggests that the number of objects an average human can hold in working memory is 7 ± 2.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-5 py-2.5 bg-blue-500 hover:bg-blue-600 rounded-lg text-white font-medium check-answers" data-quiz="psychology">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="psychology-results" class="mt-4 hidden p-4 bg-green-50 rounded-lg border border-green-200">
+                                <h4 class="font-bold text-green-800 mb-2 flex items-center">
+                                    <i class="fas fa-trophy mr-2"></i> Quiz Results
+                                </h4>
+                                <p class="text-green-700" id="psychology-score-text">Your score: <span id="psychology-score">0</span>/3</p>
+                                <div class="mt-2">
+                                    <button class="px-4 py-2 bg-green-500 hover:bg-green-600 rounded text-white text-sm save-score" data-quiz="psychology">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Psychology Application Exercise -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                                <i class="fas fa-tasks text-green-500 mr-3"></i> Psychology Application Exercise
+                            </h3>
+                            <p class="text-slate-700 mb-4">
+                                Apply psychological principles to improve this login screen design:
+                            </p>
+                            
+                            <div class="bg-white p-6 rounded-lg border border-slate-300 mb-6">
+                                <div class="max-w-md mx-auto bg-slate-100 p-6 rounded-lg">
+                                    <h4 class="text-lg font-bold text-slate-800 mb-4 text-center">Login to Your Account</h4>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="block text-slate-700 text-sm font-medium mb-1">Email Address</label>
+                                            <input type="email" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-slate-700 text-sm font-medium mb-1">Password</label>
+                                            <input type="password" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center">
+                                                <input type="checkbox" id="remember" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                                                <label for="remember" class="ml-2 text-slate-700 text-sm">Remember me</label>
+                                            </div>
+                                            <a href="#" class="text-sm text-blue-600 hover:text-blue-800">Forgot password?</a>
+                                        </div>
+                                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md font-medium">Sign In</button>
+                                        <div class="text-center text-slate-600 text-sm">
+                                            Don't have an account? <a href="#" class="text-blue-600 hover:text-blue-800">Sign up</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-2">Identify Psychological Principles</h4>
+                                    <p class="text-slate-700 mb-2">Which psychological principles are already applied in this design? Which could be improved?</p>
+                                    <textarea class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Type your analysis here..."></textarea>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-2">Proposed Improvements</h4>
+                                    <p class="text-slate-700 mb-2">Based on psychological principles, what changes would you make to this login screen?</p>
+                                    <textarea class="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Describe your proposed improvements..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-psychology-exercise">
+                                    Save My Analysis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Hands-On Projects Section -->
+                <section id="projects" class="content-section hidden">
+                    <div class="section-white">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-6">Hands-On Projects</h2>
+                        
+                        <p class="text-slate-700 mb-6">
+                            Apply what you've learned through these practical projects. Complete both projects to demonstrate your understanding of UI/UX fundamentals.
+                        </p>
+                        
+                        <!-- Project 1 -->
+                        <div class="project-card">
+                            <div class="flex flex-wrap items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold text-slate-800">Project 1: Design Diary & Observation Journal</h3>
+                                <div class="flex items-center">
+                                    <span class="badge badge-blue">Due: End of Week 2</span>
+                                    <span class="badge badge-purple ml-2">30 points</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-slate-700 mb-4">
+                                For this project, you'll maintain a design diary for two weeks, documenting your observations about digital products you use daily.
+                            </p>
+                            
+                            <div class="marking-criteria">
+                                <h4 class="font-bold text-slate-800 mb-3">Marking Criteria</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <p class="text-slate-700 font-medium">Depth of Analysis (10 points)</p>
+                                            <p class="text-slate-600 text-sm">How thoroughly you analyze each design observation</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <p class="text-slate-700 font-medium">Application of Concepts (10 points)</p>
+                                            <p class="text-slate-600 text-sm">How well you apply UI/UX principles to your observations</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <p class="text-slate-700 font-medium">Consistency & Completion (10 points)</p>
+                                            <p class="text-slate-600 text-sm">Regular entries and completion of all required components</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="project-submission">
+                                <h4 class="font-bold text-slate-800 mb-3">Project Submission</h4>
+                                <p class="text-slate-700 mb-4">Submit your completed design diary as a PDF document or share a link to your digital journal.</p>
+                                
+                                <div class="submission-area">
+                                    <label class="block text-slate-700 font-medium mb-2">Submission Link or File Upload</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Paste your submission link here...">
+                                    <div class="mt-3">
+                                        <button class="px-4 py-2 bg-slate-200 hover:bg-slate-300 rounded text-slate-700 text-sm mr-2">
+                                            <i class="fas fa-upload mr-1"></i> Upload File
+                                        </button>
+                                        <button class="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded text-white text-sm">
+                                            Submit Project
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="marking-area hidden" id="project1-marking">
+                                <h4 class="font-bold text-slate-800 mb-3">Instructor Feedback</h4>
+                                <div class="grid grid-cols-3 gap-4 mb-4">
+                                    <div class="text-center">
+                                        <p class="text-slate-700 text-sm mb-1">Depth of Analysis</p>
+                                        <div class="score-display">8/10</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <p class="text-slate-700 text-sm mb-1">Concept Application</p>
+                                        <div class="score-display">9/10</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <p class="text-slate-700 text-sm mb-1">Completion</p>
+                                        <div class="score-display">10/10</div>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <p class="text-slate-700 mb-2"><strong>Overall Feedback:</strong> Excellent work on your design diary! Your observations show a keen eye for detail, and you've effectively applied UI/UX principles to your analysis. The consistency of your entries demonstrates strong commitment to the learning process.</p>
+                                    <p class="text-slate-700"><strong>Areas for Improvement:</strong> Try to incorporate more diverse examples beyond mobile apps in your future observations.</p>
+                                </div>
+                                <div class="mt-3 text-center">
+                                    <div class="inline-flex items-center bg-green-100 text-green-800 px-4 py-2 rounded-full">
+                                        <i class="fas fa-trophy mr-2"></i>
+                                        <span class="font-bold">Project Score: 27/30</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 text-right">
+                                <button class="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded text-white text-sm view-feedback" data-project="1">
+                                    View Feedback
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 2 -->
+                        <div class="project-card">
+                            <div class="flex flex-wrap items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold text-slate-800">Project 2: App Analysis & Redesign Proposal</h3>
+                                <div class="flex items-center">
+                                    <span class="badge badge-blue">Due: End of Week 4</span>
+                                    <span class="badge badge-purple ml-2">70 points</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-slate-700 mb-4">
+                                For this project, you'll select a popular application, analyze its UI/UX strengths and weaknesses, and propose specific improvements.
+                            </p>
+                            
+                            <div class="marking-criteria">
+                                <h4 class="font-bold text-slate-800 mb-3">Marking Criteria</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <p class="text-slate-700 font-medium">Analysis Depth (20 points)</p>
+                                            <p class="text-slate-600 text-sm">Thorough evaluation of UI and UX aspects</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <p class="text-slate-700 font-medium">Design Principles Application (20 points)</p>
+                                            <p class="text-slate-600 text-sm">Effective application of UI/UX principles in your analysis</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <p class="text-slate-700 font-medium">Redesign Proposal Quality (20 points)</p>
+                                            <p class="text-slate-600 text-sm">Clarity, feasibility, and justification of proposed improvements</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <p class="text-slate-700 font-medium">Presentation & Communication (10 points)</p>
+                                            <p class="text-slate-600 text-sm">Clarity, organization, and visual presentation of your analysis</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="project-submission">
+                                <h4 class="font-bold text-slate-800 mb-3">Project Submission</h4>
+                                <p class="text-slate-700 mb-4">Submit your app analysis and redesign proposal as a PDF document or presentation.</p>
+                                
+                                <div class="submission-area">
+                                    <label class="block text-slate-700 font-medium mb-2">Submission Link or File Upload</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Paste your submission link here...">
+                                    <div class="mt-3">
+                                        <button class="px-4 py-2 bg-slate-200 hover:bg-slate-300 rounded text-slate-700 text-sm mr-2">
+                                            <i class="fas fa-upload mr-1"></i> Upload File
+                                        </button>
+                                        <button class="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded text-white text-sm">
+                                            Submit Project
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="marking-area hidden" id="project2-marking">
+                                <h4 class="font-bold text-slate-800 mb-3">Instructor Feedback</h4>
+                                <div class="grid grid-cols-4 gap-4 mb-4">
+                                    <div class="text-center">
+                                        <p class="text-slate-700 text-sm mb-1">Analysis Depth</p>
+                                        <div class="score-display">18/20</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <p class="text-slate-700 text-sm mb-1">Principles Application</p>
+                                        <div class="score-display">17/20</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <p class="text-slate-700 text-sm mb-1">Proposal Quality</p>
+                                        <div class="score-display">19/20</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <p class="text-slate-700 text-sm mb-1">Presentation</p>
+                                        <div class="score-display">9/10</div>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <p class="text-slate-700 mb-2"><strong>Overall Feedback:</strong> Outstanding work on your app analysis! Your evaluation of the Spotify mobile app was thorough and insightful. Your redesign proposals are well-justified and demonstrate a strong understanding of UI/UX principles.</p>
+                                    <p class="text-slate-700"><strong>Areas for Improvement:</strong> Consider including more specific visual examples of your proposed changes in future projects.</p>
+                                </div>
+                                <div class="mt-3 text-center">
+                                    <div class="inline-flex items-center bg-green-100 text-green-800 px-4 py-2 rounded-full">
+                                        <i class="fas fa-trophy mr-2"></i>
+                                        <span class="font-bold">Project Score: 63/70</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 text-right">
+                                <button class="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded text-white text-sm view-feedback" data-project="2">
+                                    View Feedback
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Course Completion -->
+                        <div class="learning-card card-green mt-8">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 text-center">Course Completion Status</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-3">Requirements</h4>
+                                    <ul class="text-slate-700 space-y-2">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                            <span>Complete all learning modules</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                            <span>Score 70%+ on all quizzes</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                            <span>Submit both projects for evaluation</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                            <span>Achieve overall course score of 75%+</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-3">Your Progress</h4>
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between">
+                                            <span class="text-slate-700">Learning Modules:</span>
+                                            <span class="font-bold text-blue-600" id="module-progress">83%</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-slate-700">Quiz Average:</span>
+                                            <span class="font-bold text-blue-600" id="quiz-average">85%</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-slate-700">Project Scores:</span>
+                                            <span class="font-bold text-blue-600" id="project-scores">90/100</span>
+                                        </div>
+                                        <div class="flex justify-between border-t border-slate-200 pt-2">
+                                            <span class="text-slate-700 font-bold">Overall Course Score:</span>
+                                            <span class="font-bold text-green-600" id="overall-score">86%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 text-center">
+                                <button class="px-6 py-3 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 rounded-lg text-white font-bold request-certificate">
+                                    <i class="fas fa-award mr-2"></i> Request Certificate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Knowledge Check Section -->
+                <section id="quiz" class="content-section hidden">
+                    <div class="section-white">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-6">Final Knowledge Check</h2>
+                        
+                        <p class="text-slate-700 mb-6">
+                            This comprehensive quiz will test your understanding of all concepts covered in this UI/UX Foundation course. 
+                            You need to score at least 70% to pass.
+                        </p>
+                        
+                        <div class="interactive-exercise">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                                <i class="fas fa-graduation-cap text-blue-500 mr-3"></i> Final Assessment
+                            </h3>
+                            <p class="text-slate-700 mb-4">
+                                Answer all questions to complete your final assessment:
+                            </p>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-white p-5 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-3">1. Which of these best describes the difference between UI and UX design?</p>
+                                    <div class="grid md:grid-cols-2 gap-3">
+                                        <button class="quiz-option final-quiz-option" data-quiz="10">UI is about how it works, UX is about how it looks</button>
+                                        <button class="quiz-option final-quiz-option" data-correct="true" data-quiz="10">UI is about how it looks, UX is about how it works</button>
+                                        <button class="quiz-option final-quiz-option" data-quiz="10">UI and UX are the same thing</button>
+                                        <button class="quiz-option final-quiz-option" data-quiz="10">UI is for mobile apps, UX is for websites</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            UI (User Interface) focuses on the visual aspects and aesthetics, while UX (User Experience) focuses on the overall experience and functionality.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-3">2. In the Design Thinking process, which stage involves creating low-fidelity representations of ideas?</p>
+                                    <div class="grid md:grid-cols-2 gap-3">
+                                        <button class="quiz-option final-quiz-option" data-quiz="11">Empathize</button>
+                                        <button class="quiz-option final-quiz-option" data-quiz="11">Define</button>
+                                        <button class="quiz-option final-quiz-option" data-quiz="11">Ideate</button>
+                                        <button class="quiz-option final-quiz-option" data-correct="true" data-quiz="11">Prototype</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            The Prototype stage involves creating tangible representations of ideas, which can range from low-fidelity sketches to high-fidelity interactive prototypes.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-3">3. According to Fitts's Law, what makes a target easier to acquire?</p>
+                                    <div class="grid md:grid-cols-2 gap-3">
+                                        <button class="quiz-option final-quiz-option" data-quiz="12">Being farther away from the starting point</button>
+                                        <button class="quiz-option final-quiz-option" data-correct="true" data-quiz="12">Being larger and closer to the starting point</button>
+                                        <button class="quiz-option final-quiz-option" data-quiz="12">Having a complex shape</button>
+                                        <button class="quiz-option final-quiz-option" data-quiz="12">Being a different color from the background</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Fitts's Law states that the time to acquire a target is a function of the distance to and size of the target, so larger targets that are closer are easier to acquire.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-3">4. Which Gestalt principle explains why we perceive elements that look similar as belonging together?</p>
+                                    <div class="grid md:grid-cols-2 gap-3">
+                                        <button class="quiz-option final-quiz-option" data-quiz="13">Proximity</button>
+                                        <button class="quiz-option final-quiz-option" data-correct="true" data-quiz="13">Similarity</button>
+                                        <button class="quiz-option final-quiz-option" data-quiz="13">Closure</button>
+                                        <button class="quiz-option final-quiz-option" data-quiz="13">Continuity</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            The Principle of Similarity states that elements that are similar in appearance (color, shape, size, etc.) are perceived as related or belonging together.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-lg border border-slate-200">
+                                    <p class="font-bold text-slate-800 mb-3">5. What is the primary goal of user research in the UX design process?</p>
+                                    <div class="grid md:grid-cols-2 gap-3">
+                                        <button class="quiz-option final-quiz-option" data-quiz="14">To make the design look more attractive</button>
+                                        <button class="quiz-option final-quiz-option" data-quiz="14">To reduce development costs</button>
+                                        <button class="quiz-option final-quiz-option" data-correct="true" data-quiz="14">To understand user needs, behaviors, and pain points</button>
+                                        <button class="quiz-option final-quiz-option" data-quiz="14">To impress stakeholders with data</button>
+                                    </div>
+                                    <div class="explanation mt-3 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            User research helps designers understand the people they're designing for, including their needs, behaviors, and pain points, which leads to more effective and user-centered designs.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 text-center">
+                                <button class="px-6 py-3 bg-blue-500 hover:bg-blue-600 rounded-lg text-white font-bold check-answers" data-quiz="final">
+                                    Submit Final Assessment
+                                </button>
+                            </div>
+                            
+                            <div id="final-results" class="mt-6 hidden p-6 bg-green-50 rounded-lg border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Final Assessment Results
+                                </h4>
+                                <div class="text-center mb-4">
+                                    <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-r from-green-500 to-blue-500 text-white text-2xl font-bold mb-3">
+                                        <span id="final-score">0</span>/5
+                                    </div>
+                                    <p class="text-green-700 font-medium" id="final-result-text"></p>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg border border-green-200 mb-4">
+                                    <p class="text-slate-700 mb-2"><strong>Overall Performance:</strong> <span id="final-feedback"></span></p>
+                                    <p class="text-slate-700"><strong>Recommendation:</strong> <span id="final-recommendation"></span></p>
+                                </div>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="final">
+                                        Save Final Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Course Completion Badge -->
+                        <div id="course-completion" class="hidden mt-10 text-center">
+                            <div class="inline-flex flex-col items-center p-8 bg-gradient-to-r from-green-400 to-blue-500 rounded-2xl text-white shadow-lg">
+                                <i class="fas fa-award text-5xl mb-4"></i>
+                                <h3 class="text-2xl font-bold mb-2">Course Complete!</h3>
+                                <p class="text-lg mb-4">Congratulations on completing the UI/UX Design Foundation course</p>
+                                <div class="bg-white bg-opacity-20 px-6 py-3 rounded-full">
+                                    <p class="font-bold">Overall Score: <span id="completion-score">86%</span></p>
+                                </div>
+                                <button class="mt-6 px-6 py-3 bg-white text-blue-600 rounded-lg font-bold hover:bg-blue-50">
+                                    <i class="fas fa-download mr-2"></i> Download Certificate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-16 py-8 text-center border-t border-slate-200">
+            <p class="text-slate-600">© 2025 Complete UI/UX Design Foundation Course</p>
+            <p class="text-slate-500 text-sm mt-2">A comprehensive learning experience for aspiring designers</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+            
+            // Setup navigation
+            setupNavigation();
+            
+            // Setup interactive elements
+            setupInteractions();
+            
+            // Initialize progress
+            updateProgress();
+        });
+        
+        // Student progress data
+        let studentProgress = {
+            'ui-ux-quiz': 0,
+            'design-thinking-quiz': 0,
+            'psychology-quiz': 0,
+            'final-quiz': 0,
+            'modules-completed': 1, // Overview is completed by default
+            'project1-submitted': false,
+            'project2-submitted': false
+        };
+        
+        // Setup navigation between sections
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            // Navigation items click handler
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    
+                    // Update active nav item
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target section
+                    contentSections.forEach(section => {
+                        section.classList.add('hidden');
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(targetId).classList.remove('hidden');
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    // Update progress
+                    updateProgress();
+                });
+            });
+        }
+        
+        // Setup interactive elements
+        function setupInteractions() {
+            // Quiz options selection
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options in this question
+                    const parent = this.closest('.bg-white');
+                    if (parent) {
+                        parent.querySelectorAll('.quiz-option').forEach(opt => {
+                            if (opt.getAttribute('data-quiz') === this.getAttribute('data-quiz')) {
+                                opt.classList.remove('selected');
+                            }
+                        });
+                    }
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Check answers buttons
+            const checkAnswersButtons = document.querySelectorAll('.check-answers');
+            
+            checkAnswersButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const quizType = this.getAttribute('data-quiz');
+                    checkQuizAnswers(quizType);
+                });
+            });
+            
+            // Save score buttons
+            const saveScoreButtons = document.querySelectorAll('.save-score');
+            
+            saveScoreButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const quizType = this.getAttribute('data-quiz');
+                    saveQuizScore(quizType);
+                });
+            });
+            
+            // Save exercise button
+            const saveExerciseButton = document.querySelector('.save-exercise');
+            if (saveExerciseButton) {
+                saveExerciseButton.addEventListener('click', function() {
+                    alert('Your design thinking exercise has been saved! You can return to it anytime.');
+                    updateProgress();
+                });
+            }
+            
+            // Save psychology exercise button
+            const savePsychologyButton = document.querySelector('.save-psychology-exercise');
+            if (savePsychologyButton) {
+                savePsychologyButton.addEventListener('click', function() {
+                    alert('Your psychology analysis has been saved!');
+                    updateProgress();
+                });
+            }
+            
+            // Save checklist button
+            const saveChecklistButton = document.querySelector('.save-checklist');
+            if (saveChecklistButton) {
+                saveChecklistButton.addEventListener('click', function() {
+                    alert('Your tool setup progress has been saved!');
+                    updateProgress();
+                });
+            }
+            
+            // View feedback buttons
+            const viewFeedbackButtons = document.querySelectorAll('.view-feedback');
+            
+            viewFeedbackButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const project = this.getAttribute('data-project');
+                    document.getElementById(`project${project}-marking`).classList.toggle('hidden');
+                    
+                    if (this.textContent === 'View Feedback') {
+                        this.textContent = 'Hide Feedback';
+                    } else {
+                        this.textContent = 'View Feedback';
+                    }
+                });
+            });
+            
+            // Request certificate button
+            const requestCertificateButton = document.querySelector('.request-certificate');
+            if (requestCertificateButton) {
+                requestCertificateButton.addEventListener('click', function() {
+                    document.getElementById('course-completion').classList.remove('hidden');
+                    this.textContent = 'Certificate Requested';
+                    this.disabled = true;
+                    this.classList.remove('bg-gradient-to-r', 'from-green-500', 'to-blue-500', 'hover:from-green-600', 'hover:to-blue-600');
+                    this.classList.add('bg-gray-400', 'cursor-not-allowed');
+                });
+            }
+        }
+        
+        // Check quiz answers and calculate score
+        function checkQuizAnswers(quizType) {
+            let score = 0;
+            let total = 0;
+            
+            // Get all quiz options for this quiz type
+            const quizOptions = document.querySelectorAll(`.${quizType}-option`);
+            
+            quizOptions.forEach(option => {
+                if (option.classList.contains('selected')) {
+                    total++;
+                    if (option.hasAttribute('data-correct')) {
+                        option.classList.add('correct');
+                        score++;
+                    } else {
+                        option.classList.add('incorrect');
+                    }
+                    
+                    // Show explanation
+                    const explanation = option.closest('.bg-white').querySelector('.explanation');
+                    if (explanation) {
+                        explanation.classList.remove('hidden');
+                    }
+                }
+            });
+            
+            // Update results display
+            const resultsDiv = document.getElementById(`${quizType}-results`);
+            const scoreSpan = document.getElementById(`${quizType}-score`);
+            const scoreText = document.getElementById(`${quizType}-score-text`);
+            
+            if (resultsDiv && scoreSpan && scoreText) {
+                resultsDiv.classList.remove('hidden');
+                scoreSpan.textContent = score;
+                scoreText.textContent = `Your score: ${score}/${total}`;
+                
+                // Store the score
+                studentProgress[`${quizType}-quiz`] = score;
+            }
+            
+            // Special handling for final quiz
+            if (quizType === 'final') {
+                const finalResults = document.getElementById('final-results');
+                const finalScore = document.getElementById('final-score');
+                const finalResultText = document.getElementById('final-result-text');
+                const finalFeedback = document.getElementById('final-feedback');
+                const finalRecommendation = document.getElementById('final-recommendation');
+                
+                if (finalResults && finalScore) {
+                    finalResults.classList.remove('hidden');
+                    finalScore.textContent = score;
+                    
+                    const percentage = (score / total) * 100;
+                    
+                    if (percentage >= 80) {
+                        finalResultText.textContent = 'Excellent! You have a strong understanding of UI/UX fundamentals.';
+                        finalResultText.className = 'text-green-700 font-medium';
+                        finalFeedback.textContent = 'You demonstrated comprehensive knowledge across all key areas of UI/UX design.';
+                        finalRecommendation.textContent = 'Consider advancing to intermediate UI/UX courses to further develop your skills.';
+                    } else if (percentage >= 70) {
+                        finalResultText.textContent = 'Good work! You have a solid foundation in UI/UX principles.';
+                        finalResultText.className = 'text-green-600 font-medium';
+                        finalFeedback.textContent = 'You showed good understanding of most concepts with some areas for improvement.';
+                        finalRecommendation.textContent = 'Review the modules where you lost points before moving to more advanced topics.';
+                    } else {
+                        finalResultText.textContent = 'You need to review some concepts before proceeding.';
+                        finalResultText.className = 'text-amber-600 font-medium';
+                        finalFeedback.textContent = 'Focus on reviewing the foundational concepts where you had difficulties.';
+                        finalRecommendation.textContent = 'Retake the modules related to the questions you missed and try the quiz again.';
+                    }
+                    
+                    // Store the final score
+                    studentProgress['final-quiz'] = score;
+                }
+            }
+            
+            // Update progress
+            updateProgress();
+        }
+        
+        // Save quiz score to student progress
+        function saveQuizScore(quizType) {
+            alert(`Your ${formatQuizName(quizType)} score has been saved to your progress!`);
+            
+            // Update the score display in the sidebar
+            const quizScoreElement = document.getElementById(`quiz-score-${getQuizIndex(quizType)}`);
+            if (quizScoreElement) {
+                const score = studentProgress[`${quizType}-quiz`];
+                quizScoreElement.textContent = `${score}/3`;
+                quizScoreElement.className = 'font-bold ' + (score >= 2 ? 'text-green-600' : 'text-amber-600');
+            }
+            
+            // Update overall progress
+            updateProgress();
+        }
+        
+        // Helper function to format quiz name for display
+        function formatQuizName(quizType) {
+            const names = {
+                'ui-ux': 'UI/UX Quiz',
+                'design-thinking': 'Design Thinking Quiz',
+                'psychology': 'Psychology Quiz',
+                'final': 'Final Assessment'
+            };
+            return names[quizType] || quizType;
+        }
+        
+        // Helper function to get quiz index for sidebar display
+        function getQuizIndex(quizType) {
+            const indices = {
+                'ui-ux': 1,
+                'design-thinking': 2,
+                'psychology': 3,
+                'final': 4
+            };
+            return indices[quizType] || 1;
+        }
+        
+        // Update progress bar and overall progress
+        function updateProgress() {
+            // Calculate module progress based on active section
+            const sections = ['overview', 'ui-vs-ux', 'design-thinking', 'tools-setup', 'psychology', 'projects', 'quiz'];
+            const activeSection = document.querySelector('.content-section.active');
+            const activeSectionId = activeSection ? activeSection.id : 'overview';
+            const activeIndex = sections.indexOf(activeSectionId);
+            
+            // Module progress is based on sections viewed
+            const moduleProgress = Math.min(100, Math.round(((activeIndex + 1) / sections.length) * 100));
+            
+            // Update module progress in projects section
+            document.getElementById('module-progress').textContent = `${moduleProgress}%`;
+            
+            // Calculate quiz average
+            const quizScores = [
+                studentProgress['ui-ux-quiz'],
+                studentProgress['design-thinking-quiz'],
+                studentProgress['psychology-quiz'],
+                studentProgress['final-quiz']
+            ].filter(score => score > 0); // Only include taken quizzes
+            
+            const quizAverage = quizScores.length > 0 ? 
+                Math.round((quizScores.reduce((a, b) => a + b, 0) / (quizScores.length * 3)) * 100) : 0;
+            
+            document.getElementById('quiz-average').textContent = `${quizAverage}%`;
+            
+            // Calculate project scores (simulated)
+            const projectScores = studentProgress['project1-submitted'] && studentProgress['project2-submitted'] ? '90/100' : 'Not submitted';
+            document.getElementById('project-scores').textContent = projectScores;
+            
+            // Calculate overall course score
+            const overallScore = Math.round((moduleProgress * 0.4) + (quizAverage * 0.4) + (projectScores === '90/100' ? 20 : 0));
+            document.getElementById('overall-score').textContent = `${overallScore}%`;
+            document.getElementById('completion-score').textContent = `${overallScore}%`;
+            
+            // Update main progress bar
+            document.getElementById('progress-bar').style.width = `${moduleProgress}%`;
+            document.getElementById('progress-percent').textContent = `${moduleProgress}%`;
+            
+            // Update completion status in projects section
+            const completionStatus = document.querySelectorAll('.learning-card.card-green .fas.fa-check-circle');
+            if (moduleProgress === 100) {
+                completionStatus[0].className = 'fas fa-check-circle text-green-500 mt-1 mr-3';
+            }
+            if (quizAverage >= 70) {
+                completionStatus[1].className = 'fas fa-check-circle text-green-500 mt-1 mr-3';
+            }
+            if (projectScores === '90/100') {
+                completionStatus[2].className = 'fas fa-check-circle text-green-500 mt-1 mr-3';
+            }
+            if (overallScore >= 75) {
+                completionStatus[3].className = 'fas fa-check-circle text-green-500 mt-1 mr-3';
+            }
+            
+            // If all sections are completed, mark the modules as completed
+            if (activeIndex === sections.length - 1) {
+                studentProgress['modules-completed'] = sections.length;
+            }
+        }
+    </script>
+</body>
+</html>

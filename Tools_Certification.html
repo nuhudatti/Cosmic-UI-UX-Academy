@@ -1,0 +1,2604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DesignVerse | Master Design Tools & Certification</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library for animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --future: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --gradient: linear-gradient(135deg, #06b6d4 0%, #10b981 50%, #8b5cf6 100%);
+            --gradient-dark: linear-gradient(135deg, #0891b2 0%, #0d9668 50%, #7c3aed 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #f5f3ff 50%, #fef7ed 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .futuristic-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 48px;
+            margin: 32px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .futuristic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .tool-mastery-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-mastery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .tool-mastery-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .hero-section {
+            background: var(--gradient);
+            color: white;
+            border-radius: 24px;
+            padding: 80px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .tool-icon-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 48px;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .icon-figma {
+            background: linear-gradient(135deg, #a259ff, #f24e1e);
+        }
+        
+        .icon-xd {
+            background: linear-gradient(135deg, #470137, #ff61f6);
+        }
+        
+        .icon-sketch {
+            background: linear-gradient(135deg, #f7b500, #ff0000);
+        }
+        
+        .icon-miro {
+            background: linear-gradient(135deg, #0500ff, #ff00c7);
+        }
+        
+        .icon-figjam {
+            background: linear-gradient(135deg, #1abe84, #00c2ff);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+        
+        .feature-item {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .workflow-visual {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .certificate-preview {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .certificate-preview:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%2306b6d4" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .certificate-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .certificate-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 20px 0;
+            padding: 10px 0;
+            border-top: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .certificate-seal {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-size: 2rem;
+            border: 4px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .interactive-demo {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .demo-container {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .demo-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 8px;
+        }
+        
+        .demo-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+        
+        .demo-button:active {
+            transform: translateY(0);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(6, 182, 212, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0);
+            }
+        }
+        
+        .floating-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            transform: translateY(100px);
+            opacity: 0;
+        }
+        
+        .floating-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .tool-comparison {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .comparison-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f0f9ff;
+        }
+        
+        .tool-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .tool-feature i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+        
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(6, 182, 212, 0.4);
+            margin: 10px;
+        }
+        
+        /* New styles for enhanced platform */
+        .platform-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .immersive-learning {
+            background: var(--gradient-dark);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 40px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .learning-path {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        
+        .path-step {
+            display: flex;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .path-step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .community-section {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .community-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .ai-assistant {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        
+        .ai-chat {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .ai-message {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 10px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .ai-user {
+            border-left: 4px solid var(--primary);
+        }
+        
+        .ai-bot {
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .progress-tracker {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .progress-bar {
+            background: #e5e7eb;
+            border-radius: 10px;
+            height: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: var(--gradient);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .job-portal {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .job-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .live-session {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .session-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--future);
+        }
+        
+        .pricing-section {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .pricing-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 32px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card.featured {
+            background: var(--gradient);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured .pricing-price {
+            color: white;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        
+        .pricing-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .pricing-feature i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+        
+        .pricing-card.featured .pricing-feature i {
+            color: white;
+        }
+        
+        .immersive-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .content-overlay {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: var(--primary);
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .timeline-marker {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+        
+        .timeline-content {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            flex: 1;
+        }
+        
+        .tool-details {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .tool-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        
+        .tool-feature-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .mastery-level {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .level-bar {
+            flex: 1;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            margin: 0 10px;
+            overflow: hidden;
+        }
+        
+        .level-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+        }
+        
+        .project-showcase {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .project-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .resource-library {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .resource-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .footer-section {
+            background: var(--gradient-dark);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 40px 0;
+        }
+        
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .footer-column h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column a {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            padding: 10px;
+        }
+        
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-nav-item.active {
+            color: var(--primary);
+        }
+        
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        
+        .mobile-nav-item span {
+            font-size: 0.7rem;
+        }
+        
+        @media (max-width: 768px) {
+            .futuristic-card, .tool-mastery-card, .hero-section {
+                padding: 24px;
+                margin: 20px 0;
+            }
+            
+            .hero-section {
+                padding: 40px 20px;
+            }
+            
+            .mobile-nav {
+                display: flex;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+             /* Home Button */
+        .home-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(10, 15, 46, 0.7);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(96, 130, 182, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .home-icon:hover {
+            transform: scale(1.1);
+            background: rgba(74, 30, 109, 0.7);
+            border-color: var(--nigeria-green);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+        }
+       
+        
+
+    </style>
+</head>
+<body class="relative">
+        <!-- Home Button -->
+    <!-- <a href="./index.html#path" class="home-icon">
+        <i class="fas fa-home text-xl text-blue-300"></i>
+    </a> -->
+    <!-- Home Button -->
+<a href="./index.html#path" class="home-icon">
+    <i class="fas fa-home text-xl text-white"></i>
+</a>
+
+<style>
+    /* Home Button */
+    .home-icon {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 100;
+        background: var(--gradient);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+    }
+    
+    .home-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        background: var(--gradient-dark);
+    }
+</style>
+    <!-- Floating Notification -->
+    <div id="notification" class="floating-notification">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="notification-text">Progress saved successfully!</span>
+    </div>
+    
+    <!-- Platform Navigation -->
+    <!-- <nav class="platform-nav py-4 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-cyan-500 to-green-500 flex items-center justify-center text-white font-bold text-xl mr-3">
+                    D
+                </div>
+                <span class="text-xl font-bold text-gray-800">DesignVerse</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-700 hover:text-cyan-600 font-medium transition-colors">Learning Paths</a>
+                <a href="#" class="text-gray-700 hover:text-cyan-600 font-medium transition-colors">Tools</a>
+                <a href="#" class="text-gray-700 hover:text-cyan-600 font-medium transition-colors">Projects</a>
+                <a href="#" class="text-gray-700 hover:text-cyan-600 font-medium transition-colors">Community</a>
+                <a href="#" class="text-gray-700 hover:text-cyan-600 font-medium transition-colors">Certification</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="px-4 py-2 text-gray-700 font-medium hover:text-cyan-600 transition-colors">Log In</button>
+                <button class="px-6 py-2 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white font-medium transition-colors">Get Started</button>
+            </div>
+        </div>
+    </nav> -->
+    
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <a href="#" class="mobile-nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Learn</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fas fa-project-diagram"></i>
+            <span>Projects</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fas fa-users"></i>
+            <span>Community</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </div>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="content-overlay">
+                <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-white bg-opacity-20 text-white text-3xl mb-6">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Design Tools Mastery & Certification</h1>
+                <p class="text-xl max-w-3xl mx-auto mb-6 opacity-90">
+                    The ultimate platform that transcends traditional learning. Master industry-standard tools through immersive experiences, AI mentorship, and real-world projects.
+                </p>
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <span class="tool-badge"><i class="fab fa-figma mr-2"></i> Figma</span>
+                    <span class="tool-badge"><i class="fas fa-pen-nib mr-2"></i> Adobe XD</span>
+                    <span class="tool-badge"><i class="fas fa-paint-brush mr-2"></i> Sketch</span>
+                    <span class="tool-badge"><i class="fas fa-project-diagram mr-2"></i> Miro</span>
+                    <span class="tool-badge"><i class="fas fa-sticky-note mr-2"></i> FigJam</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="px-8 py-3 bg-white text-cyan-600 rounded-lg font-bold text-lg shadow-lg hover:shadow-xl transition-all">
+                        <i class="fas fa-play-circle mr-2"></i> Start Free Trial
+                    </button>
+                    <button class="px-8 py-3 bg-transparent border-2 border-white text-white rounded-lg font-bold text-lg hover:bg-white hover:text-cyan-600 transition-all">
+                        <i class="fas fa-eye mr-2"></i> View Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Immersive Learning Experience -->
+        <div class="immersive-learning">
+            <div class="immersive-bg"></div>
+            <div class="content-overlay">
+                <h2 class="text-3xl font-bold mb-6 text-center">Beyond Traditional Learning</h2>
+                <p class="text-xl max-w-3xl mx-auto mb-8 text-center opacity-90">
+                    DesignVerse redefines education with an immersive ecosystem that combines interactive tutorials, AI mentorship, real-world projects, and a global community.
+                </p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                    <div class="bg-white bg-opacity-10 rounded-xl p-6 text-center backdrop-blur-sm">
+                        <div class="w-16 h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-vr-cardboard text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Immersive Labs</h3>
+                        <p class="opacity-80">Practice in realistic simulated environments with instant feedback</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-10 rounded-xl p-6 text-center backdrop-blur-sm">
+                        <div class="w-16 h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-robot text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">AI Mentor</h3>
+                        <p class="opacity-80">Personalized guidance and code reviews from our AI assistant</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-10 rounded-xl p-6 text-center backdrop-blur-sm">
+                        <div class="w-16 h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-globe-americas text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Global Community</h3>
+                        <p class="opacity-80">Connect with designers worldwide for collaboration and feedback</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-10 rounded-xl p-6 text-center backdrop-blur-sm">
+                        <div class="w-16 h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-briefcase text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Career Portal</h3>
+                        <p class="opacity-80">Access exclusive job opportunities and career guidance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tools Mastery Section -->
+        <div class="futuristic-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Complete Tools Mastery Curriculum</h2>
+            <p class="text-gray-600 mb-8">Go beyond basic tutorials to achieve true mastery of industry-standard design tools.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-10">
+                <!-- Figma Mastery -->
+                <div class="tool-mastery-card" id="Figma">
+                    <div class="tool-icon-large icon-figma">
+                        <i class="fab fa-figma"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Figma Mastery</h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-800 mb-3">What You'll Master:</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Advanced component systems with variants and properties</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Interactive prototyping with complex animations</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Auto layout mastery for responsive designs</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Team libraries and design system management</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Plugins and automation for workflow optimization</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-800 mb-3">Real-World Projects:</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-cyan-500 mt-1 mr-3"></i>
+                                <span>Build a complete design system from scratch</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-cyan-500 mt-1 mr-3"></i>
+                                <span>Create interactive prototypes for mobile and web apps</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-cyan-500 mt-1 mr-3"></i>
+                                <span>Design and prototype a responsive e-commerce platform</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-sm bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full">6 Weeks</span>
+                        <span class="text-sm bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Advanced</span>
+                        <a href="./FIGMA/index.html" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white font-medium">
+                            Start Learning
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Adobe XD Mastery -->
+                <div class="tool-mastery-card">
+                    <div class="tool-icon-large icon-xd">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Adobe XD Mastery</h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-800 mb-3">What You'll Master:</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Advanced prototyping with voice commands and triggers</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Component states and responsive resize</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Seamless integration with Creative Cloud apps</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Auto-animate for sophisticated transitions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>3D transforms and perspective editing</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-800 mb-3">Real-World Projects:</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-purple-500 mt-1 mr-3"></i>
+                                <span>Design a mobile banking app with voice interactions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-purple-500 mt-1 mr-3"></i>
+                                <span>Create a responsive website with auto-animate transitions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-purple-500 mt-1 mr-3"></i>
+                                <span>Prototype a tablet app for creative professionals</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-sm bg-purple-100 text-purple-800 px-3 py-1 rounded-full">5 Weeks</span>
+                        <span class="text-sm bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full">Intermediate</span>
+                        <button onclick="alert('This course is still under development. Only the Figma module is currently available.')" class="px-4 py-2 bg-purple-500 hover:bg-purple-600 rounded-lg text-white font-medium">
+                            Start Learning
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Sketch Mastery -->
+                <div class="tool-mastery-card">
+                    <div class="tool-icon-large icon-sketch">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Sketch Mastery</h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-800 mb-3">What You'll Master:</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Symbols and nested symbol overrides</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Advanced prototyping with micro-interactions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Vector editing and boolean operations</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Plugin ecosystem for enhanced functionality</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Collaboration features for team workflows</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-800 mb-3">Real-World Projects:</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-amber-500 mt-1 mr-3"></i>
+                                <span>Design a comprehensive UI kit for a startup</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-amber-500 mt-1 mr-3"></i>
+                                <span>Create interactive prototypes for a SaaS platform</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-amber-500 mt-1 mr-3"></i>
+                                <span>Build a design system with nested symbols</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-sm bg-amber-100 text-amber-800 px-3 py-1 rounded-full">4 Weeks</span>
+                        <span class="text-sm bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full">Intermediate</span>
+                        <button onclick="alert('This course is still under development. Only the Figma module is currently available.')"
+ class="px-4 py-2 bg-amber-500 hover:bg-amber-600 rounded-lg text-white font-medium">
+                            Start Learning
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Collaboration Tools -->
+                <div class="tool-mastery-card">
+                    <div class="tool-icon-large icon-miro">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Collaboration Tools Mastery</h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-800 mb-3">What You'll Master:</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Miro for remote workshops and ideation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>FigJam for collaborative design thinking</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Facilitating remote design sprints</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Creating interactive workshop templates</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <span>Integrating collaboration tools into workflows</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-800 mb-3">Real-World Projects:</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-blue-500 mt-1 mr-3"></i>
+                                <span>Facilitate a remote design sprint for a product team</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-blue-500 mt-1 mr-3"></i>
+                                <span>Create a customer journey mapping workshop</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-blue-500 mt-1 mr-3"></i>
+                                <span>Design a collaborative ideation session for stakeholders</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-sm bg-blue-100 text-blue-800 px-3 py-1 rounded-full">3 Weeks</span>
+                        <span class="text-sm bg-green-100 text-green-800 px-3 py-1 rounded-full">All Levels</span>
+                        <button onclick="alert('This course is still under development. Only the Figma module is currently available.')"
+ class="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-white font-medium">
+                            Start Learning
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detailed Figma Mastery Section -->
+            <div class="tool-details">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Complete Figma Mastery Breakdown</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">1</div>
+                        <div class="timeline-content">
+                            <h4 class="font-bold text-gray-800 mb-2">Week 1: Foundations & Interface Mastery</h4>
+                            <p class="text-gray-700 mb-3">Deep dive into Figma's interface, tools, and fundamental concepts. Master the workspace, layers, frames, and basic shapes.</p>
+                            <div class="tool-feature-grid">
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Frames vs Groups</li>
+                                        <li>Vector Networks</li>
+                                        <li>Boolean Operations</li>
+                                        <li>Constraints & Responsive Design</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Hands-On Projects</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Create a mobile app screen</li>
+                                        <li>Design a business card</li>
+                                        <li>Build a simple icon set</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Skills Assessment</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Interface navigation test</li>
+                                        <li>Basic shape creation challenge</li>
+                                        <li>Layout recreation exercise</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker">2</div>
+                        <div class="timeline-content">
+                            <h4 class="font-bold text-gray-800 mb-2">Week 2: Components & Variants Mastery</h4>
+                            <p class="text-gray-700 mb-3">Learn to create reusable components with variants and properties. Master component architecture for scalable design systems.</p>
+                            <div class="tool-feature-grid">
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Component Properties</li>
+                                        <li>Variant Groups</li>
+                                        <li>Instance Swap Properties</li>
+                                        <li>Nested Components</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Hands-On Projects</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Build a button component system</li>
+                                        <li>Create a form field library</li>
+                                        <li>Design a navigation component</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Skills Assessment</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Component creation challenge</li>
+                                        <li>Variant implementation test</li>
+                                        <li>Design system architecture quiz</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker">3</div>
+                        <div class="timeline-content">
+                            <h4 class="font-bold text-gray-800 mb-2">Week 3: Auto Layout & Responsive Design</h4>
+                            <p class="text-gray-700 mb-3">Master Auto Layout for creating responsive, adaptive designs that work across multiple screen sizes and devices.</p>
+                            <div class="tool-feature-grid">
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Auto Layout Properties</li>
+                                        <li>Nested Auto Layouts</li>
+                                        <li>Absolute Positioning</li>
+                                        <li>Responsive Resizing</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Hands-On Projects</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Create a responsive card component</li>
+                                        <li>Build an adaptive navigation bar</li>
+                                        <li>Design a mobile-to-desktop layout</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Skills Assessment</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Auto layout implementation test</li>
+                                        <li>Responsive design challenge</li>
+                                        <li>Component adaptation exercise</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker">4</div>
+                        <div class="timeline-content">
+                            <h4 class="font-bold text-gray-800 mb-2">Week 4: Interactive Prototyping & Animations</h4>
+                            <p class="text-gray-700 mb-3">Create sophisticated prototypes with complex interactions, animations, and micro-interactions that feel like real products.</p>
+                            <div class="tool-feature-grid">
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Prototype Connections</li>
+                                        <li>Smart Animate</li>
+                                        <li>Interactive Components</li>
+                                        <li>Overlays & Navigation</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Hands-On Projects</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Prototype a mobile app flow</li>
+                                        <li>Create interactive form validation</li>
+                                        <li>Build an animated onboarding sequence</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Skills Assessment</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Prototype creation challenge</li>
+                                        <li>Animation implementation test</li>
+                                        <li>User flow design exercise</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker">5</div>
+                        <div class="timeline-content">
+                            <h4 class="font-bold text-gray-800 mb-2">Week 5: Design Systems & Team Libraries</h4>
+                            <p class="text-gray-700 mb-3">Build and maintain comprehensive design systems that scale across teams and projects. Master team library management.</p>
+                            <div class="tool-feature-grid">
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Library Publishing</li>
+                                        <li>Version History</li>
+                                        <li>Style Management</li>
+                                        <li>Component Documentation</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Hands-On Projects</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Create a complete design system</li>
+                                        <li>Build a team component library</li>
+                                        <li>Document component usage guidelines</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Skills Assessment</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Design system architecture test</li>
+                                        <li>Library management challenge</li>
+                                        <li>Team collaboration exercise</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker">6</div>
+                        <div class="timeline-content">
+                            <h4 class="font-bold text-gray-800 mb-2">Week 6: Advanced Workflows & Plugins</h4>
+                            <p class="text-gray-700 mb-3">Optimize your workflow with plugins, automation, and advanced techniques. Integrate Figma into your development pipeline.</p>
+                            <div class="tool-feature-grid">
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Key Concepts</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Plugin Ecosystem</li>
+                                        <li>Automation & Scripting</li>
+                                        <li>Developer Handoff</li>
+                                        <li>API Integration</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Hands-On Projects</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Build a custom plugin</li>
+                                        <li>Create automated design workflows</li>
+                                        <li>Set up developer handoff process</li>
+                                    </ul>
+                                </div>
+                                <div class="tool-feature-card">
+                                    <h5 class="font-bold text-gray-800 mb-2">Skills Assessment</h5>
+                                    <ul class="text-gray-700 text-sm space-y-1">
+                                        <li>Plugin implementation challenge</li>
+                                        <li>Workflow optimization test</li>
+                                        <li>Final capstone project</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mastery Levels -->
+            <div class="progress-tracker">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Figma Mastery Progression</h3>
+                
+                <div class="mastery-level">
+                    <span class="w-24 font-medium text-gray-700">Beginner</span>
+                    <div class="level-bar">
+                        <div class="level-fill" style="width: 20%"></div>
+                    </div>
+                    <span class="w-24 text-right text-gray-600">Basic tools & concepts</span>
+                </div>
+                
+                <div class="mastery-level">
+                    <span class="w-24 font-medium text-gray-700">Intermediate</span>
+                    <div class="level-bar">
+                        <div class="level-fill" style="width: 50%"></div>
+                    </div>
+                    <span class="w-24 text-right text-gray-600">Components & layouts</span>
+                </div>
+                
+                <div class="mastery-level">
+                    <span class="w-24 font-medium text-gray-700">Advanced</span>
+                    <div class="level-bar">
+                        <div class="level-fill" style="width: 80%"></div>
+                    </div>
+                    <span class="w-24 text-right text-gray-600">Prototyping & systems</span>
+                </div>
+                
+                <div class="mastery-level">
+                    <span class="w-24 font-medium text-gray-700">Expert</span>
+                    <div class="level-bar">
+                        <div class="level-fill" style="width: 100%"></div>
+                    </div>
+                    <span class="w-24 text-right text-gray-600">Workflow optimization</span>
+                </div>
+            </div>
+            
+            <!-- Project Showcase -->
+            <div class="project-showcase">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Real-World Project Portfolio</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="project-card">
+                        <h4 class="font-bold text-gray-800 mb-2">E-Commerce Platform Design</h4>
+                        <p class="text-gray-700 mb-4">Complete design system and interactive prototype for a responsive e-commerce platform with product listings, cart, and checkout flows.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Components</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Prototyping</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Auto Layout</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Completion: 2 weeks</span>
+                            <button class="text-sm text-cyan-600 font-medium" onclick="alert('This project is still under development. You can find other projects in the Figma module.')">View Project <i class="fas fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h4 class="font-bold text-gray-800 mb-2">Mobile Banking App</h4>
+                        <p class="text-gray-700 mb-4">Interactive mobile app prototype with complex animations, biometric authentication flows, and financial dashboard components.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Smart Animate</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Micro-interactions</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Components</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Completion: 3 weeks</span>
+                            <button class="text-sm text-cyan-600 font-medium" onclick="alert('This project is still under development. You can find other projects in the Figma module.')">View Project <i class="fas fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h4 class="font-bold text-gray-800 mb-2">Design System Creation</h4>
+                        <p class="text-gray-700 mb-4">Comprehensive design system with color tokens, typography scales, component library, and documentation for a SaaS product.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Design Tokens</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Variants</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Documentation</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Completion: 4 weeks</span>
+                            <button class="text-sm text-cyan-600 font-medium" onclick="alert('This project is still under development. You can find other projects in the Figma module.')">View Project <i class="fas fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h4 class="font-bold text-gray-800 mb-2">Dashboard Analytics Platform</h4>
+                        <p class="text-gray-700 mb-4">Complex data visualization dashboard with interactive charts, filtering options, and responsive layouts for multiple devices.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Data Viz</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Interactions</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Responsive</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Completion: 3 weeks</span>
+                            <button class="text-sm text-cyan-600 font-medium" onclick="alert('This project is still under development. You can find other projects in the Figma module.')">View Project <i class="fas fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tool Comparison -->
+            <div class="tool-comparison">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Industry Tool Comparison</h3>
+                
+                <div class="overflow-x-auto">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Figma</th>
+                                <th>Adobe XD</th>
+                                <th>Sketch</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Collaboration</td>
+                                <td>
+                                    <div class="tool-feature">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Real-time collaboration</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="tool-feature">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Coediting with comments</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="tool-feature">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Cloud collaboration</span>
+                                    </div>
+                                </td>
+                                <td>Figma for team projects</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Prototyping</td>
+                                <td>
+                                    <div class="tool-feature">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Advanced interactions</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="tool-feature">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Voice triggers, auto-animate</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="tool-feature">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Basic to intermediate</span>
+                                    </div>
+                                </td>
+                                <td>Adobe XD for complex animations</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Design Systems</td>
+                                <td>
+                                    <div class="tool-feature">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Advanced components</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="tool-feature">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Component states</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="tool-feature">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Symbols and libraries</span>
+                                    </div>
+                                </td>
+                                <td>Figma for team design systems</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Platform</td>
+                                <td>Web, Windows, Mac</td>
+                                <td>Windows, Mac</td>
+                                <td>Mac only</td>
+                                <td>Figma for cross-platform teams</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Integration</td>
+                                <td>Extensive plugin ecosystem</td>
+                                <td>Adobe Creative Cloud</td>
+                                <td>Third-party plugins</td>
+                                <td>Adobe XD for Creative Cloud users</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-6 p-4 bg-cyan-50 rounded-lg border border-cyan-200">
+                    <h4 class="font-bold text-cyan-800 mb-2">Professional Recommendation</h4>
+                    <p class="text-cyan-700">
+                        For most modern design teams, Figma offers the best balance of collaboration, prototyping, and design system capabilities. However, Adobe XD excels for teams deeply integrated with Creative Cloud, while Sketch remains popular among Mac-focused designers.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Professional Workflow -->
+            <div class="workflow-visual">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Professional Design Workflow</h3>
+                
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Research & Discovery</h4>
+                        <p class="text-gray-700">Use Miro and FigJam for collaborative research, user journey mapping, and affinity diagramming with stakeholders.</p>
+                    </div>
+                </div>
+                
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Wireframing & Ideation</h4>
+                        <p class="text-gray-700">Create low-fidelity wireframes in Figma or Adobe XD, focusing on information architecture and user flow.</p>
+                    </div>
+                </div>
+                
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Visual Design</h4>
+                        <p class="text-gray-700">Develop high-fidelity mockups using design systems, components, and established visual language.</p>
+                    </div>
+                </div>
+                
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Interactive Prototyping</h4>
+                        <p class="text-gray-700">Build interactive prototypes with realistic animations and transitions to test user flows and interactions.</p>
+                    </div>
+                </div>
+                
+                <div class="workflow-step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Collaboration & Feedback</h4>
+                        <p class="text-gray-700">Share prototypes with stakeholders, collect feedback, and iterate based on user testing and reviews.</p>
+                    </div>
+                </div>
+                
+                <div class="workflow-step">
+                    <div class="step-number">6</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">Developer Handoff</h4>
+                        <p class="text-gray-700">Generate specifications, assets, and documentation for developers using built-in handoff features.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- AI Assistant Section -->
+        <div class="ai-assistant">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">AI Design Mentor</h2>
+            <p class="text-gray-700 mb-8 text-center max-w-3xl mx-auto">
+                Get personalized guidance, code reviews, and instant feedback from our AI mentor. Available 24/7 to help you master design tools and workflows.
+            </p>
+            
+            <div class="ai-chat">
+                <div class="ai-message ai-bot">
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center text-white mr-3 flex-shrink-0">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-800">Design Mentor</p>
+                            <p class="text-gray-700 mt-1">Hi! I'm your AI design assistant. I can help you with Figma components, prototyping, design systems, and more. What would you like to work on today?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-message ai-user">
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white mr-3 flex-shrink-0">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-800">You</p>
+                            <p class="text-gray-700 mt-1">I'm having trouble with Auto Layout in Figma. My components aren't responding correctly when I resize the frame.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-message ai-bot">
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center text-white mr-3 flex-shrink-0">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-800">Design Mentor</p>
+                            <p class="text-gray-700 mt-1">Auto Layout issues are common! Let me help you troubleshoot. First, check if your constraints are set correctly. For horizontal Auto Layout, make sure items are set to "Left and Right" or "Center" if you want them to maintain position. Also, verify that your padding values are consistent.</p>
+                            <div class="mt-3 p-3 bg-cyan-50 rounded-lg">
+                                <p class="text-sm font-medium text-cyan-800">Quick Tip:</p>
+                                <p class="text-sm text-cyan-700">Use "Fill container" for elements that should expand, and "Hug contents" for elements that should maintain their size.</p>
+                            </div>
+                            <button class="mt-3 text-sm text-cyan-600 font-medium"  onclick="alert('The AI Design Mentor feature is still under development. You can explore available lessons in the Figma module for now.')"> Show me an example <i class="fas fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6">
+                <div class="flex">
+                    <input type="text" placeholder="Ask your design question..." class="flex-1 border border-gray-300 rounded-l-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent">
+                    <button  onclick="alert('The AI Design Mentor feature is still under development. You can explore available lessons in the Figma module for now.')" class="bg-cyan-500 text-white px-6 py-3 rounded-r-lg font-medium hover:bg-cyan-600 transition-colors">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Community Section -->
+        <div class="community-section">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Global Design Community</h2>
+            <p class="text-gray-700 mb-8 text-center max-w-3xl mx-auto">
+                Connect with designers worldwide, share feedback, collaborate on projects, and grow together in our vibrant community.
+            </p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="community-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 flex items-center justify-center text-white font-bold mr-3">
+                            S
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800">Sarah Chen</p>
+                            <p class="text-sm text-gray-600">Senior Product Designer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"The DesignVerse community helped me transition from graphic design to UX. The feedback on my portfolio was invaluable!"</p>
+                    <div class="flex text-sm text-gray-600">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-heart text-red-500 mr-1"></i> 24
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-comment text-cyan-500 mr-1"></i> 7
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="community-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-amber-500 to-pink-500 flex items-center justify-center text-white font-bold mr-3">
+                            M
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800">Marcus Rodriguez</p>
+                            <p class="text-sm text-gray-600">UI/UX Designer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"I landed my dream job after completing the Figma Mastery program. The certification made all the difference in my interviews."</p>
+                    <div class="flex text-sm text-gray-600">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-heart text-red-500 mr-1"></i> 31
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-comment text-cyan-500 mr-1"></i> 12
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="community-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-green-500 to-blue-500 flex items-center justify-center text-white font-bold mr-3">
+                            A
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800">Aisha Johnson</p>
+                            <p class="text-sm text-gray-600">Design Lead</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"As a hiring manager, I actively look for DesignVerse certifications. The skill level is consistently impressive."</p>
+                    <div class="flex text-sm text-gray-600">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-heart text-red-500 mr-1"></i> 18
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-comment text-cyan-500 mr-1"></i> 5
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button  onclick="alert('The Global Design Community is still under development. You can explore the Figma module while we prepare the full experience.')" class="px-6 py-3 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white font-medium">
+                    <i class="fas fa-users mr-2"></i> Join Community
+                </button>
+            </div>
+        </div>
+        
+        <!-- Live Sessions -->
+        <div class="live-session">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Live Design Sessions</h2>
+            <p class="text-gray-700 mb-8 text-center max-w-3xl mx-auto">
+                Join live workshops, Q&A sessions with industry experts, and collaborative design sprints in real-time.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="session-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">Advanced Figma Auto Layout</h4>
+                            <p class="text-gray-600 text-sm">With Emma Wilson, Senior Designer at Airbnb</p>
+                        </div>
+                        <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded-full">Live</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">Master complex Auto Layout scenarios, nested layouts, and responsive design patterns.</p>
+                    <div class="flex justify-between items-center text-sm text-gray-600">
+                        <span>Today, 3:00 PM EST</span>
+                        <span>128 attendees</span>
+                    </div>
+                </div>
+                
+                <div class="session-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">Design System Implementation</h4>
+                            <p class="text-gray-600 text-sm">With Javier Mendez, Design Systems Lead at Google</p>
+                        </div>
+                        <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full">Upcoming</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">Learn how to build, maintain, and scale design systems for enterprise products.</p>
+                    <div class="flex justify-between items-center text-sm text-gray-600">
+                        <span>Tomorrow, 11:00 AM EST</span>
+                        <span>94 registered</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button  onclick="alert('Live Design Sessions are still under development. You can access recorded lessons in the Figma module for now.')" class="px-6 py-3 bg-purple-500 hover:bg-purple-600 rounded-lg text-white font-medium">
+                    <i class="fas fa-calendar-alt mr-2"></i> View All Sessions
+                </button>
+            </div>
+        </div>
+        
+        <!-- Resource Library -->
+        <div class="resource-library">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Design Resource Library</h2>
+            <p class="text-gray-700 mb-8 text-center max-w-3xl mx-auto">
+                Access our extensive library of templates, UI kits, plugins, and learning materials to accelerate your design workflow.
+            </p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="resource-card">
+                    <h4 class="font-bold text-gray-800 mb-2">Figma UI Kit - Finance</h4>
+                    <p class="text-gray-700 mb-4">Complete component library for financial apps including charts, dashboards, and transaction flows.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">124 components</span>
+                        <button onclick="alert('The Design Resource Library is still under development. You can explore available materials in the Figma module for now.')" class="text-sm text-cyan-600 font-medium">Download <i class="fas fa-download ml-1"></i></button>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <h4 class="font-bold text-gray-800 mb-2">Design System Template</h4>
+                    <p class="text-gray-700 mb-4">Starter template for building your design system with tokens, components, and documentation.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">Figma file</span>
+                        <button onclick="alert('The Design Resource Library is still under development. You can explore available materials in the Figma module for now.')" class="text-sm text-cyan-600 font-medium">Download <i class="fas fa-download ml-1"></i></button>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <h4 class="font-bold text-gray-800 mb-2">Prototyping Workshop</h4>
+                    <p class="text-gray-700 mb-4">Step-by-step guide to advanced prototyping with Smart Animate and interactive components.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">PDF + Figma</span>
+                        <button onclick="alert('The Design Resource Library is still under development. You can explore available materials in the Figma module for now.')" class="text-sm text-cyan-600 font-medium">Download <i class="fas fa-download ml-1"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button onclick="alert('The Design Resource Library is still under development. You can explore available materials in the Figma module for now.')"  class="px-6 py-3 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium">
+                    <i class="fas fa-book-open mr-2"></i> Explore Library
+                </button>
+            </div>
+        </div>
+        
+        <!-- Job Portal -->
+        <div class="job-portal">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Design Career Opportunities</h2>
+            <p class="text-gray-700 mb-8 text-center max-w-3xl mx-auto">
+                Access exclusive job postings from top companies looking for DesignVerse certified professionals.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="job-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">Senior Product Designer</h4>
+                            <p class="text-gray-600 text-sm">Spotify • New York, NY</p>
+                        </div>
+                        <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded-full">Remote OK</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">Join our design team to create innovative music experiences for millions of users worldwide.</p>
+                    <div class="flex justify-between items-center text-sm text-gray-600">
+                        <span>Posted 2 days ago</span>
+                        <button onclick="alert('The Design Career Opportunities section is still under development. Stay tuned for exclusive openings soon!')" class="text-cyan-600 font-medium">Apply Now</button>
+                    </div>
+                </div>
+                
+                <div class="job-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">UI/UX Designer</h4>
+                            <p class="text-gray-600 text-sm">Airbnb • San Francisco, CA</p>
+                        </div>
+                        <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded-full">On-site</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">Design intuitive experiences for our global community of hosts and travelers.</p>
+                    <div class="flex justify-between items-center text-sm text-gray-600">
+                        <span>Posted 5 days ago</span>
+                        <button  onclick="alert('The Design Career Opportunities section is still under development. Stay tuned for exclusive openings soon!')"class="text-cyan-600 font-medium">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button onclick="alert('The Design Career Opportunities section is still under development. Stay tuned for exclusive openings soon!')" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 rounded-lg text-white font-medium">
+                    <i class="fas fa-briefcase mr-2"></i> View All Jobs
+                </button>
+            </div>
+        </div>
+        
+        <!-- Certification Section -->
+        <div class="futuristic-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Industry-Recognized Certification</h2>
+            
+            <p class="text-gray-700 mb-6 text-lg">
+                Earn a verified certification that demonstrates your mastery of design tools and processes. Our certification is recognized by top companies and includes blockchain verification for authenticity.
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon" style="background: var(--primary);">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Industry Recognition</h4>
+                    <p class="text-gray-700 text-sm">Certification recognized by Fortune 500 companies and top design agencies worldwide.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon" style="background: var(--secondary);">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Blockchain Verification</h4>
+                    <p class="text-gray-700 text-sm">Immutable verification on the blockchain ensures your certification is always authentic.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon" style="background: var(--accent);">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Career Advancement</h4>
+                    <p class="text-gray-700 text-sm">Certified designers earn 25% more on average and get hired faster.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon" style="background: var(--future);">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Lifetime Access</h4>
+                    <p class="text-gray-700 text-sm">Lifetime access to course updates and a growing community of certified designers.</p>
+                </div>
+            </div>
+            
+            <div class="certificate-preview">
+                <div class="certificate-title">Design Tools Mastery Certification</div>
+                <div class="certificate-seal">
+                    <i class="fas fa-award"></i>
+                </div>
+                <div class="certificate-name">Your Name Here</div>
+                <div class="text-gray-700 mb-4">has successfully demonstrated mastery of industry-standard design tools including Figma, Adobe XD, Sketch, Miro, and FigJam, and has completed real-world projects that showcase professional workflow proficiency.</div>
+                <div class="text-gray-600">Issued on: <span id="certificate-date">Completion Date</span></div>
+                <div class="mt-6">
+                    <span class="cert-badge"><i class="fas fa-check-circle mr-2"></i> Blockchain Verified</span>
+                    <span class="cert-badge"><i class="fas fa-infinity mr-2"></i> Lifetime Access</span>
+                </div>
+            </div>
+            
+            <!-- Certification Requirements -->
+            <div class="interactive-demo">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Certification Requirements</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-4">To Earn Your Certification:</h4>
+                        <ul class="text-gray-700 space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Complete all tool mastery courses with 85%+ scores</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Submit 3 real-world projects for evaluation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Pass the comprehensive certification exam</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Create a professional portfolio showcasing your work</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Participate in peer review and community discussions</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-4">What You'll Receive:</h4>
+                        <ul class="text-gray-700 space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-certificate text-cyan-500 mt-1 mr-3"></i>
+                                <span>Digital certification with blockchain verification</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-badge-check text-cyan-500 mt-1 mr-3"></i>
+                                <span>Verified skill badges for each tool mastered</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-network-wired text-cyan-500 mt-1 mr-3"></i>
+                                <span>Access to exclusive job opportunities</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-users text-cyan-500 mt-1 mr-3"></i>
+                                <span>Lifetime membership in certified designers community</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-rocket text-cyan-500 mt-1 mr-3"></i>
+                                <span>Career coaching and portfolio reviews</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <button onclick="alert('Coming soon: Begin your Certification Journey and unlock exclusive DesignVerse credentials recognized by global companies!')"  class="demo-button pulse" id="start-certification">
+                        <i class="fas fa-play-circle mr-2"></i> Start Your Certification Journey
+                    </button>
+                    <button  onclick="alert('The Certification Quiz is currently being developed. Please check back soon to test your design mastery.')" class="demo-button" id="take-quiz" style="background: var(--secondary);">
+                        <i class="fas fa-clipboard-check mr-2"></i> Take Certification Quiz
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Interactive Demo -->
+            <div class="interactive-demo">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Try a Design Challenge</h3>
+                
+                <div class="demo-container">
+                    <h4 class="font-bold text-gray-800 mb-4">Design Challenge: Create a Login Screen</h4>
+                    <p class="text-gray-700 mb-4">Apply your skills to this real-world design challenge. Create an accessible, user-friendly login screen for a mobile banking app.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-bold text-gray-800 mb-2">Requirements:</h5>
+                            <ul class="text-gray-700 text-sm space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-cyan-500 mt-1 mr-2 text-xs"></i>
+                                    <span>Must be accessible (WCAG 2.1 AA compliant)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-cyan-500 mt-1 mr-2 text-xs"></i>
+                                    <span>Include email/password fields with validation</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-cyan-500 mt-1 mr-2 text-xs"></i>
+                                    <span>Add "Forgot password" and "Sign up" options</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-cyan-500 mt-1 mr-2 text-xs"></i>
+                                    <span>Consider security indicators and feedback</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h5 class="font-bold text-gray-800 mb-2">Tools to Use:</h5>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tool-badge"><i class="fab fa-figma mr-1"></i> Figma</span>
+                                <span class="tool-badge"><i class="fas fa-pen-nib mr-1"></i> Adobe XD</span>
+                                <span class="tool-badge"><i class="fas fa-paint-brush mr-1"></i> Sketch</span>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <button onclick="alert('The design challenge assets are still being prepared. Please check back soon or explore available materials in the Figma module for now.')" class="demo-button" style="background: var(--future);">
+                                    <i class="fas fa-download mr-2"></i> Download Assets
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600 text-sm">Submit your completed challenge for expert feedback and community recognition.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pricing Section -->
+        <div class="pricing-section">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Choose Your Learning Path</h2>
+            <p class="text-gray-700 mb-8 text-center max-w-3xl mx-auto">
+                Select the plan that fits your goals. All plans include access to our community and resource library.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="pricing-card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Starter</h3>
+                    <div class="pricing-price">$29<span class="text-lg text-gray-600">/month</span></div>
+                    <p class="text-gray-700 mb-6">Perfect for beginners starting their design journey</p>
+                    
+                    <div class="mb-8">
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Access to all tool courses</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Basic projects & exercises</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Community access</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-times text-gray-400"></i>
+                            <span class="text-gray-500">Certification exam</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-times text-gray-400"></i>
+                            <span class="text-gray-500">AI Mentor access</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-times text-gray-400"></i>
+                            <span class="text-gray-500">Job portal</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="alert('The Starter Plan enrollment is still under development. You can explore our Figma module and free materials for now.')" class="w-full py-3 border-2 border-cyan-500 text-cyan-500 rounded-lg font-medium hover:bg-cyan-50 transition-colors">
+                        Get Started
+                    </button>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="absolute top-0 right-0 bg-amber-500 text-white text-xs font-bold px-4 py-1 rounded-bl-lg">
+                        MOST POPULAR
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Professional</h3>
+                    <div class="pricing-price">$79<span class="text-lg opacity-80">/month</span></div>
+                    <p class="mb-6 opacity-90">For serious learners building their design career</p>
+                    
+                    <div class="mb-8">
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Everything in Starter</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Advanced projects & real-world challenges</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Certification exam included</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>AI Mentor access</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Job portal with exclusive listings</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Portfolio reviews</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="alert('The Professional Plan will be available soon! Stay tuned for full access to advanced projects and portfolio reviews.')"  class="w-full py-3 bg-white text-cyan-600 rounded-lg font-medium hover:bg-opacity-90 transition-colors">
+                        Get Started
+                    </button>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Team</h3>
+                    <div class="pricing-price">$199<span class="text-lg text-gray-600">/month</span></div>
+                    <p class="text-gray-700 mb-6">For teams and organizations</p>
+                    
+                    <div class="mb-8">
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Everything in Professional</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Up to 5 team members</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Team progress tracking</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Custom learning paths</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Admin dashboard</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Dedicated account manager</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="alert('Team subscriptions are coming soon! For now, you can contact us directly or explore the individual learning paths.')" class="w-full py-3 border-2 border-cyan-500 text-cyan-500 rounded-lg font-medium hover:bg-cyan-50 transition-colors">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Call to Action -->
+        <div class="text-center py-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Ready to Master Design Tools?</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+                Join thousands of designers who have transformed their careers with our comprehensive tools mastery program.
+            </p>
+            <button onclick="alert('The full Mastery Program is still under development. You can start learning now with the Figma module — your journey begins there!')" class="demo-button pulse" style="padding: 16px 32px; font-size: 1.2rem;">
+                <i class="fas fa-rocket mr-2"></i> Start Your Mastery Journey Today
+            </button>
+            <div class="mt-6">
+                <span class="cert-badge"><i class="fas fa-star mr-2"></i> 30-Day Money-Back Guarantee</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-section">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="flex items-center mb-6 md:mb-0">
+                    <div class="w-10 h-10 rounded-lg bg-white bg-opacity-20 flex items-center justify-center text-white font-bold text-xl mr-3">
+                        D
+                    </div>
+                    <span class="text-xl font-bold">DesignVerse</span>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white hover:text-cyan-200 transition-colors">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-cyan-200 transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-cyan-200 transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-cyan-200 transition-colors">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Learning Paths</h4>
+                    <a href="#">Figma Mastery</a>
+                    <a href="#">Adobe XD Mastery</a>
+                    <a href="#">Sketch Mastery</a>
+                    <a href="#">Collaboration Tools</a>
+                    <a href="#">Design Systems</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">Tutorials</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Community</a>
+                    <a href="#">Webinars</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Partners</a>
+                    <a href="#">Press</a>
+                    <a href="#">Contact</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Certification</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Refund Policy</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-white border-opacity-20 pt-8 mt-8 text-center text-white text-opacity-70">
+                <p>&copy; 2025 DesignVerse. All rights reserved. Revolutionizing design education for the digital age.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Show notification
+        function showNotification(msg, type = 'success') {
+            const notif = document.getElementById('notification');
+            document.getElementById('notification-text').textContent = msg;
+            notif.style.background = type === 'error' ? '#ef4444' : 'var(--secondary)';
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 3000);
+        }
+
+        // Set certificate date
+        document.getElementById('certificate-date').textContent = new Date().toLocaleDateString();
+
+        // Button interactions
+        document.getElementById('start-certification').addEventListener('click', function() {
+            showNotification('Certification journey started! Check your dashboard for details.');
+        });
+
+        document.getElementById('take-quiz').addEventListener('click', function() {
+            // In a real application, this would navigate to the quiz page
+            showNotification('Redirecting to certification quiz...');
+            // window.location.href = '/quiz';
+        });
+
+        // Add hover effects to all tool mastery cards
+        document.querySelectorAll('.tool-mastery-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+                this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.12)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.05)';
+            });
+        });
+
+        // Add click effects to tool badges
+        document.querySelectorAll('.tool-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                const toolName = this.textContent.trim();
+                showNotification(`Exploring ${toolName} mastery content...`);
+            });
+        });
+
+        // Mobile navigation active state
+        document.querySelectorAll('.mobile-nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.mobile-nav-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Simulate AI chat interaction
+        document.querySelector('.ai-chat input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const userMessage = this.value;
+                if (userMessage.trim() !== '') {
+                    // Add user message
+                    const userMsgElement = document.createElement('div');
+                    userMsgElement.className = 'ai-message ai-user';
+                    userMsgElement.innerHTML = `
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white mr-3 flex-shrink-0">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-800">You</p>
+                                <p class="text-gray-700 mt-1">${userMessage}</p>
+                            </div>
+                        </div>
+                    `;
+                    document.querySelector('.ai-chat').appendChild(userMsgElement);
+                    
+                    // Clear input
+                    this.value = '';
+                    
+                    // Simulate AI response after a delay
+                    setTimeout(() => {
+                        const botMsgElement = document.createElement('div');
+                        botMsgElement.className = 'ai-message ai-bot';
+                        botMsgElement.innerHTML = `
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center text-white mr-3 flex-shrink-0">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Design Mentor</p>
+                                    <p class="text-gray-700 mt-1">I understand your question about "${userMessage}". Let me provide some guidance on that topic. First, consider the user flow and how different states will be handled in your design.</p>
+                                    <button class="mt-3 text-sm text-cyan-600 font-medium">Show me an example <i class="fas fa-arrow-right ml-1"></i></button>
+                                </div>
+                            </div>
+                        `;
+                        document.querySelector('.ai-chat').appendChild(botMsgElement);
+                        
+                        // Scroll to bottom
+                        document.querySelector('.ai-chat').scrollTop = document.querySelector('.ai-chat').scrollHeight;
+                    }, 1000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

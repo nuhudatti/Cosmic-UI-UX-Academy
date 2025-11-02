@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Research Mastery - Phase 2</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library for animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 50%, #f0fdf4 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .section-card {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            margin: 32px 0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-primary {
+            border-top: 6px solid var(--primary);
+        }
+        
+        .card-secondary {
+            border-top: 6px solid var(--secondary);
+        }
+        
+        .card-accent {
+            border-top: 6px solid var(--accent);
+        }
+        
+        .progress-container {
+            background: #e5e7eb;
+            border-radius: 12px;
+            height: 12px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            transition: width 0.5s ease;
+        }
+        
+        .interactive-exercise {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 32px 0;
+            border-left: 6px solid var(--primary);
+        }
+        
+        .quiz-option {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: #e0f2fe;
+        }
+        
+        .quiz-option.correct {
+            border-color: var(--secondary);
+            background: #dcfce7;
+        }
+        
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+        
+        .color-palette {
+            display: flex;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .color-swatch {
+            flex: 1;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .side-nav {
+            position: sticky;
+            top: 100px;
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+        
+        .nav-item {
+            padding: 14px 18px;
+            margin: 6px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+        
+        .nav-item:hover {
+            background: #f3f4f6;
+            color: var(--primary);
+        }
+        
+        .nav-item.active {
+            background: #e0e7ff;
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .badge-primary {
+            background: #e0e7ff;
+            color: var(--primary);
+        }
+        
+        .badge-secondary {
+            background: #d1fae5;
+            color: var(--secondary);
+        }
+        
+        .badge-accent {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .completion-badge {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        
+        .project-submission {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border: 2px dashed #cbd5e1;
+        }
+        
+        .submission-area {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            margin: 16px 0;
+        }
+        
+        .marking-area {
+            background: #f0f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #bae6fd;
+            margin: 16px 0;
+        }
+        
+        .marking-criteria {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .score-display {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 10px;
+        }
+        
+        .typography-sample {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .layout-example {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .grid-visual {
+            display: grid;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .grid-item {
+            background: #e0e7ff;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .interaction-demo {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .demo-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 8px;
+        }
+        
+        .demo-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        
+        .demo-button:active {
+            transform: translateY(0);
+        }
+        
+        .accessibility-check {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .check-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .section-card {
+                padding: 32px 24px;
+                margin: 24px 0;
+            }
+            
+            .side-nav {
+                position: relative;
+                top: 0;
+                margin-bottom: 32px;
+            }
+        }
+        
+        .color-wheel {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
+            margin: 20px auto;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .type-scale {
+            margin: 24px 0;
+        }
+        
+        .type-item {
+            margin: 16px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+        
+        .tool-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: white;
+        }
+        
+        .icon-primary {
+            background: var(--primary);
+        }
+        
+        .icon-secondary {
+            background: var(--secondary);
+        }
+        
+        .icon-accent {
+            background: var(--accent);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--secondary);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .floating-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            transform: translateY(100px);
+            opacity: 0;
+        }
+        
+        .floating-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .download-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .download-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        
+        .certificate-preview {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .certificate-preview:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%236366f1" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .certificate-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .certificate-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            margin-bottom: 30px;
+        }
+        
+        .certificate-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 20px 0;
+            padding: 10px 0;
+            border-top: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .certificate-date {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-top: 20px;
+        }
+        
+        .certificate-seal {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-size: 2rem;
+            border: 4px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .persona-example {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .journey-map {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .journey-stage {
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .wireframe-demo {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .testing-method {
+            background: #f0f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            border: 1px solid #bae6fd;
+        }
+
+        .real-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+             /* Home Button */
+        .home-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(10, 15, 46, 0.7);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(96, 130, 182, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .home-icon:hover {
+            transform: scale(1.1);
+            background: rgba(74, 30, 109, 0.7);
+            border-color: var(--nigeria-green);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+        }
+       
+        
+
+    </style>
+</head>
+<body class="relative">
+        <!-- Home Button -->
+    <a href="./index.html#path" class="home-icon">
+        <i class="fas fa-home text-xl text-blue-300"></i>
+    </a>
+    <!-- Floating Notification -->
+    <div id="notification" class="floating-notification">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="notification-text">Progress saved successfully!</span>
+    </div>
+    
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Side Navigation -->
+            <div class="lg:col-span-1">
+                <div class="side-nav">
+                    <h3 class="font-bold text-lg mb-4 text-gray-800">UX Research</h3>
+                    <div class="nav-item active" data-target="overview">Course Overview</div>
+                    <div class="nav-item" data-target="research-methods">User Research Methods</div>
+                    <div class="nav-item" data-target="personas-journey">Personas & Journey Maps</div>
+                    <div class="nav-item" data-target="wireframing-prototyping">Wireframing & Prototyping</div>
+                    <div class="nav-item" data-target="usability-testing">Usability Testing</div>
+                    <div class="nav-item" data-target="projects">Hands-On Projects</div>
+                    <div class="nav-item" data-target="quiz">Knowledge Check</div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold text-sm mb-2 text-gray-600">Your Progress</h4>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Phase 2 Completion</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">Complete all sections to finish Phase 2</p>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold text-sm mb-2 text-gray-600">Your Scores</h4>
+                        <div class="text-sm space-y-1">
+                            <div class="flex justify-between">
+                                <span>Research Methods:</span>
+                                <span id="quiz-score-1">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Personas & Maps:</span>
+                                <span id="quiz-score-2">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Wireframing:</span>
+                                <span id="quiz-score-3">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Usability Testing:</span>
+                                <span id="quiz-score-4">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Final Assessment:</span>
+                                <span id="quiz-score-5">Not taken</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold text-sm mb-2 text-gray-600">Course Data</h4>
+                        <div class="flex space-x-2">
+                            <button id="save-progress" class="flex-1 px-3 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-save mr-1"></i> Save
+                            </button>
+                            <button id="load-progress" class="flex-1 px-3 py-2 bg-green-100 hover:bg-green-200 text-green-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-download mr-1"></i> Load
+                            </button>
+                            <button id="reset-progress" class="flex-1 px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-undo mr-1"></i> Reset
+                            </button>
+                        </div>
+                        <div class="mt-3">
+                            <button id="export-data" class="w-full px-3 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-file-export mr-1"></i> Export Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="lg:col-span-3">
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-white bg-opacity-20 text-white text-3xl mb-6">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">UX Research Mastery</h1>
+                    <p class="text-xl max-w-3xl mx-auto mb-6 opacity-90">
+                        Understanding user needs to create exceptional experiences
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="badge badge-primary"><i class="fas fa-clock mr-1"></i> 5 Weeks</span>
+                        <span class="badge badge-secondary"><i class="fas fa-signal mr-1"></i> Intermediate</span>
+                        <span class="badge badge-accent"><i class="fas fa-tasks mr-1"></i> 2 Projects</span>
+                        <span class="badge badge-primary"><i class="fas fa-star mr-1"></i> 5 Quizzes</span>
+                    </div>
+                </div>
+                
+                <!-- Course Overview -->
+                <section id="overview" class="content-section active">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Master UX Research Fundamentals</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            This course teaches you how to conduct user research to uncover insights, create user-centered designs, and validate your ideas through testing. You'll learn to empathize with users, map their experiences, and iterate based on data.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-bullseye text-indigo-500 mr-3"></i> What You'll Master
+                                </h3>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>User research methods (qualitative and quantitative)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Developing personas and user journey maps</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Wireframing techniques and prototyping tools</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Conducting usability testing and analyzing results</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Iterative design based on user feedback</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Ethical considerations in UX research</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-tasks text-green-500 mr-3"></i> Course Projects
+                                </h3>
+                                <div class="mb-6">
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">User Research Report</h4>
+                                    <p class="text-gray-700 mb-3">
+                                        Conduct research on a chosen product, analyze data, and produce a report with personas, journey maps, and recommendations.
+                                    </p>
+                                    <span class="badge badge-primary">Week 1-3</span>
+                                    <span class="badge badge-accent">40 points</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Interactive Prototype</h4>
+                                    <p class="text-gray-700 mb-3">
+                                        Based on your research, create wireframes, build an interactive prototype, conduct usability tests, and iterate on the design.
+                                    </p>
+                                    <span class="badge badge-primary">Week 4-5</span>
+                                    <span class="badge badge-accent">60 points</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="module-card card-accent">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Course Journey</h3>
+                            <div class="grid md:grid-cols-3 gap-8 text-center">
+                                <div>
+                                    <div class="tool-icon icon-primary">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Gather Insights</h4>
+                                    <p class="text-gray-700">
+                                        Use various methods to collect user data and uncover needs.
+                                    </p>
+                                </div>
+                                <div>
+                                    <div class="tool-icon icon-secondary">
+                                        <i class="fas fa-map-marked-alt"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Map Experiences</h4>
+                                    <p class="text-gray-700">
+                                        Create personas and journey maps to visualize user paths.
+                                    </p>
+                                </div>
+                                <div>
+                                    <div class="tool-icon icon-accent">
+                                        <i class="fas fa-vial"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Test & Iterate</h4>
+                                    <p class="text-gray-700">
+                                        Prototype, test usability, and refine based on feedback.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10 p-6 bg-indigo-50 rounded-2xl border border-indigo-200">
+                            <h3 class="text-xl font-bold text-indigo-800 mb-3 flex items-center">
+                                <i class="fas fa-info-circle mr-2"></i> Course Completion & Certification
+                            </h3>
+                            <p class="text-indigo-700 mb-4">
+                                To earn your certificate:
+                            </p>
+                            <ul class="text-indigo-700 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Complete all modules</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Pass quizzes with 75%+</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Submit projects</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Overall 80%+</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- User Research Methods Section -->
+                <section id="research-methods" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">User Research Methods</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            User research is crucial for understanding your audience. It involves collecting data about users' behaviors, needs, motivations, and pain points through various methods. This module covers both qualitative and quantitative approaches, helping you choose the right method for your project phase.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-comments text-indigo-500 mr-3"></i> Qualitative Methods
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    These methods focus on understanding the 'why' behind user behaviors, providing deep insights through open-ended data.
+                                </p>
+                                
+                                <ul class="space-y-4 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-microphone text-green-500 mt-1 mr-3 text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold text-lg">User Interviews</h4>
+                                            <p>One-on-one conversations to explore user experiences, opinions, and attitudes. Prepare open-ended questions to encourage detailed responses.</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-users text-green-500 mt-1 mr-3 text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold text-lg">Focus Groups</h4>
+                                            <p>Group discussions with 6-10 participants to gather diverse perspectives on a topic. Useful for exploring ideas and attitudes.</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-eye text-green-500 mt-1 mr-3 text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold text-lg">Field Studies/Observations</h4>
+                                            <p>Observe users in their natural environment to understand context of use and behaviors without interference.</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-journal-whills text-green-500 mt-1 mr-3 text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold text-lg">Diary Studies</h4>
+                                            <p>Users record their experiences over time, providing longitudinal data on usage patterns.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                                
+                                <img src="https://source.unsplash.com/random/800x400/?user-interview" alt="User Interview in action" class="real-image mt-6">
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-chart-bar text-green-500 mr-3"></i> Quantitative Methods
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    These methods provide numerical data to measure 'what', 'how many', and 'how much', allowing for statistical analysis.
+                                </p>
+                                
+                                <ul class="space-y-4 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-poll text-green-500 mt-1 mr-3 text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold text-lg">Surveys & Questionnaires</h4>
+                                            <p>Collect data from large samples using structured questions. Use scales (e.g., Likert) for measurable responses.</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-chart-line text-green-500 mt-1 mr-3 text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold text-lg">Analytics & Metrics</h4>
+                                            <p>Track user behavior through tools like Google Analytics: page views, bounce rates, conversion rates.</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-balance-scale text-green-500 mt-1 mr-3 text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold text-lg">A/B Testing</h4>
+                                            <p>Compare two versions of a design to see which performs better based on metrics like click-through rates.</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-mouse-pointer text-green-500 mt-1 mr-3 text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold text-lg">Eye Tracking & Heatmaps</h4>
+                                            <p>Visualize where users look and click on interfaces to identify attention areas.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                                
+                                <img src="https://source.unsplash.com/random/800x400/?survey" alt="Survey data visualization" class="real-image mt-6">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Choosing Methods
+                            </h3>
+                            <p class="text-amber-700 mb-4">
+                                Combine methods for comprehensive insights. Use qualitative for early discovery, quantitative for validation. Consider resources, timeline, and research goals when selecting.
+                            </p>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">When to Use Qualitative</h4>
+                                    <p class="text-sm">Exploratory phases, understanding motivations, generating ideas.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">When to Use Quantitative</h4>
+                                    <p class="text-sm">Measuring trends, validating hypotheses, large-scale insights.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Ethical Tips</h4>
+                                    <p class="text-sm">Obtain consent, ensure anonymity, avoid bias in questions.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Research Methods Exercise -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-brain text-indigo-500 mr-3"></i> Research Methods Exercise
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Match each scenario with the best research method:
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 1: Understand why users drop off during signup.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="1" data-answer="interviews">User Interviews</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="1" data-answer="surveys">Surveys</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="1" data-answer="analytics">Analytics</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="1" data-answer="abtesting">A/B Testing</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            User interviews provide deep 'why' insights for drop-offs.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 2: Measure which button color increases clicks.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="2" data-answer="interviews">User Interviews</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="2" data-answer="surveys">Surveys</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="2" data-answer="analytics">Analytics</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="2" data-answer="abtesting">A/B Testing</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            A/B testing compares versions quantitatively.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 3: Collect opinions from 500 users on new feature.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="3" data-answer="interviews">User Interviews</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="3" data-answer="surveys">Surveys</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="3" data-answer="fieldstudies">Field Studies</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="3" data-answer="focusgroups">Focus Groups</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Surveys scale to large samples efficiently.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 4: Observe how users use app in daily life.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="4" data-answer="surveys">Surveys</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="4" data-answer="interviews">User Interviews</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="4" data-answer="fieldstudies">Field Studies</button>
+                                        <button class="quiz-option research-method-option w-full text-left" data-question="4" data-answer="abtesting">A/B Testing</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Field studies provide contextual observations.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 rounded-lg text-white font-bold check-answers" data-quiz="research-methods">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="research-methods-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Exercise Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="research-methods-score-text">Your score: <span id="research-methods-score">0</span>/<span id="research-methods-total">4</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="research-methods">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Personas & Journey Maps Section -->
+                <section id="personas-journey" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Personas & Journey Maps</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Personas and journey maps are essential tools for empathizing with users and mapping their experiences. They help teams align on user needs and identify opportunities for improvement.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-user-friends text-indigo-500 mr-3"></i> Creating Personas
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Personas are archetypal users based on research, representing key user segments. They humanize data and guide design decisions.
+                                </p>
+                                
+                                <div class="persona-example">
+                                    <h4 class="font-bold text-gray-800 mb-4">Example Persona: Tech-Savvy Parent</h4>
+                                    <img src="https://source.unsplash.com/random/300x400/?person" alt="Persona photo" class="real-image">
+                                    <p class="text-gray-600 mb-2"><strong>Name:</strong> Sarah Thompson, 35 years old</p>
+                                    <p class="text-gray-600 mb-2"><strong>Occupation:</strong> Marketing Manager</p>
+                                    <p class="text-gray-600 mb-2"><strong>Goals:</strong> Find quick, healthy recipes for family dinners</p>
+                                    <p class="text-gray-600 mb-2"><strong>Pain Points:</strong> Limited time, picky eaters, overwhelming apps</p>
+                                    <p class="text-gray-600"><strong>Quote:</strong> "I need something simple that fits my busy schedule."</p>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Steps to Create Personas</h4>
+                                <ol class="text-gray-700 space-y-2 list-decimal pl-5">
+                                    <li>Analyze research data to identify patterns</li>
+                                    <li>Group similar users into segments</li>
+                                    <li>Add demographics, behaviors, goals, frustrations</li>
+                                    <li>Give them names, photos, and stories for realism</li>
+                                    <li>Validate with stakeholders and more research</li>
+                                </ol>
+                                
+                                <p class="mt-4 text-gray-600 italic">Tip: Limit to 3-5 personas per project to keep focus.</p>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-map-signs text-green-500 mr-3"></i> User Journey Maps
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Journey maps visualize the user's path through your product or service, highlighting emotions, touchpoints, and opportunities.
+                                </p>
+                                
+                                <div class="journey-map">
+                                    <h4 class="font-bold text-gray-800 mb-4">Example Journey Map: Online Shopping</h4>
+                                    <div class="flex overflow-x-auto space-x-4 pb-4">
+                                        <div class="journey-stage bg-white p-4 rounded-lg shadow min-w-[200px]">
+                                            <h5 class="font-bold mb-2">Awareness</h5>
+                                            <p class="text-sm">Sees ad on social media</p>
+                                            <i class="fas fa-grin text-yellow-500 text-2xl mt-2"></i>
+                                            <p class="text-sm mt-2">Excited</p>
+                                        </div>
+                                        <div class="journey-stage bg-white p-4 rounded-lg shadow min-w-[200px]">
+                                            <h5 class="font-bold mb-2">Consideration</h5>
+                                            <p class="text-sm">Browses products</p>
+                                            <i class="fas fa-meh text-orange-500 text-2xl mt-2"></i>
+                                            <p class="text-sm mt-2">Confused by navigation</p>
+                                        </div>
+                                        <div class="journey-stage bg-white p-4 rounded-lg shadow min-w-[200px]">
+                                            <h5 class="font-bold mb-2">Purchase</h5>
+                                            <p class="text-sm">Adds to cart, checks out</p>
+                                            <i class="fas fa-frown text-red-500 text-2xl mt-2"></i>
+                                            <p class="text-sm mt-2">Frustrated with payment</p>
+                                        </div>
+                                        <div class="journey-stage bg-white p-4 rounded-lg shadow min-w-[200px]">
+                                            <h5 class="font-bold mb-2">Delivery</h5>
+                                            <p class="text-sm">Receives product</p>
+                                            <i class="fas fa-smile text-green-500 text-2xl mt-2"></i>
+                                            <p class="text-sm mt-2">Satisfied</p>
+                                        </div>
+                                        <div class="journey-stage bg-white p-4 rounded-lg shadow min-w-[200px]">
+                                            <h5 class="font-bold mb-2">Loyalty</h5>
+                                            <p class="text-sm">Leaves review, reorders</p>
+                                            <i class="fas fa-grin-beam text-blue-500 text-2xl mt-2"></i>
+                                            <p class="text-sm mt-2">Delighted</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Steps to Create Journey Maps</h4>
+                                <ol class="text-gray-700 space-y-2 list-decimal pl-5">
+                                    <li>Select a persona and scenario</li>
+                                    <li>Define stages of the journey</li>
+                                    <li>Map actions, touchpoints, emotions</li>
+                                    <li>Identify pain points and moments of truth</li>
+                                    <li>Add opportunities for improvement</li>
+                                </ol>
+                                
+                                <p class="mt-4 text-gray-600 italic">Tip: Use tools like Miro or Figma for collaborative mapping.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Best Practices
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">For Personas</h4>
+                                    <p class="text-sm">Base on real data, avoid stereotypes, update regularly, use for decision-making.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">For Journey Maps</h4>
+                                    <p class="text-sm">Include multiple personas, focus on emotions, collaborate with teams, use to prioritize features.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Personas & Journey Exercise -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-map text-indigo-500 mr-3"></i> Personas & Journey Maps Exercise
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Match each description with the correct tool:
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Description 1: Fictional user profile based on research.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option personas-journey-option w-full text-left" data-question="1" data-answer="persona">Persona</button>
+                                        <button class="quiz-option personas-journey-option w-full text-left" data-question="1" data-answer="journey">Journey Map</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Personas are fictional profiles.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Description 2: Visualizes user path with emotions and pain points.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option personas-journey-option w-full text-left" data-question="2" data-answer="persona">Persona</button>
+                                        <button class="quiz-option personas-journey-option w-full text-left" data-question="2" data-answer="journey">Journey Map</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Journey maps visualize paths.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Description 3: Helps humanize user data for team alignment.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option personas-journey-option w-full text-left" data-question="3" data-answer="persona">Persona</button>
+                                        <button class="quiz-option personas-journey-option w-full text-left" data-question="3" data-answer="journey">Journey Map</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Personas humanize data.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Description 4: Identifies opportunities for design improvements in user flow.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option personas-journey-option w-full text-left" data-question="4" data-answer="persona">Persona</button>
+                                        <button class="quiz-option personas-journey-option w-full text-left" data-question="4" data-answer="journey">Journey Map</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Journey maps identify opportunities.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 rounded-lg text-white font-bold check-answers" data-quiz="personas-journey">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="personas-journey-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Exercise Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="personas-journey-score-text">Your score: <span id="personas-journey-score">0</span>/<span id="personas-journey-total">4</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="personas-journey">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Wireframing & Prototyping Section -->
+                <section id="wireframing-prototyping" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Wireframing & Prototyping</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Wireframing and prototyping bridge research and development, allowing you to visualize and test ideas quickly and cost-effectively.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-draw-polygon text-indigo-500 mr-3"></i> Wireframing
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Wireframes are skeletal outlines of pages or screens, focusing on space allocation, content prioritization, and functionality without visual distractions.
+                                </p>
+                                
+                                <div class="wireframe-demo">
+                                    <h4 class="font-bold text-gray-800 mb-4">Example Wireframe: Mobile App Screen</h4>
+                                    <img src="https://source.unsplash.com/random/400x600/?wireframe" alt="Mobile app wireframe" class="real-image">
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Types of Wireframes</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-hand-paper text-indigo-500 mt-1 mr-3"></i>
+                                        <span>Low-Fidelity: Hand-sketched, quick ideas</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-laptop text-indigo-500 mt-1 mr-3"></i>
+                                        <span>Mid-Fidelity: Digital, basic layout</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-palette text-indigo-500 mt-1 mr-3"></i>
+                                        <span>High-Fidelity: Detailed, close to final design</span>
+                                    </li>
+                                </ul>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Tools</h4>
+                                <p class="text-gray-700">Balsamiq for low-fi, Figma/Sketch for digital.</p>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-mouse text-green-500 mr-3"></i> Prototyping
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Prototypes are interactive models that simulate user interactions, from paper prototypes to clickable digital versions.
+                                </p>
+                                
+                                <div class="wireframe-demo">
+                                    <h4 class="font-bold text-gray-800 mb-4">Example Prototype: Web Page</h4>
+                                    <img src="https://source.unsplash.com/random/800x400/?prototype" alt="Web prototype" class="real-image">
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Levels of Fidelity</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-paper-plane text-green-500 mt-1 mr-3"></i>
+                                        <span>Paper Prototypes: Quick, low-cost testing</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-click text-green-500 mt-1 mr-3"></i>
+                                        <span>Clickable Prototypes: Interactive digital models</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-code text-green-500 mt-1 mr-3"></i>
+                                        <span>Coded Prototypes: Functional, close to production</span>
+                                    </li>
+                                </ul>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Tools</h4>
+                                <p class="text-gray-700">Figma, Adobe XD, InVision for interactive prototypes.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Best Practices
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">For Wireframing</h4>
+                                    <p class="text-sm">Start simple, iterate, focus on user flow, annotate functionality.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">For Prototyping</h4>
+                                    <p class="text-sm">Match fidelity to testing needs, add realistic data, test early, iterate based on feedback.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Wireframing & Prototyping Exercise -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-pencil-ruler text-indigo-500 mr-3"></i> Wireframing & Prototyping Exercise
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Choose the appropriate level for each scenario:
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 1: Quick idea validation with team.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option wireframing-prototyping-option w-full text-left" data-question="1" data-answer="lowfi">Low-Fidelity Wireframe</button>
+                                        <button class="quiz-option wireframing-prototyping-option w-full text-left" data-question="1" data-answer="highfi">High-Fidelity Prototype</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Low-fi for quick validation.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 2: Testing interactions with users.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option wireframing-prototyping-option w-full text-left" data-question="2" data-answer="lowfi">Low-Fidelity Wireframe</button>
+                                        <button class="quiz-option wireframing-prototyping-option w-full text-left" data-question="2" data-answer="highfi">High-Fidelity Prototype</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            High-fi for interaction testing.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 3: Exploring layout options early on.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option wireframing-prototyping-option w-full text-left" data-question="3" data-answer="lowfi">Low-Fidelity Wireframe</button>
+                                        <button class="quiz-option wireframing-prototyping-option w-full text-left" data-question="3" data-answer="highfi">High-Fidelity Prototype</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Low-fi for early exploration.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 4: Stakeholder presentation of near-final design.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option wireframing-prototyping-option w-full text-left" data-question="4" data-answer="lowfi">Low-Fidelity Wireframe</button>
+                                        <button class="quiz-option wireframing-prototyping-option w-full text-left" data-question="4" data-answer="highfi">High-Fidelity Prototype</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            High-fi for stakeholder presentations.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 rounded-lg text-white font-bold check-answers" data-quiz="wireframing-prototyping">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="wireframing-prototyping-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Exercise Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="wireframing-prototyping-score-text">Your score: <span id="wireframing-prototyping-score">0</span>/<span id="wireframing-prototyping-total">4</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="wireframing-prototyping">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Usability Testing Section -->
+                <section id="usability-testing" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Usability Testing</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Usability testing is the process of evaluating a product by testing it with representative users. This module covers how to plan, conduct, and analyze tests to improve user experience.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-vials text-indigo-500 mr-3"></i> Types of Usability Testing
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Choose the type based on your resources and goals.
+                                </p>
+                                
+                                <div class="testing-method">
+                                    <h4 class="font-bold text-gray-800 mb-3 flex items-center">
+                                        <i class="fas fa-user-check mr-2"></i> Moderated Testing
+                                    </h4>
+                                    <p class="text-gray-600 mb-2">A facilitator guides the user through tasks in real-time, allowing for probing questions.</p>
+                                    <p class="text-sm italic">Pros: Deep insights; Cons: Time-consuming</p>
+                                </div>
+                                
+                                <div class="testing-method">
+                                    <h4 class="font-bold text-gray-800 mb-3 flex items-center">
+                                        <i class="fas fa-user-clock mr-2"></i> Unmoderated Testing
+                                    </h4>
+                                    <p class="text-gray-600 mb-2">Users complete tasks independently, often remotely using tools like UserTesting.com.</p>
+                                    <p class="text-sm italic">Pros: Scalable; Cons: Less control</p>
+                                </div>
+                                
+                                <div class="testing-method">
+                                    <h4 class="font-bold text-gray-800 mb-3 flex items-center">
+                                        <i class="fas fa-street-view mr-2"></i> Guerrilla Testing
+                                    </h4>
+                                    <p class="text-gray-600 mb-2">Quick, informal testing in public places like cafes.</p>
+                                    <p class="text-sm italic">Pros: Fast feedback; Cons: Not representative users</p>
+                                </div>
+                                
+                                <div class="testing-method">
+                                    <h4 class="font-bold text-gray-800 mb-3 flex items-center">
+                                        <i class="fas fa-globe mr-2"></i> Remote Testing
+                                    </h4>
+                                    <p class="text-gray-600 mb-2">Conducted online, can be moderated or unmoderated.</p>
+                                    <p class="text-sm italic">Pros: Geographic diversity; Cons: Technical issues</p>
+                                </div>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-clipboard-check text-green-500 mr-3"></i> Conducting Usability Tests
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Follow these steps for effective testing.
+                                </p>
+                                
+                                <ol class="text-gray-700 space-y-4 list-decimal pl-5">
+                                    <li>
+                                        <h4 class="font-bold">Plan</h4>
+                                        <p>Define objectives, recruit 5-8 users per segment, create task scenarios.</p>
+                                    </li>
+                                    <li>
+                                        <h4 class="font-bold">Prepare</h4>
+                                        <p>Set up environment, prepare scripts, pilot test.</p>
+                                    </li>
+                                    <li>
+                                        <h4 class="font-bold">Conduct</h4>
+                                        <p>Welcome user, explain process, observe tasks, ask follow-ups.</p>
+                                    </li>
+                                    <li>
+                                        <h4 class="font-bold">Analyze</h4>
+                                        <p>Identify patterns, prioritize issues, recommend changes.</p>
+                                    </li>
+                                    <li>
+                                        <h4 class="font-bold">Report</h4>
+                                        <p>Document findings with quotes, videos, and metrics.</p>
+                                    </li>
+                                </ol>
+                                
+                                <img src="https://source.unsplash.com/random/800x400/?usability-testing" alt="Usability testing session" class="real-image mt-6">
+                                
+                                <p class="mt-4 text-gray-600 italic">Tip: Use think-aloud protocol where users verbalize thoughts.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Metrics & Analysis
+                            </h3>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Success Rate</h4>
+                                    <p class="text-sm">Percentage of tasks completed successfully.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Time on Task</h4>
+                                    <p class="text-sm">Average time to complete tasks.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Error Rate</h4>
+                                    <p class="text-sm">Number of errors per task.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Satisfaction</h4>
+                                    <p class="text-sm">Post-test surveys like SUS (System Usability Scale).</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Affinity Diagramming</h4>
+                                    <p class="text-sm">Group observations to find patterns.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Severity Ratings</h4>
+                                    <p class="text-sm">Prioritize issues: critical, major, minor.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Usability Testing Exercise -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-vial text-indigo-500 mr-3"></i> Usability Testing Exercise
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Select the best testing type for each scenario:
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 1: Quick feedback on prototype from passersby.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="1" data-answer="moderated">Moderated</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="1" data-answer="unmoderated">Unmoderated</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="1" data-answer="guerrilla">Guerrilla</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="1" data-answer="remote">Remote</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Guerrilla for quick public feedback.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 2: In-depth session with probing questions.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="2" data-answer="moderated">Moderated</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="2" data-answer="unmoderated">Unmoderated</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="2" data-answer="guerrilla">Guerrilla</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="2" data-answer="remote">Remote</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Moderated for probing.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 3: Scale testing with users worldwide.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="3" data-answer="moderated">Moderated</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="3" data-answer="unmoderated">Unmoderated</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="3" data-answer="guerrilla">Guerrilla</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="3" data-answer="remote">Remote</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Unmoderated for scale.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                                    <h4 class="font-bold text-gray-800 mb-3">Scenario 4: Testing without in-person presence.</h4>
+                                    <div class="space-y-3">
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="4" data-answer="moderated">Moderated</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="4" data-answer="unmoderated">Unmoderated</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="4" data-answer="guerrilla">Guerrilla</button>
+                                        <button class="quiz-option usability-testing-option w-full text-left" data-question="4" data-answer="remote">Remote</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Remote for no in-person.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center">
+                                <button class="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 rounded-lg text-white font-bold check-answers" data-quiz="usability-testing">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="usability-testing-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Exercise Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="usability-testing-score-text">Your score: <span id="usability-testing-score">0</span>/<span id="usability-testing-total">4</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="usability-testing">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Hands-On Projects Section -->
+                <section id="projects" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Hands-On Projects</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Put your skills to work with these projects that cover the full UX research process.
+                        </p>
+                        
+                        <div class="project-card card-primary">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-file-alt text-indigo-500 mr-3"></i> Project 1: User Research Report
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Choose a product (e.g., a mobile app or website) and conduct comprehensive user research.
+                            </p>
+                            
+                            <div class="project-submission">
+                                <h4 class="font-bold text-gray-800 mb-3">Project Requirements</h4>
+                                <ul class="text-gray-700 space-y-2 mb-6">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Define research objectives and questions</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Choose and conduct 2-3 research methods (e.g., interviews, surveys)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Analyze data and synthesize insights</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Create 2-3 personas and at least one journey map</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Provide recommendations and next steps</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Document in a professional report format</span>
+                                    </li>
+                                </ul>
+                                
+                                <div class="submission-area">
+                                    <h4 class="font-bold text-gray-800 mb-3">Submit Your Project</h4>
+                                    <textarea class="w-full bg-gray-50 border border-gray-200 rounded-lg p-4 text-gray-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 project-submission-text" rows="6" data-project="1" placeholder="Provide a link to your report (e.g., Google Docs, PDF) or paste key sections here. Include any attachments via the button below."></textarea>
+                                    <div class="mt-4 flex items-center space-x-4">
+                                        <input type="file" id="project1-file" class="hidden" multiple>
+                                        <label for="project1-file" class="inline-flex items-center px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 cursor-pointer transition-colors">
+                                            <i class="fas fa-paperclip mr-2"></i> Attach Files (PDF, Docs, Images)
+                                        </label>
+                                        <button class="px-4 py-2 bg-indigo-500 hover:bg-indigo-600 rounded-lg text-white font-medium submit-project" data-project="1">
+                                            Submit Project 1
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="marking-area mt-6">
+                                <h4 class="font-bold text-gray-800 mb-3">Assessment Criteria</h4>
+                                <div class="marking-criteria">
+                                    <h5 class="font-semibold text-gray-700 mb-2">Research Planning (10 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Clear objectives, methods selection, participant recruitment.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Data Collection (15 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Appropriate methods used, sufficient data gathered.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Analysis & Insights (15 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Thorough analysis, meaningful insights extracted.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Personas & Maps (15 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Well-developed, data-based personas and maps.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Recommendations (10 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Actionable, research-backed suggestions.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Report Quality (5 points)</h5>
+                                    <p class="text-gray-600 text-sm">Clear structure, visuals, professional presentation.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card card-secondary mt-8">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-mouse-pointer text-green-500 mr-3"></i> Project 2: Interactive Prototype
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Using insights from Project 1 or a new research, design and test an interactive prototype.
+                            </p>
+                            
+                            <div class="project-submission">
+                                <h4 class="font-bold text-gray-800 mb-3">Project Requirements</h4>
+                                <ul class="text-gray-700 space-y-2 mb-6">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Use research insights to inform design</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Create low-fi wireframes for key screens</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Build high-fi interactive prototype (e.g., in Figma)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Conduct usability tests with 3-5 users</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Analyze results and iterate the prototype</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Document process, findings, and final prototype</span>
+                                    </li>
+                                </ul>
+                                
+                                <div class="submission-area">
+                                    <h4 class="font-bold text-gray-800 mb-3">Submit Your Project</h4>
+                                    <textarea class="w-full bg-gray-50 border border-gray-200 rounded-lg p-4 text-gray-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 project-submission-text" rows="6" data-project="2" placeholder="Provide a link to your prototype (e.g., Figma link) or paste key sections here. Include any attachments via the button below."></textarea>
+                                    <div class="mt-4 flex items-center space-x-4">
+                                        <input type="file" id="project2-file" class="hidden" multiple>
+                                        <label for="project2-file" class="inline-flex items-center px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 cursor-pointer transition-colors">
+                                            <i class="fas fa-paperclip mr-2"></i> Attach Files (Figma exports, videos of tests)
+                                        </label>
+                                        <button class="px-4 py-2 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium submit-project" data-project="2">
+                                            Submit Project 2
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="marking-area mt-6">
+                                <h4 class="font-bold text-gray-800 mb-3">Assessment Criteria</h4>
+                                <div class="marking-criteria">
+                                    <h5 class="font-semibold text-gray-700 mb-2">Research Integration (10 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Design based on user insights.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Wireframing (15 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Clear, logical layouts.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Prototype Quality (20 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Interactive, user-friendly, high-fidelity.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Testing Execution (15 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Proper tasks, users, methods.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Analysis & Iteration (15 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Insightful analysis, meaningful changes.</p>
+                                    
+                                    <h5 class="font-bold text-gray-700 mb-2">Documentation (5 points)</h5>
+                                    <p class="text-gray-600 text-sm">Clear process description.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 bg-amber-50 rounded-2xl border border-amber-200 mt-8">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Project Tips
+                            </h3>
+                            <ul class="text-amber-700 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Choose a real-world problem for authenticity</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Record testing sessions (with consent)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Use free tools like Figma for prototyping</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check mt-1 mr-2"></i>
+                                    <span>Focus on user-centered improvements</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Knowledge Check Section -->
+                <section id="quiz" class="content-section hidden">
+                    <div class="section-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Final Knowledge Check</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Review all concepts with this comprehensive quiz.
+                        </p>
+                        
+                        <div class="interactive-exercise">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-graduation-cap text-indigo-500 mr-3"></i> Final Assessment
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Score 75%+ to pass.
+                            </p>
+                            
+                            <div class="space-y-8">
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">1. Which is qualitative?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="surveys">Surveys</button>
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="interviews">Interviews</button>
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="analytics">Analytics</button>
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="abtesting">A/B Testing</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Interviews are qualitative.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">2. Personas are based on?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="assumptions">Assumptions</button>
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="research">Research data</button>
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="designs">Final designs</button>
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="prototypes">Prototypes</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Personas are based on research.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">3. Wireframes focus on?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="colors">Colors</button>
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="layout">Layout</button>
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="interactions">Interactions</button>
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="testing">Testing</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Wireframes focus on layout.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">4. Usability testing is for?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="beauty">Beauty</button>
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="ease">Ease of use</button>
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="cost">Cost</button>
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="speed">Speed</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Usability testing is for ease of use.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">5. Guerrilla testing is?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="formal">Formal lab</button>
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="quick">Quick informal</button>
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="remote">Remote</button>
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="moderated">Moderated</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Guerrilla is quick informal.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 text-center">
+                                <button class="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 rounded-lg text-white font-bold check-answers" data-quiz="final">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="final-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Final Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="final-score-text">Your score: <span id="final-score">0</span>/<span id="final-total">5</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="final">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Certificate Section -->
+                        <div class="mt-10 p-6 bg-indigo-50 rounded-2xl border border-indigo-200">
+                            <h3 class="text-xl font-bold text-indigo-800 mb-3 flex items-center">
+                                <i class="fas fa-award mr-2"></i> Course Completion
+                            </h3>
+                            <p class="text-indigo-700 mb-4">
+                                Complete all to earn your certificate.
+                            </p>
+                            <ul class="text-indigo-700 space-y-2 mb-4">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>100% module progress</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>75%+ on quizzes</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Submit projects</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>80%+ overall</span>
+                                </li>
+                            </ul>
+                            
+                            <div class="certificate-preview">
+                                <div class="certificate-title">Certificate of Completion</div>
+                                <div class="certificate-subtitle">UX Research Mastery</div>
+                                <div class="certificate-seal">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <div class="certificate-name" id="certificate-name">Student Name</div>
+                                <div class="text-gray-700">has successfully completed the UX Research Mastery course, demonstrating proficiency in user research methods, personas, journey maps, wireframing, prototyping, and usability testing.</div>
+                                <div class="certificate-date" id="certificate-date">Issued on: </div>
+                            </div>
+                            
+                            <div class="text-center mt-6">
+                                <input type="text" id="student-name" class="px-4 py-2 border border-gray-300 rounded-lg mb-4 w-full max-w-md" placeholder="Enter your name for the certificate">
+                                <button class="completion-badge" id="request-certificate">
+                                    <i class="fas fa-certificate mr-2"></i> Request Certificate
+                                </button>
+                                <button class="download-btn ml-4 hidden" id="download-certificate">
+                                    <i class="fas fa-download mr-2"></i> Download Certificate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-16 py-8 text-center border-t border-gray-200">
+            <p class="text-gray-600">© 2025 UX Research Mastery - Phase 2</p>
+            <p class="text-gray-500 text-sm mt-2">Comprehensive course on understanding user needs for UX designers</p>
+        </footer>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Student progress
+        let studentProgress = {
+            'research-methods-quiz': 0,
+            'personas-journey-quiz': 0,
+            'wireframing-prototyping-quiz': 0,
+            'usability-testing-quiz': 0,
+            'final-quiz': 0,
+            'research-methods-answers': {},
+            'personas-journey-answers': {},
+            'wireframing-prototyping-answers': {},
+            'usability-testing-answers': {},
+            'final-answers': {},
+            'project1-submitted': false,
+            'project2-submitted': false,
+            'project1-text': '',
+            'project2-text': '',
+            'active-section': 'overview',
+            'student-name': '',
+            'certificate-issued': false
+        };
+
+        // Correct answers
+        const correctAnswers = {
+            'research-methods': {
+                '1': 'interviews',
+                '2': 'abtesting',
+                '3': 'surveys',
+                '4': 'fieldstudies'
+            },
+            'personas-journey': {
+                '1': 'persona',
+                '2': 'journey',
+                '3': 'persona',
+                '4': 'journey'
+            },
+            'wireframing-prototyping': {
+                '1': 'lowfi',
+                '2': 'highfi',
+                '3': 'lowfi',
+                '4': 'highfi'
+            },
+            'usability-testing': {
+                '1': 'guerrilla',
+                '2': 'moderated',
+                '3': 'unmoderated',
+                '4': 'remote'
+            },
+            'final': {
+                '1': 'interviews',
+                '2': 'research',
+                '3': 'layout',
+                '4': 'ease',
+                '5': 'quick'
+            }
+        };
+
+        // Quiz class map
+        const quizClassMap = {
+            'research-methods': 'research-method-option',
+            'personas-journey': 'personas-journey-option',
+            'wireframing-prototyping': 'wireframing-prototyping-option',
+            'usability-testing': 'usability-testing-option',
+            'final': 'final-quiz-option'
+        };
+
+        // Navigation setup
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    contentSections.forEach(section => {
+                        section.classList.add('hidden');
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(targetId).classList.remove('hidden');
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    studentProgress['active-section'] = targetId;
+                    updateProgress();
+                    saveProgress();
+                });
+            });
+            
+            if (studentProgress['active-section']) {
+                const activeNav = document.querySelector(`[data-target="${studentProgress['active-section']}"]`);
+                if (activeNav) activeNav.click();
+            }
+        }
+
+        // Interactions setup
+        function setupInteractions() {
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const parent = this.closest('.bg-white');
+                    if (parent) {
+                        const qId = this.getAttribute('data-question');
+                        parent.querySelectorAll('.quiz-option').forEach(opt => {
+                            if (opt.getAttribute('data-question') === qId) opt.classList.remove('selected');
+                        });
+                    }
+                    this.classList.add('selected');
+                    saveAnswer(this);
+                });
+            });
+
+            document.querySelectorAll('.check-answers').forEach(button => {
+                button.addEventListener('click', function() {
+                    const quizType = this.getAttribute('data-quiz');
+                    checkQuizAnswers(quizType);
+                });
+            });
+
+            document.querySelectorAll('.save-score').forEach(button => {
+                button.addEventListener('click', function() {
+                    const quizType = this.getAttribute('data-quiz');
+                    saveQuizScore(quizType);
+                });
+            });
+
+            document.querySelectorAll('.submit-project').forEach(button => {
+                button.addEventListener('click', function() {
+                    const projectNum = this.getAttribute('data-project');
+                    submitProject(projectNum);
+                });
+            });
+
+            document.querySelectorAll('.project-submission-text').forEach(textarea => {
+                textarea.addEventListener('input', function() {
+                    const projectNum = this.getAttribute('data-project');
+                    studentProgress[`project${projectNum}-text`] = this.value;
+                    saveProgress();
+                });
+            });
+
+            const studentName = document.getElementById('student-name');
+            if (studentName) {
+                studentName.addEventListener('input', function() {
+                    studentProgress['student-name'] = this.value;
+                    document.getElementById('certificate-name').textContent = this.value || 'Student Name';
+                    saveProgress();
+                });
+            }
+
+            document.getElementById('request-certificate').addEventListener('click', requestCertificate);
+            
+            document.getElementById('download-certificate').addEventListener('click', downloadCertificate);
+            
+            document.getElementById('save-progress').addEventListener('click', () => {
+                saveProgress();
+                showNotification('Progress saved!');
+            });
+
+            document.getElementById('load-progress').addEventListener('click', () => {
+                loadProgress();
+                showNotification('Progress loaded!');
+            });
+
+            document.getElementById('reset-progress').addEventListener('click', () => {
+                if (confirm('Reset progress?')) {
+                    resetProgress();
+                    showNotification('Progress reset!');
+                }
+            });
+
+            document.getElementById('export-data').addEventListener('click', exportData);
+        }
+
+        // Save answer
+        function saveAnswer(option) {
+            const quizType = getQuizTypeFromElement(option);
+            const questionId = option.getAttribute('data-question');
+            const answer = option.getAttribute('data-answer');
+            studentProgress[`${quizType}-answers`][questionId] = answer;
+            saveProgress();
+        }
+
+        // Check quiz
+        function checkQuizAnswers(quizType) {
+            const options = document.querySelectorAll(`.${quizClassMap[quizType]}`);
+            let score = 0;
+            let total = Object.keys(correctAnswers[quizType]).length;
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+                if (option.classList.contains('selected')) {
+                    const qId = option.getAttribute('data-question');
+                    const userAns = option.getAttribute('data-answer');
+                    if (userAns === correctAnswers[quizType][qId]) {
+                        option.classList.add('correct');
+                        score++;
+                    } else {
+                        option.classList.add('incorrect');
+                    }
+                    const parent = option.closest('.bg-white');
+                    parent.querySelector('.explanation').classList.remove('hidden');
+                }
+            });
+            document.getElementById(`${quizType}-score`).textContent = score;
+            document.getElementById(`${quizType}-total`).textContent = total;
+            document.getElementById(`${quizType}-results`).classList.remove('hidden');
+            studentProgress[`${quizType}-quiz`] = score;
+            saveProgress();
+            updateProgress();
+        }
+
+        // Save score
+        function saveQuizScore(quizType) {
+            showNotification(`${formatQuizName(quizType)} score saved!`);
+            const index = getQuizIndex(quizType);
+            const scoreEl = document.getElementById(`quiz-score-${index}`);
+            const score = studentProgress[`${quizType}-quiz`];
+            const total = Object.keys(correctAnswers[quizType]).length;
+            scoreEl.textContent = `${score}/${total}`;
+            updateProgress();
+        }
+
+        // Submit project
+        function submitProject(projectNum) {
+            studentProgress[`project${projectNum}-submitted`] = true;
+            showNotification(`Project ${projectNum} submitted!`);
+            saveProgress();
+            updateProgress();
+        }
+
+        // Request certificate
+        function requestCertificate() {
+            const allQuizzesPassed = Object.keys(correctAnswers).every(type => {
+                const min = Math.ceil(Object.keys(correctAnswers[type]).length * 0.75);
+                return studentProgress[`${type}-quiz`] >= min;
+            });
+            const projectsSubmitted = studentProgress['project1-submitted'] && studentProgress['project2-submitted'];
+            if (allQuizzesPassed && projectsSubmitted && studentProgress['student-name']) {
+                studentProgress['certificate-issued'] = true;
+                document.getElementById('certificate-date').textContent = 'Issued on: October 19, 2025';
+                document.getElementById('download-certificate').classList.remove('hidden');
+                showNotification('Certificate issued!');
+                saveProgress();
+            } else {
+                showNotification('Complete all requirements!', 'error');
+            }
+        }
+
+        // Download certificate
+        function downloadCertificate() {
+            // Simulate download
+            const link = document.createElement('a');
+            link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('Your UX Research Certificate');
+            link.download = 'ux-research-certificate.txt';
+            link.click();
+            showNotification('Certificate downloaded!');
+        }
+
+        // Save progress
+        function saveProgress() {
+            localStorage.setItem('uxResearchProgress', JSON.stringify(studentProgress));
+        }
+
+        // Load progress
+        function loadProgress() {
+            const saved = localStorage.getItem('uxResearchProgress');
+            if (saved) {
+                studentProgress = JSON.parse(saved);
+                restoreQuizAnswers();
+                restoreProjectSubmissions();
+                if (studentProgress['student-name']) document.getElementById('student-name').value = studentProgress['student-name'];
+                if (studentProgress['certificate-issued']) {
+                    document.getElementById('certificate-date').textContent = 'Issued on: October 19, 2025';
+                    document.getElementById('download-certificate').classList.remove('hidden');
+                }
+                updateAllScoreDisplays();
+                updateProgress();
+            }
+        }
+
+        // Restore quizzes
+        function restoreQuizAnswers() {
+            Object.keys(quizClassMap).forEach(type => {
+                const answers = studentProgress[`${type}-answers`];
+                for (const [qId, ans] of Object.entries(answers)) {
+                    const option = document.querySelector(`.${quizClassMap[type]}[data-question="${qId}"][data-answer="${ans}"]`);
+                    if (option) option.classList.add('selected');
+                }
+            });
+        }
+
+        // Restore projects
+        function restoreProjectSubmissions() {
+            ['1', '2'].forEach(num => {
+                const text = studentProgress[`project${num}-text`];
+                const textarea = document.querySelector(`[data-project="${num}"]`);
+                if (textarea) textarea.value = text;
+            });
+        }
+
+        // Update scores
+        function updateAllScoreDisplays() {
+            const types = ['research-methods', 'personas-journey', 'wireframing-prototyping', 'usability-testing', 'final'];
+            types.forEach((type, idx) => {
+                const el = document.getElementById(`quiz-score-${idx + 1}`);
+                const score = studentProgress[`${type}-quiz`];
+                if (el && score > 0) {
+                    const total = Object.keys(correctAnswers[type]).length;
+                    el.textContent = `${score}/${total}`;
+                }
+            });
+        }
+
+        // Reset progress
+        function resetProgress() {
+            localStorage.removeItem('uxResearchProgress');
+            location.reload();
+        }
+
+        // Export data
+        function exportData() {
+            const blob = new Blob([JSON.stringify(studentProgress, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ux-research-progress.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('Data exported!');
+        }
+
+        // Show notification
+        function showNotification(msg, type = 'success') {
+            const notif = document.getElementById('notification');
+            document.getElementById('notification-text').textContent = msg;
+            notif.style.background = type === 'error' ? '#ef4444' : 'var(--secondary)';
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 3000);
+        }
+
+        // Get quiz type
+        function getQuizTypeFromElement(el) {
+            for (const [type, className] of Object.entries(quizClassMap)) {
+                if (el.classList.contains(className)) return type;
+            }
+            return null;
+        }
+
+        // Format quiz name
+        function formatQuizName(type) {
+            const map = {
+                'research-methods': 'Research Methods',
+                'personas-journey': 'Personas & Maps',
+                'wireframing-prototyping': 'Wireframing & Prototyping',
+                'usability-testing': 'Usability Testing',
+                'final': 'Final Assessment'
+            };
+            return map[type] || type;
+        }
+
+        // Get quiz index
+        function getQuizIndex(type) {
+            const map = {
+                'research-methods': 1,
+                'personas-journey': 2,
+                'wireframing-prototyping': 3,
+                'usability-testing': 4,
+                'final': 5
+            };
+            return map[type];
+        }
+
+        // Update progress
+        function updateProgress() {
+            const sections = ['overview', 'research-methods', 'personas-journey', 'wireframing-prototyping', 'usability-testing', 'projects', 'quiz'];
+            const activeId = document.querySelector('.content-section.active')?.id || 'overview';
+            const index = sections.indexOf(activeId);
+            const progress = Math.round(((index + 1) / sections.length) * 100);
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('progress-percent').textContent = `${progress}%`;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            setupNavigation();
+            setupInteractions();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 4: Interactive Prototyping & Animations | Figma Mastery</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --future: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --gradient: linear-gradient(135deg, #a259ff 0%, #f24e1e 50%, #1abe84 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #f5f3ff 50%, #fef7ed 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .week-hero {
+            background: var(--gradient);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(162, 89, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .week-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .concept-section {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .exercise-section {
+            background: #f0fdf4;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .resource-section {
+            background: #fef7ed;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .practice-section {
+            background: #e0f2fe;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tool-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        
+        .tool-feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .keyboard-shortcut {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .week-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(162, 89, 255, 0.4);
+            margin: 10px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .learning-outcome {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .outcome-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        
+        .outcome-item i {
+            color: var(--secondary);
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #f3f4f6;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .tip-box {
+            background: #fef7ed;
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .step-by-step {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 16px;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .component-diagram {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .property-table th, .property-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .property-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        
+        .interaction-visual {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .animation-example {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0;
+            border: 1px solid var(--border);
+            min-height: 100px;
+        }
+        
+        .animated-box {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 8px;
+            transition: all 0.5s ease;
+        }
+        
+        .animated-box:hover {
+            transform: scale(1.2);
+            background: var(--secondary);
+        }
+        
+        .easing-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .easing-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .easing-label {
+            width: 120px;
+            font-weight: 600;
+        }
+        
+        .easing-bar {
+            height: 8px;
+            background: var(--primary);
+            border-radius: 4px;
+            flex: 1;
+        }
+        
+        .flow-diagram {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        
+        .flow-arrow {
+            margin: 0 16px;
+            color: var(--text-light);
+        }
+        
+        @media (max-width: 768px) {
+            .week-hero {
+                padding: 40px 20px;
+            }
+            
+            .lesson-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Home Button -->
+    <a href="./index.html#Nav" class="home-icon">
+    <i class="fas fa-home text-xl text-white"></i>
+</a>
+
+<style>
+    /* Home Button */
+    .home-icon {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 100;
+        background: var(--gradient);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+    }
+    
+    .home-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        background: var(--gradient-dark);
+    }
+</style>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Week 4 Hero Section -->
+        <div class="week-hero">
+            <div class="week-badge">Week 4</div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Interactive Prototyping & Animations</h1>
+            <p class="text-xl max-w-3xl mx-auto mb-6 opacity-90">
+                Create sophisticated prototypes with complex interactions, animations, and micro-interactions
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <span class="skill-badge"><i class="fas fa-clock mr-2"></i> 3 Lessons</span>
+                <span class="skill-badge"><i class="fas fa-tasks mr-2"></i> 15+ Exercises</span>
+                <span class="skill-badge"><i class="fas fa-project-diagram mr-2"></i> 1 Project</span>
+                <span class="skill-badge"><i class="fas fa-certificate mr-2"></i> Skills Assessment</span>
+            </div>
+        </div>
+        
+        <!-- Introduction -->
+        <div class="lesson-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Week 4 Overview</h2>
+            <p class="text-gray-700 mb-4">
+                This week, we'll explore Figma's powerful prototyping capabilities. You'll learn how to create sophisticated interactive prototypes with animations, micro-interactions, and complex user flows that bring your designs to life.
+            </p>
+            <p class="text-gray-700">
+                Mastering prototyping is essential for communicating design intent, testing user experiences, and collaborating with stakeholders. By the end of this week, you'll be able to create professional prototypes that demonstrate complete user journeys with polished animations.
+            </p>
+        </div>
+        
+        <!-- Lesson 10: Prototyping Fundamentals -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 10: Prototyping Fundamentals</h2>
+            <p class="text-gray-600 mb-6">Master the basics of connecting frames and creating interactions</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Connecting Frames</h4>
+                        <p class="text-gray-700 mb-3">Linking screens to create user flows:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-link text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Prototype Mode:</strong> Switch to prototype tab in right panel</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-mouse-pointer text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Drag Connectors:</strong> Click and drag from element to target frame</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sitemap text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Flow Visualization:</strong> See connections between screens</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-edit text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Connection Points:</strong> Choose where animation starts/ends</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Trigger Types</h4>
+                        <p class="text-gray-700 mb-3">Different ways users initiate interactions:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-hand-pointer text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Tap:</strong> Click or touch interaction</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-mouse text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Hover:</strong> Mouse over element (desktop only)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Drag:</strong> Click and drag movement</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-keyboard text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Key Press:</strong> Keyboard shortcut triggers</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Action Types</h4>
+                        <p class="text-gray-700 mb-3">What happens when triggers activate:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-right text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Navigate To:</strong> Transition to another screen</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-window-restore text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Open Overlay:</strong> Show content on top of current screen</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-exchange-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Swap With:</strong> Replace element with another component</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-external-link-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Open Link:</strong> Navigate to external URL</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="interaction-visual">
+                    <h4 class="font-bold text-gray-800 mb-3">Prototyping Connection Flow</h4>
+                    
+                    <div class="flow-diagram">
+                        <div class="flow-step">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-medium">Home Screen</div>
+                                <div class="text-sm text-gray-600">User taps "Login" button</div>
+                            </div>
+                            <div class="flow-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+                                <i class="fas fa-sign-in-alt"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-medium">Login Screen</div>
+                                <div class="text-sm text-gray-600">Transition animation plays</div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center text-sm text-gray-600 mt-4">
+                            This flow demonstrates a simple navigation interaction from home screen to login screen
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Animation Types & Easing Curves</h4>
+                    <table class="property-table">
+                        <thead>
+                            <tr>
+                                <th>Animation Type</th>
+                                <th>Use Case</th>
+                                <th>Effect</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Instant</td>
+                                <td>Immediate transitions</td>
+                                <td>No animation</td>
+                                <td>Modal appearances</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Dissolve</td>
+                                <td>Smooth transitions</td>
+                                <td>Fade in/out</td>
+                                <td>Screen changes</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Move In/Out</td>
+                                <td>Spatial navigation</td>
+                                <td>Slide from direction</td>
+                                <td>Hierarchical navigation</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Push</td>
+                                <td>Sequential screens</td>
+                                <td>Push old screen out</td>
+                                <td>Multi-step flows</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Smart Animate</td>
+                                <td>Element continuity</td>
+                                <td>Morph between states</td>
+                                <td>Complex transitions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="easing-visual mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Easing Curve Examples</h4>
+                    
+                    <div class="easing-item">
+                        <div class="easing-label">Linear</div>
+                        <div class="easing-bar" style="width: 100%; background: linear-gradient(to right, var(--primary) 0%, var(--primary) 100%);"></div>
+                    </div>
+                    
+                    <div class="easing-item">
+                        <div class="easing-label">Ease In</div>
+                        <div class="easing-bar" style="width: 100%; background: linear-gradient(to right, var(--primary) 0%, var(--secondary) 100%);"></div>
+                    </div>
+                    
+                    <div class="easing-item">
+                        <div class="easing-label">Ease Out</div>
+                        <div class="easing-bar" style="width: 100%; background: linear-gradient(to right, var(--secondary) 0%, var(--primary) 100%);"></div>
+                    </div>
+                    
+                    <div class="easing-item">
+                        <div class="easing-label">Ease In & Out</div>
+                        <div class="easing-bar" style="width: 100%; background: linear-gradient(to right, var(--primary) 0%, var(--secondary) 50%, var(--primary) 100%);"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Simple Screen Transitions</h4>
+                            <p class="text-gray-700">Design two screens (home and profile) and connect them with a tap interaction. Experiment with different transition animations (dissolve, move in, push) and timing options.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Build a Basic App Navigation Flow</h4>
+                            <p class="text-gray-700">Create a bottom navigation bar with 3-4 tabs. Connect each tab to its corresponding screen and set up bidirectional navigation between all screens.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Add Hover States to Interactive Elements</h4>
+                            <p class="text-gray-700">Design buttons with different states (normal, hover, pressed). Use hover triggers to show visual feedback when users mouse over interactive elements.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Experiment with Overlay Interactions</h4>
+                            <p class="text-gray-700">Create modal dialogs and tooltips that appear when users click specific elements. Set the overlay position and background dimming for realistic appearance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Test Prototype Presentation</h4>
+                            <p class="text-gray-700">Use Figma's presentation mode to test your prototype interactions. Share the prototype link with others to gather feedback on the user flow.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Essential Prototyping Shortcuts</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Toggle Prototype Mode</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Shift+E</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Present Prototype</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Ctrl+Shift+P</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Play Prototype</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Space</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Clear All Connections</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Shift+Ctrl+Alt+C</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Create a Simple App Navigation Flow</h4>
+                <p class="text-gray-700 mb-4">Build a complete app navigation system with multiple screens and interactive elements:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Design 4 main screens: Home, Search, Favorites, and Profile.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Create a bottom navigation bar with icons for each screen.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Connect each navigation item to its corresponding screen with tap interactions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Add interactive elements on the Home screen that navigate to detail pages.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Create a back button on detail pages that returns to the Home screen.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Experiment with different transition animations for each navigation type.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Test the complete flow in presentation mode and share with others.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand how to connect frames with different interaction types, set appropriate animations and easing curves, create navigation flows, and test prototypes effectively.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 11: Smart Animate & Micro-Interactions -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 11: Smart Animate & Micro-Interactions</h2>
+            <p class="text-gray-600 mb-6">Create smooth animations and subtle interactions that enhance user experience</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Smart Animate Principles</h4>
+                        <p class="text-gray-700 mb-3">Figma's powerful morphing animation:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-magic text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Automatic Detection:</strong> Figma matches layers with same names</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrows-alt text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Smooth Transitions:</strong> Position, size, color, and rotation changes</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-crop-alt text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Layer Matching:</strong> Identical layer names trigger animations</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tachometer-alt text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Performance Optimization:</strong> Works best with simple shapes</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Layer Name Matching</h4>
+                        <p class="text-gray-700 mb-3">The key to successful Smart Animate:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-tag text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Exact Names:</strong> Layers with identical names animate between states</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sitemap text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Nested Elements:</strong> Works through component hierarchies</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-eye-slash text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Visibility Changes:</strong> Layers appear/disappear smoothly</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sync text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Content Changes:</strong> Text and image updates transition smoothly</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Micro-Interaction Design</h4>
+                        <p class="text-gray-700 mb-3">Subtle animations that improve UX:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-spinner text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Loading States:</strong> Visual feedback during processes</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Confirmation:</strong> Success/error state transitions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-mouse text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Interactive Feedback:</strong> Button presses, toggles, switches</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bell text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Attention Guidance:</strong> Drawing focus to important elements</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="interaction-visual">
+                    <h4 class="font-bold text-gray-800 mb-3">Smart Animate Examples</h4>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="animation-example">
+                            <div class="text-center">
+                                <div class="animated-box mx-auto mb-4"></div>
+                                <div class="text-sm text-gray-600">Hover to see animation</div>
+                                <div class="text-xs text-gray-500 mt-2">Scale & Color Change</div>
+                            </div>
+                        </div>
+                        
+                        <div class="animation-example">
+                            <div class="text-center w-full">
+                                <div class="flex justify-between items-center mb-4">
+                                    <div class="w-8 h-8 bg-purple-500 rounded-full"></div>
+                                    <div class="text-sm font-medium">List Item</div>
+                                    <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white">
+                                        <i class="fas fa-check text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="text-sm text-gray-600">Selection state transition</div>
+                                <div class="text-xs text-gray-500 mt-2">Smart Animate with matching layers</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h5 class="font-bold text-gray-800 mb-3">Smart Animate Best Practices</h5>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                                <h6 class="font-bold text-green-800 mb-2">Do</h6>
+                                <ul class="text-green-700 text-sm space-y-1">
+                                    <li>Use consistent layer naming</li>
+                                    <li>Keep animations under 500ms</li>
+                                    <li>Test on different devices</li>
+                                    <li>Use easing for natural motion</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                                <h6 class="font-bold text-red-800 mb-2">Don't</h6>
+                                <ul class="text-red-700 text-sm space-y-1">
+                                    <li>Overuse complex animations</li>
+                                    <li>Animate too many elements at once</li>
+                                    <li>Use extremely slow transitions</li>
+                                    <li>Forget to test performance</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Expanding Card Animations</h4>
+                            <p class="text-gray-700">Design a card component that expands to show more details when clicked. Use Smart Animate with matching layer names to create smooth size and content transitions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Build Loading States and Transitions</h4>
+                            <p class="text-gray-700">Create animated loading indicators for different scenarios (page load, content refresh, form submission). Use looping animations and state transitions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Design Interactive Form Feedback</h4>
+                            <p class="text-gray-700">Build form elements with validation states that animate when users interact with them. Include success/error transitions and focus states.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Implement Tab and Accordion Animations</h4>
+                            <p class="text-gray-700">Create tabbed interfaces and accordion menus with smooth content transitions. Use Smart Animate to morph between different content states.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Add Micro-Interactions to Buttons</h4>
+                            <p class="text-gray-700">Enhance buttons with subtle animations for different states (hover, pressed, loading, success). Create visual feedback that improves the interactive experience.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Animation Timing Guidelines</h4>
+                    <table class="property-table">
+                        <thead>
+                            <tr>
+                                <th>Animation Type</th>
+                                <th>Recommended Duration</th>
+                                <th>Easing Curve</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Micro-interactions</td>
+                                <td>100-300ms</td>
+                                <td>Ease Out</td>
+                                <td>Button presses, toggles</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Page Transitions</td>
+                                <td>300-500ms</td>
+                                <td>Ease In Out</td>
+                                <td>Screen navigation</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Content Changes</td>
+                                <td>200-400ms</td>
+                                <td>Ease Out</td>
+                                <td>Expanding cards, modals</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Attention Grabbers</td>
+                                <td>500-800ms</td>
+                                <td>Ease In Out</td>
+                                <td>Notifications, alerts</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Create an Interactive Product Detail Page</h4>
+                <p class="text-gray-700 mb-4">Build a product detail page with Smart Animate transitions between product images, an expanding description section, and interactive size/color selection:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Design a product image gallery with thumbnail navigation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Use Smart Animate to create smooth transitions between product images when thumbnails are clicked.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Create an expandable product description section with a "Read More" toggle.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Design interactive size and color selectors with animated selection states.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Add a shopping cart button with loading and success animation states.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Ensure all layer names match correctly for smooth Smart Animate transitions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Test the complete interactive experience and refine animation timing.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand how to use Smart Animate effectively with proper layer naming, create polished micro-interactions, apply appropriate animation timing, and build engaging interactive experiences that enhance usability.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 12: Interactive Components & Complex Flows -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 12: Interactive Components & Complex Flows</h2>
+            <p class="text-gray-600 mb-6">Build sophisticated prototypes with interactive components and multi-step user journeys</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Interactive Component Variants</h4>
+                        <p class="text-gray-700 mb-3">Components with built-in prototype behaviors:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-play-circle text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Built-in Interactions:</strong> Prototype connections within components</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sync text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>State Management:</strong> Components maintain their own state changes</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-puzzle-piece text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Reusable Interactions:</strong> Use across multiple projects</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-code text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Development Alignment:</strong> Mirrors component behavior in code</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Prototyping Within Components</h4>
+                        <p class="text-gray-700 mb-3">Creating self-contained interactive elements:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-box text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Internal Transitions:</strong> Variant changes within the component</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-exchange-alt text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Trigger Variants:</strong> Switch between component states</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-layer-group text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Nested Interactions:</strong> Complex behaviors in single components</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-cube text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Main Component Control:</strong> Manage interactions at master level</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Complex User Flow Mapping</h4>
+                        <p class="text-gray-700 mb-3">Designing complete user journeys:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-project-diagram text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Flow Organization:</strong> Structure screens logically</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-route text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Multiple Paths:</strong> Account for different user decisions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-undo text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Return Navigation:</strong> Back buttons and escape hatches</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bug text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Error Handling:</strong> Account for empty states and errors</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="interaction-visual">
+                    <h4 class="font-bold text-gray-800 mb-3">Complex User Flow Example</h4>
+                    
+                    <div class="flow-diagram">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="font-bold text-blue-800 mb-2">Onboarding Flow</div>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-blue-500 rounded-full mr-2"></div>
+                                        <span>Welcome Screen</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-blue-500 rounded-full mr-2"></div>
+                                        <span>Account Creation</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-blue-500 rounded-full mr-2"></div>
+                                        <span>Preferences Setup</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-blue-500 rounded-full mr-2"></div>
+                                        <span>Main Dashboard</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="font-bold text-green-800 mb-2">Main Task Flow</div>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                                        <span>Dashboard</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                                        <span>Item Selection</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                                        <span>Detail View</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                                        <span>Action Completion</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-purple-50 p-4 rounded-lg">
+                                <div class="font-bold text-purple-800 mb-2">Settings Flow</div>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-purple-500 rounded-full mr-2"></div>
+                                        <span>Profile</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-purple-500 rounded-full mr-2"></div>
+                                        <span>Preferences</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-purple-500 rounded-full mr-2"></div>
+                                        <span>Notifications</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-purple-500 rounded-full mr-2"></div>
+                                        <span>Security</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4 text-sm text-gray-600">
+                            Complex applications require multiple interconnected user flows that account for different tasks and user states
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Interactive Form Components</h4>
+                            <p class="text-gray-700">Build form elements (text inputs, dropdowns, checkboxes) as interactive components with built-in states (default, focused, filled, error).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Build a Multi-Step Onboarding Flow</h4>
+                            <p class="text-gray-700">Design a complete onboarding experience with 3-5 steps, progress indicators, and the ability to navigate both forward and backward through the flow.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Design Modal and Overlay Interactions</h4>
+                            <p class="text-gray-700">Create modal dialogs, bottom sheets, and popovers with proper opening/closing animations and background interactions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Implement Complex Navigation Patterns</h4>
+                            <p class="text-gray-700">Build navigation systems with multiple levels, breadcrumbs, and the ability to handle deep linking to specific screens.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Error and Empty States</h4>
+                            <p class="text-gray-700">Design comprehensive error handling with appropriate empty states, loading states, and recovery flows for when things go wrong.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Interactive Component Properties</h4>
+                    <table class="property-table">
+                        <thead>
+                            <tr>
+                                <th>Property Type</th>
+                                <th>Use in Prototyping</th>
+                                <th>Example</th>
+                                <th>Benefit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Variant Property</td>
+                                <td>Switch between component states</td>
+                                <td>Button: Default/Hover/Pressed</td>
+                                <td>Self-contained state management</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Boolean Property</td>
+                                <td>Toggle element visibility</td>
+                                <td>Show/hide icons, labels</td>
+                                <td>Clean property interface</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Instance Swap</td>
+                                <td>Change nested components</td>
+                                <td>Different icons in buttons</td>
+                                <td>Flexible component variations</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Text Property</td>
+                                <td>Dynamic content in prototypes</td>
+                                <td>Button labels, headings</td>
+                                <td>Realistic content simulation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Build an Interactive Task Management App</h4>
+                <p class="text-gray-700 mb-4">Create a complete task management application prototype with interactive components and complex user flows:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Design an interactive task component with states (pending, in progress, completed).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Create a task list view with filtering and sorting options.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Build a task creation modal with form validation and success states.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Implement a task detail view with editing capabilities.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Add navigation between all screens with appropriate transitions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Create empty states for when there are no tasks.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Test the complete user flow from onboarding to task management.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should be able to create sophisticated interactive components with built-in prototype behaviors, design complex multi-step user flows, implement proper navigation patterns, and build comprehensive prototypes that demonstrate complete user journeys.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Week 4 Project -->
+        <div class="project-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Week 4 Project: Mobile App Prototype</h2>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Project Brief</h3>
+                <p class="text-gray-700 mb-4">
+                    Create a fully interactive prototype of a mobile app with complex animations, micro-interactions, and a complete user flow from onboarding to core functionality.
+                </p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Onboarding Experience</h4>
+                            <p class="text-gray-700">Design a multi-step onboarding flow with animated transitions, interactive elements, and a seamless transition to the main app.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Main Navigation</h4>
+                            <p class="text-gray-700">Create a tab-based navigation system with 4-5 main sections, each with their own interactive screens and transitions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Core Features</h4>
+                            <p class="text-gray-700">Implement the main functionality of your app with interactive components, form elements, and data display with appropriate empty states.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Advanced Interactions</h4>
+                            <p class="text-gray-700">Include at least 3 complex interactions using Smart Animate, such as expanding cards, image galleries, or interactive lists.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Micro-Interactions</h4>
+                            <p class="text-gray-700">Add subtle animations and feedback throughout the app, including button states, loading indicators, and success confirmations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">User Testing</h4>
+                            <p class="text-gray-700">Share your prototype with others and gather feedback on the user experience, interaction design, and animation quality.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 mt-6">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Smart Animate</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Interactive Components</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">User Flows</span>
+                    <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">Micro-interactions</span>
+                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Complex Animations</span>
+                </div>
+                
+                <div class="flex justify-between items-center mt-6">
+                    <span class="text-sm text-gray-600">Estimated time: 6 hours</span>
+                </div>
+            </div>
+            
+            <div class="tip-box mt-6">
+                <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-lightbulb mr-2"></i> Project Tips</h4>
+                <p class="text-gray-700">Focus on creating a polished, professional prototype that demonstrates both visual design skills and interaction design thinking. Pay attention to animation timing, easing curves, and the overall flow of the user experience. Test your prototype frequently to ensure all interactions work as expected and the experience feels cohesive and intuitive.</p>
+            </div>
+        </div>
+        
+        <!-- Learning Outcomes -->
+        <div class="learning-outcome">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">By the end of Week 4, you'll be able to:</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Create complex interactive prototypes with multiple user flows, using different trigger types and animation options</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Implement Smart Animate for smooth, polished transitions between screens and component states with proper layer naming</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Design micro-interactions that enhance user experience through subtle animations, feedback, and state transitions</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Build interactive components with built-in prototype behaviors that maintain state and provide realistic user interactions</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
+                <h4 class="font-bold text-green-800 mb-2"><i class="fas fa-graduation-cap mr-2"></i> Week 4 Completion</h4>
+                <p class="text-green-700">Congratulations! You've completed Week 4 of Figma Mastery. You now have advanced skills in interactive prototyping, animation design, and creating sophisticated user experiences. These skills are essential for communicating design intent, testing user flows, and collaborating effectively with stakeholders and development teams.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity to skill badges
+        document.querySelectorAll('.skill-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                const skillName = this.textContent.trim();
+                alert(`You've selected: ${skillName}. This skill will be developed throughout Week 4.`);
+            });
+        });
+        
+        // Simple progress tracking
+        let completedLessons = 0;
+        const totalLessons = 3;
+        
+        document.querySelectorAll('.lesson-card').forEach(lesson => {
+            lesson.addEventListener('click', function() {
+                if (!this.classList.contains('completed')) {
+                    this.classList.add('completed');
+                    completedLessons++;
+                    
+                    if (completedLessons === totalLessons) {
+                        alert('Congratulations! You have completed all lessons for Week 4. You can now proceed to the Week 4 Project.');
+                    } else {
+                        alert(`Lesson marked as completed! Progress: ${completedLessons}/${totalLessons} lessons completed.`);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

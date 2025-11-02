@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 2: Components & Variants Mastery | Figma Mastery</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --future: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --gradient: linear-gradient(135deg, #a259ff 0%, #f24e1e 50%, #1abe84 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #f5f3ff 50%, #fef7ed 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .week-hero {
+            background: var(--gradient);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(162, 89, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .week-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .concept-section {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .exercise-section {
+            background: #f0fdf4;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .resource-section {
+            background: #fef7ed;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .practice-section {
+            background: #e0f2fe;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tool-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        
+        .tool-feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .keyboard-shortcut {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .week-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(162, 89, 255, 0.4);
+            margin: 10px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .learning-outcome {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .outcome-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        
+        .outcome-item i {
+            color: var(--secondary);
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #f3f4f6;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .tip-box {
+            background: #fef7ed;
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .step-by-step {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 16px;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .component-diagram {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .property-table th, .property-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .property-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .week-hero {
+                padding: 40px 20px;
+            }
+            
+            .lesson-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Home Button -->
+    <a href="./index.html#Nav" class="home-icon">
+    <i class="fas fa-home text-xl text-white"></i>
+</a>
+
+<style>
+    /* Home Button */
+    .home-icon {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 100;
+        background: var(--gradient);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+    }
+    
+    .home-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        background: var(--gradient-dark);
+    }
+</style>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Week 2 Hero Section -->
+        <div class="week-hero">
+            <div class="week-badge">Week 2</div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Components & Variants Mastery</h1>
+            <p class="text-xl max-w-3xl mx-auto mb-6 opacity-90">
+                Learn to create reusable components with variants and properties for scalable design systems
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <span class="skill-badge"><i class="fas fa-clock mr-2"></i> 3 Lessons</span>
+                <span class="skill-badge"><i class="fas fa-tasks mr-2"></i> 15+ Exercises</span>
+                <span class="skill-badge"><i class="fas fa-project-diagram mr-2"></i> 1 Project</span>
+                <span class="skill-badge"><i class="fas fa-certificate mr-2"></i> Skills Assessment</span>
+            </div>
+        </div>
+        
+        <!-- Introduction -->
+        <div class="lesson-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Week 2 Overview</h2>
+            <p class="text-gray-700 mb-4">
+                This week, we dive deep into Figma's powerful component system. You'll learn how to create reusable master components, build sophisticated variant systems, and design complex nested structures that form the foundation of scalable design systems.
+            </p>
+            <p class="text-gray-700">
+                Mastering components and variants is essential for maintaining consistency across large projects and collaborating effectively with development teams. By the end of this week, you'll be able to build professional component libraries used by top design teams.
+            </p>
+        </div>
+        
+        <!-- Lesson 4: Component Fundamentals -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 4: Component Fundamentals</h2>
+            <p class="text-gray-600 mb-6">Master reusable components, instances, and organization principles</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Master Components & Instances</h4>
+                        <p class="text-gray-700 mb-3">Understanding the component hierarchy:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-gem text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Master Component:</strong> The source element (4-diamond icon)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-copy text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Instances:</strong> Copies that reflect master updates</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-edit text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Overrides:</strong> Customize instances without affecting master</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-unlink text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Detach:</strong> Break instance link to create unique variations</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Component Organization</h4>
+                        <p class="text-gray-700 mb-3">Best practices for scalable component libraries:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-sitemap text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Slash Naming:</strong> Use "Button/Primary/Default" for grouping</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-folder text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Page Hierarchy:</strong> Separate by type (Atoms, Molecules, etc.)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-search text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Discoverability:</strong> Clear names ensure easy finding</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tags text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Descriptive Labels:</strong> Use consistent naming conventions</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Component Workflow</h4>
+                        <p class="text-gray-700 mb-3">The complete component lifecycle:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-plus-circle text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Create:</strong> Select layers and create component (Ctrl+Alt+K)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-download text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Use:</strong> Drag instances from Assets panel</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sliders-h text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Customize:</strong> Apply overrides in Properties panel</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sync text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Update:</strong> Edit master to propagate changes</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="component-diagram">
+                    <h4 class="font-bold text-gray-800 mb-3">Component Relationship Diagram</h4>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-center">
+                                <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center text-white mx-auto mb-2">
+                                    <i class="fas fa-gem"></i>
+                                </div>
+                                <div class="text-sm font-medium">Master Component</div>
+                                <div class="text-xs text-gray-600">Single source of truth</div>
+                            </div>
+                            <div class="flex-1 border-t-2 border-dashed border-gray-300 mx-4"></div>
+                            <div class="text-center">
+                                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center text-white mx-auto mb-2">
+                                    <i class="fas fa-copy"></i>
+                                </div>
+                                <div class="text-sm font-medium">Instance 1</div>
+                                <div class="text-xs text-gray-600">With overrides</div>
+                            </div>
+                            <div class="flex-1 border-t-2 border-dashed border-gray-300 mx-4"></div>
+                            <div class="text-center">
+                                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center text-white mx-auto mb-2">
+                                    <i class="fas fa-copy"></i>
+                                </div>
+                                <div class="text-sm font-medium">Instance 2</div>
+                                <div class="text-xs text-gray-600">With overrides</div>
+                            </div>
+                        </div>
+                        <div class="text-center text-sm text-gray-600">
+                            Changes to Master Component automatically propagate to all instances
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Basic Components</h4>
+                            <p class="text-gray-700">Design a button (rounded rectangle + text layer) and select both layers. Create a component (Ctrl+Alt+K) to make it a master component with the 4-diamond icon.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Use Instances</h4>
+                            <p class="text-gray-700">Open the Assets panel and drag multiple instances of your button component into your design. Notice how they appear as instances (single diamond icon).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Apply Overrides</h4>
+                            <p class="text-gray-700">Select an instance and use the Properties panel to customize its text, colors, or other properties. These overrides affect only that specific instance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Test Detach Functionality</h4>
+                            <p class="text-gray-700">Right-click an instance and select "Detach instance" to break its link to the master. The instance becomes a regular frame that you can modify independently.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Organize Components</h4>
+                            <p class="text-gray-700">Create a "Buttons" page and move your button component there. Use slash naming (Button/Primary/Default) to establish a clear organizational structure.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Essential Component Shortcuts</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Create Component</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Ctrl+Alt+K</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Detach Instance</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Shift+Ctrl+Alt+B</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Toggle Assets Panel</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Shift+2</code>
+                        </div>
+                        <div class="keyboard-shortcut">
+                            <span class="font-medium">Toggle Layers Panel</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">Shift+1</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Create a Basic Button Component System</h4>
+                <p class="text-gray-700 mb-4">Build a foundational button system with primary and secondary variations:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Design a primary button with a filled background and white text.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Convert it to a master component named "Button/Primary/Default".</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Create instances and practice text overrides (change button labels).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Design a secondary button with outlined style and dark text.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Convert it to a component named "Button/Secondary/Default".</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Test the update workflow by modifying the primary button master.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Verify all instances update while maintaining their individual overrides.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand the master-instance relationship, be comfortable creating and using components, and know when to use overrides versus detaching instances.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 5: Variants & Component Properties -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 5: Variants & Component Properties</h2>
+            <p class="text-gray-600 mb-6">Build sophisticated component systems with variants and properties</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Variants System</h4>
+                        <p class="text-gray-700 mb-3">Combine similar components into organized sets:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-layer-group text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Variant Sets:</strong> Group related components (states, sizes, styles)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tags text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Properties:</strong> Define characteristics (Type, State, Size)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-list text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Values:</strong> Specific options (Primary/Secondary, Default/Hover)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-code text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Code Alignment:</strong> Structure mirrors development patterns</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Component Properties</h4>
+                        <p class="text-gray-700 mb-3">Enhance flexibility with property types:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-toggle-on text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Boolean:</strong> Toggle layers on/off (icon visibility)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-font text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Text:</strong> Customize text content (button labels)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-exchange-alt text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Instance Swap:</strong> Replace nested components (icons)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sliders-h text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Exposed Properties:</strong> Control nested component settings</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Naming & Organization</h4>
+                        <p class="text-gray-700 mb-3">Best practices for variant management:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-slash text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Slash Naming:</strong> "Button/Primary/Default" auto-creates properties</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-pencil-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Meaningful Labels:</strong> Rename "Variant" to "State" for clarity</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-cube text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Default Values:</strong> Set sensible defaults for properties</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-stream text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Logical Ordering:</strong> Arrange properties for intuitive use</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Variant Property Types</h4>
+                    <table class="property-table">
+                        <thead>
+                            <tr>
+                                <th>Property Type</th>
+                                <th>Use Case</th>
+                                <th>Example</th>
+                                <th>Benefit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Boolean</td>
+                                <td>Toggle visibility of elements</td>
+                                <td>Show/hide icons</td>
+                                <td>Reduces variant count</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Text</td>
+                                <td>Customize text content</td>
+                                <td>Button labels, headings</td>
+                                <td>Flexible content</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Instance Swap</td>
+                                <td>Replace nested components</td>
+                                <td>Different icons in buttons</td>
+                                <td>Component reusability</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Variant</td>
+                                <td>Organize component states</td>
+                                <td>Default/Hover/Active states</td>
+                                <td>Structured organization</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Variant Sets</h4>
+                            <p class="text-gray-700">Design buttons in different states (Default, Hover, Active, Disabled). Select all and click "Combine as variants" to create a single component set.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Define Properties</h4>
+                            <p class="text-gray-700">Add variant properties like "Type" (Primary/Secondary) and "State" (Default/Hover/Pressed/Disabled). Each variant becomes a unique combination.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Implement Slash Naming</h4>
+                            <p class="text-gray-700">Use naming like "Button/Primary/Default" to auto-create properties. Double-click property names in the sidebar to rename them for clarity.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Add Component Properties</h4>
+                            <p class="text-gray-700">Enhance your button with Boolean properties to toggle icons, Text properties for labels, and Instance Swap properties for different icons.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Test Property Functionality</h4>
+                            <p class="text-gray-700">Create instances and test all property types. Verify that Boolean toggles work, text can be customized, and instance swapping functions correctly.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Variant Organization Example</h4>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-blue-500 text-white p-2 rounded">Primary/Default</div>
+                            <div class="bg-blue-600 text-white p-2 rounded">Primary/Hover</div>
+                            <div class="bg-blue-700 text-white p-2 rounded">Primary/Active</div>
+                            <div class="bg-gray-400 text-white p-2 rounded">Primary/Disabled</div>
+                            <div class="bg-white border border-gray-300 p-2 rounded">Secondary/Default</div>
+                            <div class="bg-gray-100 border border-gray-300 p-2 rounded">Secondary/Hover</div>
+                            <div class="bg-gray-200 border border-gray-300 p-2 rounded">Secondary/Active</div>
+                            <div class="bg-gray-100 border border-gray-300 text-gray-400 p-2 rounded">Secondary/Disabled</div>
+                        </div>
+                        <div class="text-center mt-2 text-sm text-gray-600">
+                            2 Types × 4 States = 8 Variants in One Component Set
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Build a Comprehensive Button System</h4>
+                <p class="text-gray-700 mb-4">Create a complete button component system with variants and properties:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Design buttons for Primary, Secondary, and Tertiary types.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Create states for Default, Hover, Active, and Disabled.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Add sizes: Small, Medium, and Large variations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Combine all into a variant set with Type, State, and Size properties.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Add Boolean properties to toggle left and right icons.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Implement Instance Swap properties for different icon options.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Test the complete system by creating instances and customizing all properties.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should be able to create sophisticated variant systems that combine multiple properties, understand how to use component properties effectively, and know how to structure complex component sets for maximum flexibility.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson 6: Nested Components & Complex Structures -->
+        <div class="lesson-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Lesson 6: Nested Components & Complex Structures</h2>
+            <p class="text-gray-600 mb-6">Build modular UI systems with nested components and slot-based architecture</p>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Key Concepts</h3>
+                
+                <div class="tool-feature-grid">
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Nested Components</h4>
+                        <p class="text-gray-700 mb-3">Building complex elements from simpler ones:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-cubes text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Building Blocks:</strong> Use small components inside larger ones</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-link text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Linked Updates:</strong> Changes propagate through nested instances</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sitemap text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>Hierarchical Structure:</strong> Controlled component relationships</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-code-branch text-purple-500 mt-1 mr-2"></i>
+                                <span><strong>React-like Composition:</strong> Similar to component composition in code</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Slot-Based Design</h4>
+                        <p class="text-gray-700 mb-3">Create flexible placeholder structures:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-square text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Placeholder Frames:</strong> Empty containers for dynamic content</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-puzzle-piece text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Content Insertion:</strong> Swap slots with any component instance</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-object-group text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Web Component Pattern:</strong> Similar to slot patterns in modern frameworks</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-vector-square text-green-500 mt-1 mr-2"></i>
+                                <span><strong>Structured Flexibility:</strong> Maintain layout while allowing customization</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-feature-card">
+                        <h4 class="font-bold text-gray-800 mb-3">Exposed Properties</h4>
+                        <p class="text-gray-700 mb-3">Control nested components from parent level:</p>
+                        <ul class="text-gray-700 text-sm space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-eye text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Visibility Control:</strong> Toggle nested elements directly</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-exchange-alt text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Instance Management:</strong> Swap nested components easily</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sliders-h text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Property Exposure:</strong> Bring child controls to parent interface</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-stream text-cyan-500 mt-1 mr-2"></i>
+                                <span><strong>Variant Reduction:</strong> Fewer variants needed with exposed properties</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="component-diagram">
+                    <h4 class="font-bold text-gray-800 mb-3">Nested Component Architecture</h4>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="text-center mb-4">
+                            <div class="inline-block bg-blue-100 border-2 border-blue-300 rounded-lg px-4 py-2 mb-2">
+                                <div class="font-bold">Card Component</div>
+                                <div class="text-sm text-gray-600">Parent Component</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="bg-green-100 border border-green-300 rounded p-2">
+                                <div class="font-medium">Header Slot</div>
+                                <div class="text-xs text-gray-600">Accepts any component</div>
+                            </div>
+                            <div class="bg-yellow-100 border border-yellow-300 rounded p-2">
+                                <div class="font-medium">Body Slot</div>
+                                <div class="text-xs text-gray-600">Accepts any component</div>
+                            </div>
+                            <div class="bg-red-100 border border-red-300 rounded p-2">
+                                <div class="font-medium">Footer Slot</div>
+                                <div class="text-xs text-gray-600">Accepts any component</div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4 text-sm text-gray-600">
+                            Each slot can be filled with different content while maintaining card structure
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Hands-On Exercises</h3>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Create Nested Components</h4>
+                            <p class="text-gray-700">Build a base Logo component and a Card component. Place a Logo instance inside the Card to create a nested structure. Test linked updates by modifying the master Logo.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Expose Nested Properties</h4>
+                            <p class="text-gray-700">In the parent Card component, use "Expose properties from nested instances" to bring nested component controls to the parent's Properties panel.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Implement Slot-Based Design</h4>
+                            <p class="text-gray-700">Add empty frames (slots) inside a Modal component for Header, Body, and Footer. Designers can then swap these slots with any content instances.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Apply Best Practices</h4>
+                            <p class="text-gray-700">Clearly name nested frames (Header, Body, Footer). Use Auto Layout or constraints for flexible layouts. Document slot usage for team members.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Optimize Variant Count</h4>
+                            <p class="text-gray-700">Replace multiple variants with a single base variant that uses exposed properties and slots. Test how this reduces component library complexity.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">Before & After: Variant Optimization</h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                            <h5 class="font-bold text-red-800 mb-2">Before: Multiple Variants</h5>
+                            <ul class="text-red-700 text-sm space-y-1">
+                                <li>Card with icon A</li>
+                                <li>Card with icon B</li>
+                                <li>Card with icon C</li>
+                                <li>Card without icon</li>
+                                <li>Card with button</li>
+                                <li>Card without button</li>
+                            </ul>
+                            <div class="mt-2 text-xs text-red-600">6+ variants needed</div>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                            <h5 class="font-bold text-green-800 mb-2">After: Single Variant + Properties</h5>
+                            <ul class="text-green-700 text-sm space-y-1">
+                                <li>One Card component</li>
+                                <li>Icon: Instance Swap property</li>
+                                <li>Show Icon: Boolean property</li>
+                                <li>Show Button: Boolean property</li>
+                                <li>Button Text: Text property</li>
+                            </ul>
+                            <div class="mt-2 text-xs text-green-600">1 variant covers all cases</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Exercise</h3>
+                <h4 class="font-bold text-gray-800 mb-2">Build a Modular Card System</h4>
+                <p class="text-gray-700 mb-4">Create a flexible card component system using nested components and slot-based architecture:</p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p class="text-gray-700">Design a base Card component with Header, Body, and Footer slots.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p class="text-gray-700">Create separate components for different header types (with icon, without icon, with action button).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p class="text-gray-700">Build various body content components (text only, with image, with list).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <p class="text-gray-700">Design footer variations (single button, multiple buttons, link).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <p class="text-gray-700">Use Instance Swap properties to allow different header/body/footer combinations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div>
+                            <p class="text-gray-700">Add Boolean properties to toggle optional elements (dividers, shadows).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div>
+                            <p class="text-gray-700">Test the system by creating multiple card variations from the single component.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box mt-4">
+                    <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-check-circle mr-2"></i> Success Criteria</h4>
+                    <p class="text-gray-700">By the end of this exercise, you should understand how to build complex nested component structures, implement slot-based design patterns, use exposed properties effectively, and optimize variant counts for more maintainable design systems.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Week 2 Project -->
+        <div class="project-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Week 2 Project: UI Component Library</h2>
+            
+            <div class="concept-section">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Project Brief</h3>
+                <p class="text-gray-700 mb-4">
+                    Build a comprehensive UI component library using components, variants, and nested structures. Create a set of reusable components that form the foundation of a scalable design system.
+                </p>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Button System</h4>
+                            <p class="text-gray-700">Create Primary, Secondary, and Tertiary button types with Default, Hover, Active, and Disabled states. Include Small, Medium, and Large sizes. Use Boolean properties for icons and Instance Swap for different icons.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Form Elements</h4>
+                            <p class="text-gray-700">Build input fields, textareas, selects, and checkboxes with Normal, Focused, and Error states. Use variants for different sizes and properties for placeholder text and validation messages.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Card Components</h4>
+                            <p class="text-gray-700">Design flexible card components with Header, Body, and Footer slots. Use nested components and exposed properties to allow various content combinations without creating multiple variants.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Navigation Elements</h4>
+                            <p class="text-gray-700">Create navigation bars with logo, menu items, and action button slots. Build breadcrumb and pagination components with variant states.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-1">Organization & Structure</h4>
+                            <p class="text-gray-700">Organize components by type on separate pages (Buttons, Forms, Cards, Navigation). Use consistent slash naming and clear descriptions. Ensure all components are easily discoverable and well-documented.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 mt-6">
+                    <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded">Components</span>
+                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Variants</span>
+                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Properties</span>
+                    <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">Nested Structures</span>
+                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Slot-Based Design</span>
+                </div>
+                
+                <div class="flex justify-between items-center mt-6">
+                    <span class="text-sm text-gray-600">Estimated time: 4 hours</span>
+                </div>
+            </div>
+            
+            <div class="tip-box mt-6">
+                <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-lightbulb mr-2"></i> Project Tips</h4>
+                <p class="text-gray-700">Focus on creating components that are truly reusable and flexible. Use properties and slots to maximize component utility while minimizing variant count. The resulting library should enable designers to build consistent interfaces quickly by combining and customizing your components.</p>
+            </div>
+        </div>
+        
+        <!-- Learning Outcomes -->
+        <div class="learning-outcome">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">By the end of Week 2, you'll be able to:</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Create reusable master components and instances, using overrides for customization or detaching when needed</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Build robust variant systems that combine multiple properties (states, types, sizes) in one component set with clear naming conventions</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Apply Figma component properties (Boolean, Text, Instance Swap) to expose and manage customizable options within single components</span>
+                    </div>
+                    <div class="outcome-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Design nested component hierarchies using building-block components and slot placeholders, enabling dynamic content and modular UI structures</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
+                <h4 class="font-bold text-green-800 mb-2"><i class="fas fa-graduation-cap mr-2"></i> Week 2 Completion</h4>
+                <p class="text-green-700">Congratulations! You've completed Week 2 of Figma Mastery. You now have advanced skills in creating reusable components, building variant systems, and designing complex nested structures. These skills form the foundation of professional design systems used by top product teams.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity to skill badges
+        document.querySelectorAll('.skill-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                const skillName = this.textContent.trim();
+                alert(`You've selected: ${skillName}. This skill will be developed throughout Week 2.`);
+            });
+        });
+        
+        // Simple progress tracking
+        let completedLessons = 0;
+        const totalLessons = 3;
+        
+        document.querySelectorAll('.lesson-card').forEach(lesson => {
+            lesson.addEventListener('click', function() {
+                if (!this.classList.contains('completed')) {
+                    this.classList.add('completed');
+                    completedLessons++;
+                    
+                    if (completedLessons === totalLessons) {
+                        alert('Congratulations! You have completed all lessons for Week 2. You can now proceed to the Week 2 Project.');
+                    } else {
+                        alert(`Lesson marked as completed! Progress: ${completedLessons}/${totalLessons} lessons completed.`);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

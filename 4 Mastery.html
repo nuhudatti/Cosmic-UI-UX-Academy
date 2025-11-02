@@ -1,0 +1,3187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX/UI Mastery - Specialization & Real-World Application</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library for animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Three.js for 3D elements -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --future: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --gradient: linear-gradient(135deg, #06b6d4 0%, #10b981 50%, #8b5cf6 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #f5f3ff 50%, #fef7ed 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .futuristic-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 48px;
+            margin: 32px 0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .futuristic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .module-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .card-primary {
+            border-top: 6px solid var(--primary);
+        }
+        
+        .card-secondary {
+            border-top: 6px solid var(--secondary);
+        }
+        
+        .card-accent {
+            border-top: 6px solid var(--accent);
+        }
+        
+        .card-future {
+            border-top: 6px solid var(--future);
+        }
+        
+        .progress-container {
+            background: #e5e7eb;
+            border-radius: 12px;
+            height: 12px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 12px;
+            transition: width 0.5s ease;
+        }
+        
+        .interactive-exercise {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 32px;
+            margin: 32px 0;
+            border-left: 6px solid var(--primary);
+        }
+        
+        .quiz-option {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: #e0f2fe;
+        }
+        
+        .quiz-option.correct {
+            border-color: var(--secondary);
+            background: #dcfce7;
+        }
+        
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+        
+        .side-nav {
+            position: sticky;
+            top: 100px;
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+        
+        .nav-item {
+            padding: 14px 18px;
+            margin: 6px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+        
+        .nav-item:hover {
+            background: #f3f4f6;
+            color: var(--primary);
+        }
+        
+        .nav-item.active {
+            background: #e0f2fe;
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .badge-primary {
+            background: #e0f2fe;
+            color: var(--primary);
+        }
+        
+        .badge-secondary {
+            background: #d1fae5;
+            color: var(--secondary);
+        }
+        
+        .badge-accent {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .badge-future {
+            background: #e0e7ff;
+            color: var(--future);
+        }
+        
+        .completion-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(6, 182, 212, 0.4);
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        
+        .project-submission {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border: 2px dashed #cbd5e1;
+        }
+        
+        .submission-area {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            margin: 16px 0;
+        }
+        
+        .marking-area {
+            background: #f0f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #bae6fd;
+            margin: 16px 0;
+        }
+        
+        .marking-criteria {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .score-display {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 10px;
+        }
+        
+        .hero-section {
+            background: var(--gradient);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .tool-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: white;
+        }
+        
+        .icon-primary {
+            background: var(--primary);
+        }
+        
+        .icon-secondary {
+            background: var(--secondary);
+        }
+        
+        .icon-accent {
+            background: var(--accent);
+        }
+        
+        .icon-future {
+            background: var(--future);
+        }
+        
+        .floating-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            transform: translateY(100px);
+            opacity: 0;
+        }
+        
+        .floating-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .download-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .download-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+        
+        .certificate-preview {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .certificate-preview:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%2306b6d4" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .certificate-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .certificate-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            margin-bottom: 30px;
+        }
+        
+        .certificate-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 20px 0;
+            padding: 10px 0;
+            border-top: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .certificate-date {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-top: 20px;
+        }
+        
+        .certificate-seal {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-size: 2rem;
+            border: 4px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .specialization-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .specialization-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ai-demo {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .vr-preview {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+        
+        .collaboration-tool {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .portfolio-showcase {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .career-resource {
+            background: #f0f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            border: 1px solid #bae6fd;
+        }
+        
+        .capstone-project {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .mentor-section {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .mentor-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .ai-chat {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .chat-message {
+            margin: 16px 0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            max-width: 80%;
+        }
+        
+        .user-message {
+            background: #e0f2fe;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .ai-message {
+            background: #f1f5f9;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .chat-input {
+            display: flex;
+            margin-top: 16px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px 0 0 12px;
+            outline: none;
+        }
+        
+        .chat-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+        }
+        
+        .floating-ai {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-ai:hover {
+            transform: scale(1.1);
+        }
+        
+        .ai-panel {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 998;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .ai-panel.active {
+            display: flex;
+        }
+        
+        .ai-header {
+            background: var(--gradient);
+            color: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .ai-content {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(6, 182, 212, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0);
+            }
+        }
+        
+        .hologram-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hologram-effect::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.8) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            animation: hologram 3s infinite linear;
+        }
+        
+        @keyframes hologram {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(30deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(30deg);
+            }
+        }
+        
+        .glow {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+        
+        .neural-network {
+            position: relative;
+            height: 200px;
+            background: #1a202c;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .neuron {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+        
+        .connection {
+            position: absolute;
+            height: 2px;
+            background: rgba(6, 182, 212, 0.5);
+            transform-origin: 0 0;
+        }
+        
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+             /* Home Button */
+        .home-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(10, 15, 46, 0.7);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(96, 130, 182, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .home-icon:hover {
+            transform: scale(1.1);
+            background: rgba(74, 30, 109, 0.7);
+            border-color: var(--nigeria-green);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+        }
+       
+        
+
+    </style>
+</head>
+<body class="relative">
+        <!-- Home Button -->
+    <a href="./index.html#path" class="home-icon">
+        <i class="fas fa-home text-xl text-blue-300"></i>
+    </a>
+    <!-- Floating AI Assistant -->
+    <div class="floating-ai pulse" id="ai-assistant">
+        <i class="fas fa-robot"></i>
+    </div>
+    
+    <div class="ai-panel" id="ai-panel">
+        <div class="ai-header">
+            <h3 class="font-bold">AI Design Assistant</h3>
+            <button id="close-ai"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="ai-content" id="ai-chat">
+            <div class="chat-message ai-message">
+                <p>Hello! I'm your AI design assistant. I can help you with design challenges, provide feedback, or answer questions about the course material. How can I assist you today?</p>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="ai-input" placeholder="Ask me anything about design...">
+            <button id="ai-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    
+    <!-- Floating Notification -->
+    <div id="notification" class="floating-notification">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="notification-text">Progress saved successfully!</span>
+    </div>
+    
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Side Navigation -->
+            <div class="lg:col-span-1">
+                <div class="side-nav">
+                    <h3 class="font-bold text-lg mb-4 text-gray-800">UX/UI Mastery</h3>
+                    <div class="nav-item active" data-target="overview">Course Overview</div>
+                    <div class="nav-item" data-target="specializations">Industry Specializations</div>
+                    <div class="nav-item" data-target="emerging-trends">Emerging Trends</div>
+                    <div class="nav-item" data-target="collaboration">Team Collaboration</div>
+                    <div class="nav-item" data-target="portfolio">Portfolio & Career</div>
+                    <div class="nav-item" data-target="capstone">Capstone Project</div>
+                    <div class="nav-item" data-target="quiz">Knowledge Check</div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold text-sm mb-2 text-gray-600">Your Progress</h4>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Mastery Completion</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">Complete all sections to achieve mastery</p>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold text-sm mb-2 text-gray-600">Your Scores</h4>
+                        <div class="text-sm space-y-1">
+                            <div class="flex justify-between">
+                                <span>Specializations:</span>
+                                <span id="quiz-score-1">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Emerging Trends:</span>
+                                <span id="quiz-score-2">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Collaboration:</span>
+                                <span id="quiz-score-3">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Portfolio & Career:</span>
+                                <span id="quiz-score-4">Not taken</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Final Assessment:</span>
+                                <span id="quiz-score-5">Not taken</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold text-sm mb-2 text-gray-600">Course Data</h4>
+                        <div class="flex space-x-2">
+                            <button id="save-progress" class="flex-1 px-3 py-2 bg-cyan-100 hover:bg-cyan-200 text-cyan-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-save mr-1"></i> Save
+                            </button>
+                            <button id="load-progress" class="flex-1 px-3 py-2 bg-green-100 hover:bg-green-200 text-green-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-download mr-1"></i> Load
+                            </button>
+                            <button id="reset-progress" class="flex-1 px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-undo mr-1"></i> Reset
+                            </button>
+                        </div>
+                        <div class="mt-3">
+                            <button id="export-data" class="w-full px-3 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 text-sm font-medium rounded-lg transition-colors">
+                                <i class="fas fa-file-export mr-1"></i> Export Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="lg:col-span-3">
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-white bg-opacity-20 text-white text-3xl mb-6">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">UX/UI Mastery</h1>
+                    <p class="text-xl max-w-3xl mx-auto mb-6 opacity-90">
+                        Specialization & Real-World Application for Expert Designers
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="badge badge-primary"><i class="fas fa-clock mr-1"></i> 8 Weeks</span>
+                        <span class="badge badge-secondary"><i class="fas fa-signal mr-1"></i> Expert Level</span>
+                        <span class="badge badge-accent"><i class="fas fa-tasks mr-1"></i> 2 Projects</span>
+                        <span class="badge badge-future"><i class="fas fa-star mr-1"></i> 5 Quizzes</span>
+                    </div>
+                </div>
+                
+                <!-- Course Overview -->
+                <section id="overview" class="content-section active">
+                    <div class="futuristic-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Achieve Mastery in UX/UI Design</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            This mastery-level course transforms experienced designers into industry leaders through specialization, emerging technology integration, and real-world application. You'll develop expertise in specific domains, master cutting-edge tools, and build a professional portfolio that stands out.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-bullseye text-cyan-500 mr-3"></i> What You'll Master
+                                </h3>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Industry specializations (healthcare, finance, e-commerce, etc.)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Emerging trends (AI, VR/AR, voice interfaces)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Advanced team collaboration and leadership</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Portfolio development and career advancement</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Real-world client and stakeholder management</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                        <span>Mentorship and thought leadership</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-tasks text-green-500 mr-3"></i> Course Projects
+                                </h3>
+                                <div class="mb-6">
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Capstone Project</h4>
+                                    <p class="text-gray-700 mb-3">
+                                        Solve a real-world design challenge in your chosen specialization, from research to implementation.
+                                    </p>
+                                    <span class="badge badge-primary">Week 1-6</span>
+                                    <span class="badge badge-accent">60 points</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Professional Portfolio</h4>
+                                    <p class="text-gray-700 mb-3">
+                                        Develop a comprehensive portfolio showcasing your expertise and specialization.
+                                    </p>
+                                    <span class="badge badge-primary">Week 7-8</span>
+                                    <span class="badge badge-accent">40 points</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="module-card card-future">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Mastery Journey</h3>
+                            <div class="grid md:grid-cols-3 gap-8 text-center">
+                                <div>
+                                    <div class="tool-icon icon-primary">
+                                        <i class="fas fa-stethoscope"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Specialize</h4>
+                                    <p class="text-gray-700">
+                                        Develop deep expertise in your chosen industry domain.
+                                    </p>
+                                </div>
+                                <div>
+                                    <div class="tool-icon icon-secondary">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Innovate</h4>
+                                    <p class="text-gray-700">
+                                        Master emerging technologies and design trends.
+                                    </p>
+                                </div>
+                                <div>
+                                    <div class="tool-icon icon-accent">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2 text-lg">Lead</h4>
+                                    <p class="text-gray-700">
+                                        Build your professional brand and career trajectory.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Integration Preview -->
+                        <div class="mt-10 p-6 bg-gradient-to-r from-cyan-50 to-purple-50 rounded-2xl border border-cyan-200">
+                            <h3 class="text-xl font-bold text-cyan-800 mb-3 flex items-center">
+                                <i class="fas fa-robot mr-2"></i> AI-Powered Learning
+                            </h3>
+                            <p class="text-cyan-700 mb-4">
+                                This course includes an AI design assistant that provides personalized feedback, answers questions, and helps you solve complex design challenges.
+                            </p>
+                            <div class="flex items-center">
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-gray-800 mb-2">Try the AI Assistant</h4>
+                                    <p class="text-gray-600 text-sm">Click the floating AI icon to get instant help with any design challenge.</p>
+                                </div>
+                                <div class="neural-network" id="neural-network">
+                                    <!-- Neural network visualization will be generated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10 p-6 bg-cyan-50 rounded-2xl border border-cyan-200">
+                            <h3 class="text-xl font-bold text-cyan-800 mb-3 flex items-center">
+                                <i class="fas fa-info-circle mr-2"></i> Course Completion & Certification
+                            </h3>
+                            <p class="text-cyan-700 mb-4">
+                                To earn your Mastery certificate:
+                            </p>
+                            <ul class="text-cyan-700 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Complete all modules</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Pass quizzes with 85%+</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Submit capstone project and portfolio</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Overall 90%+</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Industry Specializations Section -->
+                <section id="specializations" class="content-section hidden">
+                    <div class="futuristic-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Industry Specializations</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Develop deep expertise in specific industry domains. Each specialization has unique challenges, user needs, and design considerations.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="specialization-card">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-stethoscope text-cyan-500 mr-3"></i> Healthcare
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Design for medical professionals, patients, and healthcare systems with emphasis on accessibility, data visualization, and critical decision-making.
+                                </p>
+                                
+                                <div class="mb-4">
+                                    <h4 class="font-bold text-gray-800 mb-2">Key Considerations</h4>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-cyan-500 mt-1 mr-2 text-xs"></i>
+                                            <span>HIPAA compliance and data security</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-cyan-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Accessibility for diverse abilities</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-cyan-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Medical data visualization</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-cyan-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Emergency use scenarios</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">8 modules</span>
+                                    <button class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white font-medium">
+                                        Select Specialization
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="specialization-card">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-university text-green-500 mr-3"></i> Finance
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Create secure, trustworthy financial interfaces for banking, investing, and personal finance management.
+                                </p>
+                                
+                                <div class="mb-4">
+                                    <h4 class="font-bold text-gray-800 mb-2">Key Considerations</h4>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-green-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Security and fraud prevention</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-green-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Regulatory compliance (GDPR, PCI DSS)</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-green-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Complex data visualization</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-green-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Trust and transparency</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">7 modules</span>
+                                    <button class="px-4 py-2 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium">
+                                        Select Specialization
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="specialization-card">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-shopping-cart text-amber-500 mr-3"></i> E-Commerce
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Design conversion-optimized shopping experiences that balance business goals with user needs.
+                                </p>
+                                
+                                <div class="mb-4">
+                                    <h4 class="font-bold text-gray-800 mb-2">Key Considerations</h4>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-amber-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Conversion rate optimization</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-amber-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Personalization and recommendations</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-amber-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Checkout flow optimization</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-amber-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Mobile shopping experience</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">6 modules</span>
+                                    <button class="px-4 py-2 bg-amber-500 hover:bg-amber-600 rounded-lg text-white font-medium">
+                                        Select Specialization
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="specialization-card">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-graduation-cap text-purple-500 mr-3"></i> EdTech
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Create engaging learning experiences that adapt to different learning styles and educational goals.
+                                </p>
+                                
+                                <div class="mb-4">
+                                    <h4 class="font-bold text-gray-800 mb-2">Key Considerations</h4>
+                                    <ul class="text-gray-700 space-y-1 text-sm">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-purple-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Learning science principles</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-purple-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Accessibility and inclusion</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-purple-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Gamification and engagement</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-circle text-purple-500 mt-1 mr-2 text-xs"></i>
+                                            <span>Progress tracking and feedback</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">7 modules</span>
+                                    <button class="px-4 py-2 bg-purple-500 hover:bg-purple-600 rounded-lg text-white font-medium">
+                                        Select Specialization
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Choosing Your Specialization
+                            </h3>
+                            <p class="text-amber-700 mb-4">
+                                Consider your interests, career goals, and the market demand when selecting a specialization. You can change your focus during the first two weeks of the course.
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Market Demand</h4>
+                                    <p class="text-sm">Healthcare and FinTech have high demand and competitive salaries.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Personal Interest</h4>
+                                    <p class="text-sm">Choose a domain that aligns with your passions for long-term satisfaction.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Specialization Quiz -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-brain text-cyan-500 mr-3"></i> Specialization Assessment
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Discover which specialization might be the best fit for your skills and interests:
+                            </p>
+                            
+                            <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                <div id="specialization-quiz">
+                                    <div class="quiz-step active" data-step="1">
+                                        <p class="font-bold text-gray-800 mb-4 text-lg">1. What type of problems do you enjoy solving most?</p>
+                                        <div class="space-y-3">
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="1" data-answer="healthcare">Complex problems with high stakes and precision requirements</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="1" data-answer="finance">Problems involving data, security, and building trust</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="1" data-answer="ecommerce">Problems related to user behavior and conversion optimization</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="1" data-answer="edtech">Problems focused on learning, engagement, and skill development</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="quiz-step hidden" data-step="2">
+                                        <p class="font-bold text-gray-800 mb-4 text-lg">2. What is your preferred working environment?</p>
+                                        <div class="space-y-3">
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="2" data-answer="healthcare">Highly regulated with strict compliance requirements</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="2" data-answer="finance">Fast-paced with focus on security and performance</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="2" data-answer="ecommerce">Data-driven with A/B testing and optimization focus</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="2" data-answer="edtech">Creative and experimental with focus on engagement</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="quiz-step hidden" data-step="3">
+                                        <p class="font-bold text-gray-800 mb-4 text-lg">3. Which user group do you most want to design for?</p>
+                                        <div class="space-y-3">
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="3" data-answer="healthcare">Medical professionals and patients</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="3" data-answer="finance">Bankers, investors, and everyday consumers</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="3" data-answer="ecommerce">Shoppers and online retailers</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="3" data-answer="edtech">Students, teachers, and lifelong learners</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="quiz-step hidden" data-step="4">
+                                        <p class="font-bold text-gray-800 mb-4 text-lg">4. What type of impact do you want to make?</p>
+                                        <div class="space-y-3">
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="4" data-answer="healthcare">Improving health outcomes and saving lives</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="4" data-answer="finance">Enabling financial security and inclusion</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="4" data-answer="ecommerce">Creating seamless shopping experiences</button>
+                                            <button class="quiz-option specialization-option w-full text-left" data-question="4" data-answer="edtech">Transforming how people learn and grow</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="quiz-step hidden" data-step="5">
+                                        <div id="specialization-results" class="text-center">
+                                            <h4 class="text-xl font-bold text-green-800 mb-3">Your Recommended Specialization</h4>
+                                            <div class="p-5 bg-green-50 rounded-xl border border-green-200 mb-4">
+                                                <h5 class="text-2xl font-bold text-gray-800 mb-2" id="recommended-specialization">Healthcare</h5>
+                                                <p class="text-gray-700" id="specialization-description">Based on your answers, you would excel in healthcare design where precision and impact matter most.</p>
+                                            </div>
+                                            <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="specializations">
+                                                Save My Recommendation
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-6 flex justify-between">
+                                    <button class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg text-gray-700 font-medium prev-step hidden" id="prev-step">
+                                        Previous
+                                    </button>
+                                    <button class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white font-medium next-step ml-auto" id="next-step">
+                                        Next
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Emerging Trends Section -->
+                <section id="emerging-trends" class="content-section hidden">
+                    <div class="futuristic-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Emerging Trends</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Stay ahead of the curve by mastering the technologies and approaches that will define the future of UX/UI design.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-robot text-cyan-500 mr-3"></i> AI & Machine Learning
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Design intelligent interfaces that learn from user behavior, provide personalized experiences, and automate complex tasks.
+                                </p>
+                                
+                                <div class="ai-demo">
+                                    <h4 class="font-bold text-gray-800 mb-4">AI-Powered Design Assistant</h4>
+                                    <div class="ai-chat" id="trends-ai-chat">
+                                        <div class="chat-message ai-message">
+                                            <p>I can help generate design ideas based on your constraints. Try asking me something like "Create a login screen for a healthcare app that prioritizes accessibility"</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-input">
+                                        <input type="text" id="trends-ai-input" placeholder="Ask for design ideas...">
+                                        <button id="trends-ai-send"><i class="fas fa-paper-plane"></i></button>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">AI Design Applications</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-magic text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Personalized user experiences</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-brain text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Predictive interfaces</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-cogs text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Automated design systems</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-chart-line text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Data-driven design decisions</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-vr-cardboard text-green-500 mr-3"></i> VR/AR & Spatial Design
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Create immersive experiences for virtual and augmented reality that consider 3D space, motion, and physical interaction.
+                                </p>
+                                
+                                <div class="vr-preview">
+                                    <div class="absolute top-0 left-0 right-0 bottom-0 flex items-center justify-center">
+                                        <div class="text-center">
+                                            <i class="fas fa-vr-cardboard text-4xl text-gray-400 mb-4"></i>
+                                            <p class="text-gray-500">VR/AR Design Environment</p>
+                                            <p class="text-sm text-gray-400 mt-2">(Interactive preview would appear here)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Spatial Design Principles</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-arrows-alt text-green-500 mt-1 mr-3"></i>
+                                        <span>3D spatial relationships</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-route text-green-500 mt-1 mr-3"></i>
+                                        <span>Wayfinding in virtual spaces</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-hands text-green-500 mt-1 mr-3"></i>
+                                        <span>Gesture-based interactions</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-eye text-green-500 mt-1 mr-3"></i>
+                                        <span>Depth perception and scale</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-accent">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-microphone-alt text-amber-500 mr-3"></i> Voice & Conversational UI
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Design for voice-activated interfaces and chatbots that enable natural, conversational interactions.
+                                </p>
+                                
+                                <div class="ai-demo">
+                                    <h4 class="font-bold text-gray-800 mb-4">Voice Interface Simulator</h4>
+                                    <div class="p-4 bg-gray-100 rounded-lg mb-4">
+                                        <div class="flex items-center mb-2">
+                                            <i class="fas fa-microphone text-amber-500 mr-2"></i>
+                                            <span class="font-medium">Voice Assistant</span>
+                                        </div>
+                                        <p id="voice-response" class="text-gray-700">Hello! How can I help you today? Try saying "What's the weather?" or "Set a reminder."</p>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button class="flex-1 px-4 py-2 bg-amber-500 hover:bg-amber-600 rounded-lg text-white font-medium voice-command" data-command="weather">
+                                            <i class="fas fa-cloud-sun mr-2"></i> Weather
+                                        </button>
+                                        <button class="flex-1 px-4 py-2 bg-amber-500 hover:bg-amber-600 rounded-lg text-white font-medium voice-command" data-command="reminder">
+                                            <i class="fas fa-bell mr-2"></i> Reminder
+                                        </button>
+                                        <button class="flex-1 px-4 py-2 bg-amber-500 hover:bg-amber-600 rounded-lg text-white font-medium voice-command" data-command="news">
+                                            <i class="fas fa-newspaper mr-2"></i> News
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Voice Design Considerations</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-comments text-amber-500 mt-1 mr-3"></i>
+                                        <span>Natural language processing</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-brain text-amber-500 mt-1 mr-3"></i>
+                                        <span>Context awareness</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-user-friends text-amber-500 mt-1 mr-3"></i>
+                                        <span>Personality and tone</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-redo text-amber-500 mt-1 mr-3"></i>
+                                        <span>Error handling and recovery</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-future">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-mobile text-purple-500 mr-3"></i> Ambient & Ubiquitous Computing
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Design for environments where computing is everywhere but nowhere visible, creating seamless experiences across devices and contexts.
+                                </p>
+                                
+                                <div class="p-4 bg-gray-100 rounded-lg mb-4">
+                                    <h4 class="font-bold text-gray-800 mb-2">Smart Home Scenario</h4>
+                                    <p class="text-gray-700 text-sm">As you arrive home, your lights adjust automatically, temperature sets to your preference, and your evening playlist begins - all without any explicit commands.</p>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Ambient Design Principles</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-eye-slash text-purple-500 mt-1 mr-3"></i>
+                                        <span>Calm technology</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-sync-alt text-purple-500 mt-1 mr-3"></i>
+                                        <span>Seamless cross-device experiences</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-user-clock text-purple-500 mt-1 mr-3"></i>
+                                        <span>Context-aware automation</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-shield-alt text-purple-500 mt-1 mr-3"></i>
+                                        <span>Privacy by design</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Future-Proofing Your Skills
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Continuous Learning</h4>
+                                    <p class="text-sm">Stay updated with industry trends through conferences, blogs, and online communities.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Experiment & Prototype</h4>
+                                    <p class="text-sm">Try new technologies through personal projects and experimentation.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Cross-Disciplinary Knowledge</h4>
+                                    <p class="text-sm">Learn about related fields like psychology, computer science, and business.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Build a Network</h4>
+                                    <p class="text-sm">Connect with professionals working on emerging technologies.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Emerging Trends Quiz -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-vial text-cyan-500 mr-3"></i> Emerging Trends Quiz
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Test your knowledge of emerging design trends and technologies:
+                            </p>
+                            
+                            <div class="space-y-8">
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">1. What is a key consideration when designing voice user interfaces?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option trends-option" data-question="1" data-answer="personality">Personality and tone</button>
+                                        <button class="quiz-option trends-option" data-question="1" data-answer="colors">Color scheme</button>
+                                        <button class="quiz-option trends-option" data-question="1" data-answer="animation">Complex animations</button>
+                                        <button class="quiz-option trends-option" data-question="1" data-answer="typography">Typography hierarchy</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Personality and tone are crucial for voice interfaces to feel natural and engaging.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">2. Which principle is most important for ambient computing?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option trends-option" data-question="2" data-answer="calm">Calm technology</button>
+                                        <button class="quiz-option trends-option" data-question="2" data-answer="bright">Bright colors</button>
+                                        <button class="quiz-option trends-option" data-question="2" data-answer="complex">Complex interfaces</button>
+                                        <button class="quiz-option trends-option" data-question="2" data-answer="manual">Manual controls</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Calm technology minimizes cognitive load by working in the background.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">3. What is a key challenge in VR/AR design?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option trends-option" data-question="3" data-answer="motion">Motion sickness</button>
+                                        <button class="quiz-option trends-option" data-question="3" data-answer="colors">Color contrast</button>
+                                        <button class="quiz-option trends-option" data-question="3" data-answer="loading">Loading times</button>
+                                        <button class="quiz-option trends-option" data-question="3" data-answer="fonts">Font selection</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Motion sickness is a significant challenge in VR that designers must address.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">4. How can AI enhance user experiences?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option trends-option" data-question="4" data-answer="personalization">Personalization</button>
+                                        <button class="quiz-option trends-option" data-question="4" data-answer="complexity">Adding complexity</button>
+                                        <button class="quiz-option trends-option" data-question="4" data-answer="standardization">Standardization</button>
+                                        <button class="quiz-option trends-option" data-question="4" data-answer="limitation">Limiting options</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            AI enables highly personalized experiences by learning from user behavior.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 text-center">
+                                <button class="px-6 py-3 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white font-bold check-answers" data-quiz="trends">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="trends-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Quiz Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="trends-score-text">Your score: <span id="trends-score">0</span>/<span id="trends-total">4</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="trends">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Team Collaboration Section -->
+                <section id="collaboration" class="content-section hidden">
+                    <div class="futuristic-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Team Collaboration & Leadership</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Master the art of collaboration across disciplines, lead design teams, and influence product strategy at the highest levels.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-users text-cyan-500 mr-3"></i> Cross-Functional Collaboration
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Work effectively with engineers, product managers, researchers, and other stakeholders to deliver exceptional products.
+                                </p>
+                                
+                                <div class="collaboration-tool">
+                                    <h4 class="font-bold text-gray-800 mb-4">Team Collaboration Simulation</h4>
+                                    <div class="p-4 bg-gray-100 rounded-lg mb-4">
+                                        <div class="flex items-center mb-3">
+                                            <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center text-white font-bold mr-2">PM</div>
+                                            <div>
+                                                <p class="font-medium">Product Manager</p>
+                                                <p class="text-sm text-gray-600">"We need to launch this feature by next quarter. What's the design timeline?"</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center mb-3">
+                                            <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mr-2">E</div>
+                                            <div>
+                                                <p class="font-medium">Engineer</p>
+                                                <p class="text-sm text-gray-600">"This interaction would be complex to build. Can we simplify it?"</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold mr-2">U</div>
+                                            <div>
+                                                <p class="font-medium">UX Researcher</p>
+                                                <p class="text-sm text-gray-600">"Users are struggling with the current flow. We should address this first."</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <p class="font-medium text-gray-800">How would you respond?</p>
+                                        <button class="quiz-option collaboration-option w-full text-left" data-question="1" data-answer="align">Align on priorities and create a realistic timeline</button>
+                                        <button class="quiz-option collaboration-option w-full text-left" data-question="1" data-answer="push">Push for your original design despite technical constraints</button>
+                                        <button class="quiz-option collaboration-option w-full text-left" data-question="1" data-answer="defer">Defer to the product manager's timeline without discussion</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Successful collaboration involves aligning on priorities and creating realistic plans that consider all perspectives.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Collaboration Strategies</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-comments text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Regular cross-functional meetings</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-tools text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Shared tools and documentation</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-handshake text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Clear roles and responsibilities</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-flag text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Shared goals and success metrics</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-chart-line text-green-500 mr-3"></i> Design Leadership
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Advance from individual contributor to design leader who shapes product strategy, mentors others, and builds design culture.
+                                </p>
+                                
+                                <div class="mentor-section">
+                                    <h4 class="font-bold text-gray-800 mb-4">Mentorship Program</h4>
+                                    <div class="mentor-card">
+                                        <div class="flex items-center mb-3">
+                                            <div class="w-12 h-12 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 flex items-center justify-center text-white font-bold mr-3">SA</div>
+                                            <div>
+                                                <p class="font-medium">Sarah Johnson</p>
+                                                <p class="text-sm text-gray-600">Senior Design Director at TechCorp</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-700 text-sm mb-3">"I specialize in helping designers transition to leadership roles and navigate organizational challenges."</p>
+                                        <div class="flex space-x-2">
+                                            <span class="badge badge-primary">Leadership</span>
+                                            <span class="badge badge-secondary">Strategy</span>
+                                            <span class="badge badge-accent">Career Growth</span>
+                                        </div>
+                                        <button class="w-full mt-3 px-4 py-2 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium">
+                                            Request Mentorship
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Leadership Skills</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-bullhorn text-green-500 mt-1 mr-3"></i>
+                                        <span>Articulating design vision</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-hand-holding-heart text-green-500 mt-1 mr-3"></i>
+                                        <span>Mentoring and developing talent</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-chess-board text-green-500 mt-1 mr-3"></i>
+                                        <span>Strategic thinking and planning</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-comment-dollar text-green-500 mt-1 mr-3"></i>
+                                        <span>Communicating design value to executives</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Effective Collaboration Techniques
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Design Sprints</h4>
+                                    <p class="text-sm">Structured process for solving problems and testing ideas quickly with cross-functional teams.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Critique Culture</h4>
+                                    <p class="text-sm">Establish regular, constructive feedback sessions that improve work and build trust.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Stakeholder Management</h4>
+                                    <p class="text-sm">Identify key stakeholders, understand their perspectives, and communicate effectively.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">DesignOps</h4>
+                                    <p class="text-sm">Streamline design processes, tools, and workflows to improve efficiency and quality.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Collaboration Quiz -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-handshake text-cyan-500 mr-3"></i> Collaboration & Leadership Quiz
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Test your understanding of effective team collaboration and leadership principles:
+                            </p>
+                            
+                            <div class="space-y-8">
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">1. What is the primary goal of a design critique?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option collaboration-quiz-option" data-question="1" data-answer="improve">Improve the work</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="1" data-answer="judge">Judge the designer</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="1" data-answer="showcase">Showcase expertise</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="1" data-answer="entertain">Entertain the team</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            The goal of design critique is to improve the work through constructive feedback.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">2. How should a design leader handle conflicting feedback from stakeholders?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option collaboration-quiz-option" data-question="2" data-answer="synthesize">Synthesize and find common ground</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="2" data-answer="ignore">Ignore conflicting feedback</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="2" data-answer="escalate">Escalate to senior management</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="2" data-answer="side">Side with the highest-ranking stakeholder</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Effective leaders synthesize conflicting feedback to find solutions that address multiple perspectives.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">3. What is a key benefit of cross-functional collaboration?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option collaboration-quiz-option" data-question="3" data-answer="diverse">Diverse perspectives</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="3" data-answer="faster">Faster individual work</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="3" data-answer="simpler">Simpler decision-making</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="3" data-answer="less">Less communication needed</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Cross-functional collaboration brings diverse perspectives that lead to better solutions.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">4. How can design leaders demonstrate the value of design to executives?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option collaboration-quiz-option" data-question="4" data-answer="metrics">Connect design to business metrics</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="4" data-answer="aesthetics">Focus on visual aesthetics</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="4" data-answer="jargon">Use design jargon</button>
+                                        <button class="quiz-option collaboration-quiz-option" data-question="4" data-answer="demand">Demand larger budgets</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Connecting design work to business metrics demonstrates tangible value to executives.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 text-center">
+                                <button class="px-6 py-3 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white font-bold check-answers" data-quiz="collaboration">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="collaboration-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Quiz Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="collaboration-score-text">Your score: <span id="collaboration-score">0</span>/<span id="collaboration-total">4</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="collaboration">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Portfolio & Career Section -->
+                <section id="portfolio" class="content-section hidden">
+                    <div class="futuristic-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Portfolio & Career Building</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Transform your portfolio into a powerful career tool and develop strategies for advancing your design career to leadership positions.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-10">
+                            <div class="module-card card-primary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-briefcase text-cyan-500 mr-3"></i> Portfolio Development
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Create a portfolio that showcases your expertise, tells compelling stories about your work, and demonstrates business impact.
+                                </p>
+                                
+                                <div class="portfolio-showcase">
+                                    <h4 class="font-bold text-gray-800 mb-4">Portfolio Example: Healthcare App Redesign</h4>
+                                    <div class="grid grid-cols-2 gap-4 mb-4">
+                                        <div class="bg-gray-100 rounded-lg h-32 flex items-center justify-center">
+                                            <i class="fas fa-mobile-alt text-gray-400 text-2xl"></i>
+                                        </div>
+                                        <div class="bg-gray-100 rounded-lg h-32 flex items-center justify-center">
+                                            <i class="fas fa-chart-line text-gray-400 text-2xl"></i>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <h5 class="font-bold text-gray-800">Project Highlights</h5>
+                                        <ul class="text-gray-700 text-sm space-y-1">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-cyan-500 mt-1 mr-2 text-xs"></i>
+                                                <span>Reduced patient onboarding time by 40%</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-cyan-500 mt-1 mr-2 text-xs"></i>
+                                                <span>Improved accessibility compliance to WCAG 2.1 AA</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-cyan-500 mt-1 mr-2 text-xs"></i>
+                                                <span>Increased user satisfaction score from 3.2 to 4.7</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Portfolio Best Practices</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-star text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Showcase 3-5 of your best projects</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-chart-bar text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Include measurable results and impact</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-users text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Demonstrate collaboration and process</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-pen-fancy text-cyan-500 mt-1 mr-3"></i>
+                                        <span>Tell compelling stories about your work</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="module-card card-secondary">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-user-tie text-green-500 mr-3"></i> Career Advancement
+                                </h3>
+                                <p class="text-gray-700 mb-4">
+                                    Develop strategies for career growth, from senior designer to leadership roles, and build your professional network.
+                                </p>
+                                
+                                <div class="career-resource">
+                                    <h4 class="font-bold text-gray-800 mb-3">Career Path Options</h4>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between p-3 bg-white rounded-lg border">
+                                            <div>
+                                                <p class="font-medium">Individual Contributor</p>
+                                                <p class="text-sm text-gray-600">Senior Designer → Principal Designer → Design Fellow</p>
+                                            </div>
+                                            <i class="fas fa-arrow-right text-green-500"></i>
+                                        </div>
+                                        <div class="flex items-center justify-between p-3 bg-white rounded-lg border">
+                                            <div>
+                                                <p class="font-medium">Management Track</p>
+                                                <p class="text-sm text-gray-600">Design Lead → Design Manager → Design Director</p>
+                                            </div>
+                                            <i class="fas fa-arrow-right text-green-500"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="career-resource mt-4">
+                                    <h4 class="font-bold text-gray-800 mb-3">Networking Strategy</h4>
+                                    <div class="space-y-2">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                            <span class="text-sm">Attend industry conferences and events</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                            <span class="text-sm">Participate in online design communities</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                            <span class="text-sm">Connect with professionals on LinkedIn</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                            <span class="text-sm">Seek mentorship and offer mentorship</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-gray-800 mb-3 mt-6">Career Growth Strategies</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-bullseye text-green-500 mt-1 mr-3"></i>
+                                        <span>Set clear career goals and development plans</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-comments text-green-500 mt-1 mr-3"></i>
+                                        <span>Seek regular feedback and performance reviews</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-book text-green-500 mt-1 mr-3"></i>
+                                        <span>Continuous learning and skill development</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-network-wired text-green-500 mt-1 mr-3"></i>
+                                        <span>Build a strong professional network</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Interview Preparation
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Portfolio Presentation</h4>
+                                    <p class="text-sm">Practice telling compelling stories about your work that highlight process and impact.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Design Exercises</h4>
+                                    <p class="text-sm">Prepare for whiteboard challenges and take-home design assignments.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Behavioral Questions</h4>
+                                    <p class="text-sm">Develop stories that demonstrate leadership, collaboration, and problem-solving.</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Technical Knowledge</h4>
+                                    <p class="text-sm">Brush up on design principles, tools, and industry trends.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Portfolio & Career Quiz -->
+                        <div class="interactive-exercise mt-10">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-briefcase text-cyan-500 mr-3"></i> Portfolio & Career Quiz
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Test your knowledge of portfolio development and career advancement strategies:
+                            </p>
+                            
+                            <div class="space-y-8">
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">1. What is the most important element to include in a design portfolio?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option career-option" data-question="1" data-answer="process">Your design process and thinking</button>
+                                        <button class="quiz-option career-option" data-question="1" data-answer="awards">Design awards you've won</button>
+                                        <button class="quiz-option career-option" data-question="1" data-answer="tools">All the tools you know how to use</button>
+                                        <button class="quiz-option career-option" data-question="1" data-answer="education">Your educational background</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Employers want to understand your design process and problem-solving approach.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">2. How can you demonstrate the impact of your design work?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option career-option" data-question="2" data-answer="metrics">Business and user metrics</button>
+                                        <button class="quiz-option career-option" data-question="2" data-answer="quotes">Quotes from satisfied users</button>
+                                        <button class="quiz-option career-option" data-question="2" data-answer="aesthetics">Beautiful mockups</button>
+                                        <button class="quiz-option career-option" data-question="2" data-answer="speed">How quickly you delivered</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Business and user metrics provide tangible evidence of your design's impact.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">3. What is a key difference between individual contributor and management career paths?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option career-option" data-question="3" data-answer="scope">Scope of influence</button>
+                                        <button class="quiz-option career-option" data-question="3" data-answer="salary">Salary potential</button>
+                                        <button class="quiz-option career-option" data-question="3" data-answer="hours">Working hours</button>
+                                        <button class="quiz-option career-option" data-question="3" data-answer="tools">Design tools used</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Management roles focus on influencing through others rather than individual contribution.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">4. How can networking benefit your design career?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option career-option" data-question="4" data-answer="opportunities">Access to opportunities</button>
+                                        <button class="quiz-option career-option" data-question="4" data-answer="skills">Improving technical skills</button>
+                                        <button class="quiz-option career-option" data-question="4" data-answer="portfolio">Building your portfolio</button>
+                                        <button class="quiz-option career-option" data-question="4" data-answer="tools">Learning new tools</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Networking provides access to job opportunities, referrals, and industry insights.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 text-center">
+                                <button class="px-6 py-3 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white font-bold check-answers" data-quiz="career">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="career-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Quiz Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="career-score-text">Your score: <span id="career-score">0</span>/<span id="career-total">4</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="career">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Capstone Project Section -->
+                <section id="capstone" class="content-section hidden">
+                    <div class="futuristic-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Capstone Project</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Apply everything you've learned to a comprehensive, real-world design challenge in your chosen specialization.
+                        </p>
+                        
+                        <div class="capstone-project">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-gem text-cyan-500 mr-3"></i> Project Overview
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Your capstone project will demonstrate mastery of UX/UI design through a complete design process, from research to final deliverables. You'll solve a complex problem in your chosen specialization and create portfolio-ready work.
+                            </p>
+                            
+                            <div class="project-submission">
+                                <h4 class="font-bold text-gray-800 mb-3">Project Requirements</h4>
+                                <ul class="text-gray-700 space-y-2 mb-6">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Comprehensive user research and analysis</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Competitive analysis and industry landscape</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Information architecture and user flows</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Wireframes and interactive prototypes</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Visual design and design system</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Usability testing and iteration</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Final presentation and case study</span>
+                                    </li>
+                                </ul>
+                                
+                                <div class="submission-area">
+                                    <h4 class="font-bold text-gray-800 mb-3">Submit Your Capstone Project</h4>
+                                    <textarea class="w-full bg-gray-50 border border-gray-200 rounded-lg p-4 text-gray-700 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 project-submission-text" rows="6" data-project="capstone" placeholder="Provide a link to your capstone project case study or paste your project details here. Include any attachments via the button below."></textarea>
+                                    <div class="mt-4 flex items-center space-x-4">
+                                        <input type="file" id="capstone-file" class="hidden" multiple>
+                                        <label for="capstone-file" class="inline-flex items-center px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 cursor-pointer transition-colors">
+                                            <i class="fas fa-paperclip mr-2"></i> Attach Files (Case study, prototypes, research)
+                                        </label>
+                                        <button class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white font-medium submit-project" data-project="capstone">
+                                            Submit Capstone Project
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="marking-area mt-6">
+                                <h4 class="font-bold text-gray-800 mb-3">Assessment Criteria</h4>
+                                <div class="marking-criteria">
+                                    <h5 class="font-semibold text-gray-700 mb-2">Research & Analysis (15 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Depth of user research, competitive analysis, and insights.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Problem Solving (20 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Quality of solutions and alignment with user needs.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Design Execution (15 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Visual design, interaction design, and prototyping.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Specialization Knowledge (10 points)</h5>
+                                    <p class="text-gray-600 text-sm mb-3">Demonstration of domain-specific expertise.</p>
+                                    
+                                    <h5 class="font-semibold text-gray-700 mb-2">Presentation (10 points)</h5>
+                                    <p class="text-gray-600 text-sm">Clarity of case study and communication of process.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h3 class="text-xl font-bold text-amber-800 mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i> Project Ideas by Specialization
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Healthcare</h4>
+                                    <p class="text-sm">Telemedicine platform for chronic condition management</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">Finance</h4>
+                                    <p class="text-sm">Investment app for first-time investors with education focus</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">E-Commerce</h4>
+                                    <p class="text-sm">AR shopping experience for home goods</p>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold mb-2">EdTech</h4>
+                                    <p class="text-sm">Adaptive learning platform for professional skills</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Knowledge Check Section -->
+                <section id="quiz" class="content-section hidden">
+                    <div class="futuristic-card">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Final Mastery Assessment</h2>
+                        
+                        <p class="text-gray-700 mb-6 text-lg">
+                            Complete this comprehensive assessment to demonstrate your mastery of advanced UX/UI design concepts and practices.
+                        </p>
+                        
+                        <div class="interactive-exercise">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-graduation-cap text-cyan-500 mr-3"></i> Mastery Assessment
+                            </h3>
+                            <p class="text-gray-700 mb-4">
+                                Score 85%+ to pass and earn your Mastery certificate.
+                            </p>
+                            
+                            <div class="space-y-8">
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">1. When designing for healthcare applications, what is the most critical consideration?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="compliance">Regulatory compliance and data security</button>
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="aesthetics">Visual aesthetics and brand alignment</button>
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="animation">Smooth animations and transitions</button>
+                                        <button class="quiz-option final-quiz-option" data-question="1" data-answer="trends">Following the latest design trends</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            In healthcare, regulatory compliance and data security are paramount due to HIPAA requirements and patient safety concerns.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">2. What is a key advantage of AI-powered personalization in UX design?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="adaptation">Adapting to individual user behaviors and preferences</button>
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="simplicity">Simplifying the design process for designers</button>
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="standardization">Creating standardized experiences for all users</button>
+                                        <button class="quiz-option final-quiz-option" data-question="2" data-answer="automation">Automating all user decisions</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            AI enables experiences that adapt to individual users based on their behaviors and preferences.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">3. How can design leaders effectively demonstrate the value of design to executives?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="metrics">Connect design decisions to business metrics</button>
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="aesthetics">Showcase beautiful visual designs</button>
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="awards">Highlight design awards and recognition</button>
+                                        <button class="quiz-option final-quiz-option" data-question="3" data-answer="process">Explain the detailed design process</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Executives respond to business impact, so connecting design to metrics like conversion, retention, and satisfaction is most effective.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">4. What is the primary purpose of a design system in large organizations?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="consistency">Maintaining consistency at scale</button>
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="creativity">Encouraging creative experimentation</button>
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="simplicity">Simplifying design for beginners</button>
+                                        <button class="quiz-option final-quiz-option" data-question="4" data-answer="trends">Following the latest design trends</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Design systems help maintain visual and functional consistency across products and teams in large organizations.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <p class="font-bold text-gray-800 mb-4 text-lg">5. When designing for VR/AR, what unique consideration must designers address?</p>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="motion">Motion sickness and spatial awareness</button>
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="colors">Color theory and palettes</button>
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="typography">Typography hierarchy</button>
+                                        <button class="quiz-option final-quiz-option" data-question="5" data-answer="loading">Loading times and performance</button>
+                                    </div>
+                                    <div class="explanation mt-4 hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <p class="text-blue-700 text-sm flex items-start">
+                                            <i class="fas fa-check-circle text-blue-500 mt-0.5 mr-2"></i>
+                                            Motion sickness is a significant challenge in VR that requires careful attention to movement, field of view, and interaction design.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 text-center">
+                                <button class="px-6 py-3 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white font-bold check-answers" data-quiz="final">
+                                    Check Answers
+                                </button>
+                            </div>
+                            
+                            <div id="final-results" class="mt-6 hidden p-5 bg-green-50 rounded-xl border border-green-200">
+                                <h4 class="text-xl font-bold text-green-800 mb-3 flex items-center justify-center">
+                                    <i class="fas fa-trophy mr-2"></i> Final Results
+                                </h4>
+                                <p class="text-green-700 text-center mb-4" id="final-score-text">Your score: <span id="final-score">0</span>/<span id="final-total">5</span></p>
+                                <div class="text-center">
+                                    <button class="px-5 py-2.5 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium save-score" data-quiz="final">
+                                        Save My Score
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Certificate Section -->
+                        <div class="mt-10 p-6 bg-cyan-50 rounded-2xl border border-cyan-200">
+                            <h3 class="text-xl font-bold text-cyan-800 mb-3 flex items-center">
+                                <i class="fas fa-award mr-2"></i> Mastery Achievement
+                            </h3>
+                            <p class="text-cyan-700 mb-4">
+                                Complete all requirements to earn your Mastery certificate.
+                            </p>
+                            <ul class="text-cyan-700 space-y-2 mb-4">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>100% module progress</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>85%+ on quizzes</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Submit capstone project and portfolio</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>90%+ overall</span>
+                                </li>
+                            </ul>
+                            
+                            <div class="certificate-preview">
+                                <div class="certificate-title">Mastery Certificate</div>
+                                <div class="certificate-subtitle">UX/UI Design Mastery - Specialization & Real-World Application</div>
+                                <div class="certificate-seal">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div class="certificate-name" id="certificate-name">Student Name</div>
+                                <div class="text-gray-700">has demonstrated mastery in UX/UI design through specialization in industry domains, application of emerging technologies, advanced collaboration techniques, and professional portfolio development.</div>
+                                <div class="certificate-date" id="certificate-date">Issued on: </div>
+                            </div>
+                            
+                            <div class="text-center mt-6">
+                                <input type="text" id="student-name" class="px-4 py-2 border border-gray-300 rounded-lg mb-4 w-full max-w-md" placeholder="Enter your name for the certificate">
+                                <button class="completion-badge" id="request-certificate">
+                                    <i class="fas fa-certificate mr-2"></i> Request Mastery Certificate
+                                </button>
+                                <button class="download-btn ml-4 hidden" id="download-certificate">
+                                    <i class="fas fa-download mr-2"></i> Download Certificate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-16 py-8 text-center border-t border-gray-200">
+            <p class="text-gray-600">© 2025 UX/UI Design Mastery - Specialization & Real-World Application</p>
+            <p class="text-gray-500 text-sm mt-2">Transforming experienced designers into industry leaders</p>
+        </footer>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Student progress
+        let studentProgress = {
+            'specializations-quiz': 0,
+            'trends-quiz': 0,
+            'collaboration-quiz': 0,
+            'career-quiz': 0,
+            'final-quiz': 0,
+            'specializations-answers': {},
+            'trends-answers': {},
+            'collaboration-answers': {},
+            'career-answers': {},
+            'final-answers': {},
+            'capstone-submitted': false,
+            'portfolio-submitted': false,
+            'capstone-text': '',
+            'portfolio-text': '',
+            'active-section': 'overview',
+            'student-name': '',
+            'certificate-issued': false,
+            'specialization': ''
+        };
+
+        // Correct answers
+        const correctAnswers = {
+            'specializations': {
+                '1': 'healthcare',
+                '2': 'finance',
+                '3': 'ecommerce',
+                '4': 'edtech'
+            },
+            'trends': {
+                '1': 'personality',
+                '2': 'calm',
+                '3': 'motion',
+                '4': 'personalization'
+            },
+            'collaboration': {
+                '1': 'improve',
+                '2': 'synthesize',
+                '3': 'diverse',
+                '4': 'metrics'
+            },
+            'career': {
+                '1': 'process',
+                '2': 'metrics',
+                '3': 'scope',
+                '4': 'opportunities'
+            },
+            'final': {
+                '1': 'compliance',
+                '2': 'adaptation',
+                '3': 'metrics',
+                '4': 'consistency',
+                '5': 'motion'
+            }
+        };
+
+        // Quiz class map
+        const quizClassMap = {
+            'specializations': 'specialization-option',
+            'trends': 'trends-option',
+            'collaboration': 'collaboration-quiz-option',
+            'career': 'career-option',
+            'final': 'final-quiz-option'
+        };
+
+        // Specialization recommendations
+        const specializationRecommendations = {
+            'healthcare': {
+                name: 'Healthcare',
+                description: 'Based on your answers, you would excel in healthcare design where precision, impact, and regulatory compliance matter most.'
+            },
+            'finance': {
+                name: 'Finance',
+                description: 'Your analytical approach and focus on security make you well-suited for financial technology design.'
+            },
+            'ecommerce': {
+                name: 'E-Commerce',
+                description: 'Your interest in user behavior and optimization aligns perfectly with e-commerce design challenges.'
+            },
+            'edtech': {
+                name: 'EdTech',
+                description: 'Your passion for learning and engagement makes educational technology an excellent fit for your skills.'
+            }
+        };
+
+        // AI responses for design assistance
+        const aiResponses = {
+            'healthcare': "For healthcare applications, focus on accessibility, data security, and clear information hierarchy. Consider HIPAA compliance in all design decisions.",
+            'finance': "Financial apps require building trust through transparent data presentation and robust security indicators. Simplify complex financial concepts.",
+            'ecommerce': "E-commerce success hinges on conversion optimization. Streamline checkout flows, provide multiple payment options, and use social proof.",
+            'edtech': "EdTech design should support various learning styles. Incorporate progress tracking, personalized recommendations, and engaging interactions.",
+            'default': "Consider conducting user research to understand your audience's needs. Create user personas and journey maps to guide your design decisions."
+        };
+
+        // Navigation setup
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    contentSections.forEach(section => {
+                        section.classList.add('hidden');
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(targetId).classList.remove('hidden');
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    studentProgress['active-section'] = targetId;
+                    updateProgress();
+                    saveProgress();
+                });
+            });
+            
+            if (studentProgress['active-section']) {
+                const activeNav = document.querySelector(`[data-target="${studentProgress['active-section']}"]`);
+                if (activeNav) activeNav.click();
+            }
+        }
+
+        // Interactions setup
+        function setupInteractions() {
+            // Quiz options
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const parent = this.closest('.bg-white');
+                    if (parent) {
+                        const qId = this.getAttribute('data-question');
+                        parent.querySelectorAll('.quiz-option').forEach(opt => {
+                            if (opt.getAttribute('data-question') === qId) opt.classList.remove('selected');
+                        });
+                    }
+                    this.classList.add('selected');
+                    saveAnswer(this);
+                });
+            });
+
+            // Specialization quiz navigation
+            const nextStepBtn = document.getElementById('next-step');
+            const prevStepBtn = document.getElementById('prev-step');
+            const quizSteps = document.querySelectorAll('.quiz-step');
+            let currentStep = 1;
+
+            if (nextStepBtn) {
+                nextStepBtn.addEventListener('click', function() {
+                    if (currentStep < quizSteps.length) {
+                        document.querySelector(`[data-step="${currentStep}"]`).classList.add('hidden');
+                        document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+                        currentStep++;
+                        document.querySelector(`[data-step="${currentStep}"]`).classList.remove('hidden');
+                        document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+                        
+                        if (currentStep > 1) {
+                            prevStepBtn.classList.remove('hidden');
+                        }
+                        
+                        if (currentStep === quizSteps.length) {
+                            nextStepBtn.textContent = 'See Results';
+                        }
+                        
+                        if (currentStep > quizSteps.length) {
+                            calculateSpecialization();
+                        }
+                    }
+                });
+            }
+
+            if (prevStepBtn) {
+                prevStepBtn.addEventListener('click', function() {
+                    if (currentStep > 1) {
+                        document.querySelector(`[data-step="${currentStep}"]`).classList.add('hidden');
+                        document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+                        currentStep--;
+                        document.querySelector(`[data-step="${currentStep}"]`).classList.remove('hidden');
+                        document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+                        
+                        if (currentStep === 1) {
+                            prevStepBtn.classList.add('hidden');
+                        }
+                        
+                        if (currentStep < quizSteps.length) {
+                            nextStepBtn.textContent = 'Next';
+                        }
+                    }
+                });
+            }
+
+            // Check answers buttons
+            document.querySelectorAll('.check-answers').forEach(button => {
+                button.addEventListener('click', function() {
+                    const quizType = this.getAttribute('data-quiz');
+                    checkQuizAnswers(quizType);
+                });
+            });
+
+            // Save score buttons
+            document.querySelectorAll('.save-score').forEach(button => {
+                button.addEventListener('click', function() {
+                    const quizType = this.getAttribute('data-quiz');
+                    saveQuizScore(quizType);
+                });
+            });
+
+            // Submit project buttons
+            document.querySelectorAll('.submit-project').forEach(button => {
+                button.addEventListener('click', function() {
+                    const projectNum = this.getAttribute('data-project');
+                    submitProject(projectNum);
+                });
+            });
+
+            // Project text areas
+            document.querySelectorAll('.project-submission-text').forEach(textarea => {
+                textarea.addEventListener('input', function() {
+                    const projectNum = this.getAttribute('data-project');
+                    studentProgress[`${projectNum}-text`] = this.value;
+                    saveProgress();
+                });
+            });
+
+            // Student name input
+            const studentName = document.getElementById('student-name');
+            if (studentName) {
+                studentName.addEventListener('input', function() {
+                    studentProgress['student-name'] = this.value;
+                    document.getElementById('certificate-name').textContent = this.value || 'Student Name';
+                    saveProgress();
+                });
+            }
+
+            // Certificate buttons
+            document.getElementById('request-certificate').addEventListener('click', requestCertificate);
+            document.getElementById('download-certificate').addEventListener('click', downloadCertificate);
+            
+            // Progress management buttons
+            document.getElementById('save-progress').addEventListener('click', () => {
+                saveProgress();
+                showNotification('Progress saved!');
+            });
+
+            document.getElementById('load-progress').addEventListener('click', () => {
+                loadProgress();
+                showNotification('Progress loaded!');
+            });
+
+            document.getElementById('reset-progress').addEventListener('click', () => {
+                if (confirm('Reset all progress?')) {
+                    resetProgress();
+                    showNotification('Progress reset!');
+                }
+            });
+
+            document.getElementById('export-data').addEventListener('click', exportData);
+
+            // AI Assistant
+            setupAIAssistant();
+
+            // Voice commands
+            setupVoiceCommands();
+
+            // Neural network visualization
+            setupNeuralNetwork();
+
+            // Collaboration scenario
+            setupCollaborationScenario();
+        }
+
+        // Setup AI Assistant
+        function setupAIAssistant() {
+            const aiAssistant = document.getElementById('ai-assistant');
+            const aiPanel = document.getElementById('ai-panel');
+            const closeAI = document.getElementById('close-ai');
+            const aiSend = document.getElementById('ai-send');
+            const aiInput = document.getElementById('ai-input');
+            const aiChat = document.getElementById('ai-chat');
+
+            aiAssistant.addEventListener('click', function() {
+                aiPanel.classList.toggle('active');
+            });
+
+            closeAI.addEventListener('click', function() {
+                aiPanel.classList.remove('active');
+            });
+
+            aiSend.addEventListener('click', sendAIMessage);
+            aiInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendAIMessage();
+                }
+            });
+
+            function sendAIMessage() {
+                const message = aiInput.value.trim();
+                if (message) {
+                    // Add user message
+                    const userMessage = document.createElement('div');
+                    userMessage.className = 'chat-message user-message';
+                    userMessage.innerHTML = `<p>${message}</p>`;
+                    aiChat.appendChild(userMessage);
+                    
+                    // Clear input
+                    aiInput.value = '';
+                    
+                    // Simulate AI response
+                    setTimeout(() => {
+                        const aiMessage = document.createElement('div');
+                        aiMessage.className = 'chat-message ai-message';
+                        
+                        // Simple response logic based on keywords
+                        let response = "I understand you're asking about design. For more specific advice, consider the context of your project and target audience.";
+                        
+                        if (message.toLowerCase().includes('health')) {
+                            response = aiResponses.healthcare;
+                        } else if (message.toLowerCase().includes('financ') || message.toLowerCase().includes('bank')) {
+                            response = aiResponses.finance;
+                        } else if (message.toLowerCase().includes('shop') || message.toLowerCase().includes('ecom')) {
+                            response = aiResponses.ecommerce;
+                        } else if (message.toLowerCase().includes('educat') || message.toLowerCase().includes('learn')) {
+                            response = aiResponses.edtech;
+                        } else if (message.toLowerCase().includes('color') || message.toLowerCase().includes('palette')) {
+                            response = "Consider using a limited color palette with clear hierarchy. Primary colors for actions, neutrals for backgrounds, and accents for highlights.";
+                        } else if (message.toLowerCase().includes('layout') || message.toLowerCase().includes('grid')) {
+                            response = "Use consistent spacing and alignment. Consider an 8pt grid system for vertical rhythm and responsive breakpoints for different screen sizes.";
+                        } else if (message.toLowerCase().includes('button') || message.toLowerCase().includes('cta')) {
+                            response = "Buttons should have clear hierarchy. Primary actions should be most prominent, with secondary and tertiary actions styled appropriately.";
+                        }
+                        
+                        aiMessage.innerHTML = `<p>${response}</p>`;
+                        aiChat.appendChild(aiMessage);
+                        aiChat.scrollTop = aiChat.scrollHeight;
+                    }, 1000);
+                    
+                    aiChat.scrollTop = aiChat.scrollHeight;
+                }
+            }
+
+            // Trends AI chat
+            const trendsAISend = document.getElementById('trends-ai-send');
+            const trendsAIInput = document.getElementById('trends-ai-input');
+            const trendsAIChat = document.getElementById('trends-ai-chat');
+
+            if (trendsAISend) {
+                trendsAISend.addEventListener('click', function() {
+                    const message = trendsAIInput.value.trim();
+                    if (message) {
+                        const userMessage = document.createElement('div');
+                        userMessage.className = 'chat-message user-message';
+                        userMessage.innerHTML = `<p>${message}</p>`;
+                        trendsAIChat.appendChild(userMessage);
+                        
+                        trendsAIInput.value = '';
+                        
+                        setTimeout(() => {
+                            const aiMessage = document.createElement('div');
+                            aiMessage.className = 'chat-message ai-message';
+                            
+                            // Generate a design idea based on the prompt
+                            let response = "Based on your request, here's a design concept: Focus on clear information hierarchy, intuitive navigation, and accessibility. Consider using a card-based layout for content organization and ensure touch targets are at least 44x44px for mobile.";
+                            
+                            if (message.toLowerCase().includes('login') || message.toLowerCase().includes('auth')) {
+                                response = "For a login screen, prioritize simplicity and security. Use clear labels, provide password visibility toggle, include social login options, and ensure error messages are helpful. Consider biometric authentication for returning users.";
+                            } else if (message.toLowerCase().includes('dashboard')) {
+                                response = "Design a dashboard with personalized content, key metrics at a glance, and easy access to common actions. Use visualizations for data, progressive disclosure for complex information, and allow customization where possible.";
+                            } else if (message.toLowerCase().includes('onboarding')) {
+                                response = "Create a multi-step onboarding that educates users about key features. Use progress indicators, offer skip options, and collect information progressively. Include value propositions at each step.";
+                            }
+                            
+                            aiMessage.innerHTML = `<p>${response}</p>`;
+                            trendsAIChat.appendChild(aiMessage);
+                            trendsAIChat.scrollTop = trendsAIChat.scrollHeight;
+                        }, 1000);
+                        
+                        trendsAIChat.scrollTop = trendsAIChat.scrollHeight;
+                    }
+                });
+            }
+        }
+
+        // Setup voice commands
+        function setupVoiceCommands() {
+            const voiceCommands = document.querySelectorAll('.voice-command');
+            const voiceResponse = document.getElementById('voice-response');
+
+            voiceCommands.forEach(button => {
+                button.addEventListener('click', function() {
+                    const command = this.getAttribute('data-command');
+                    
+                    let response = "I'm not sure how to help with that. Try asking about weather, reminders, or news.";
+                    
+                    switch(command) {
+                        case 'weather':
+                            response = "Today's weather is sunny with a high of 75°F. Perfect weather for a walk!";
+                            break;
+                        case 'reminder':
+                            response = "I've set a reminder for your team meeting at 3 PM today. Would you like me to add any details?";
+                            break;
+                        case 'news':
+                            response = "Here are today's top headlines: Design trends for 2025, New AI tools for designers, and Accessibility regulations update.";
+                            break;
+                    }
+                    
+                    voiceResponse.textContent = response;
+                });
+            });
+        }
+
+        // Setup neural network visualization
+        function setupNeuralNetwork() {
+            const networkContainer = document.getElementById('neural-network');
+            if (!networkContainer) return;
+            
+            // Create neurons
+            for (let i = 0; i < 15; i++) {
+                const neuron = document.createElement('div');
+                neuron.className = 'neuron';
+                neuron.style.left = `${Math.random() * 90 + 5}%`;
+                neuron.style.top = `${Math.random() * 90 + 5}%`;
+                networkContainer.appendChild(neuron);
+            }
+            
+            // Create connections
+            const neurons = document.querySelectorAll('.neuron');
+            neurons.forEach(neuron => {
+                if (Math.random() > 0.7) {
+                    const targetNeuron = neurons[Math.floor(Math.random() * neurons.length)];
+                    if (neuron !== targetNeuron) {
+                        const connection = document.createElement('div');
+                        connection.className = 'connection';
+                        
+                        const rect1 = neuron.getBoundingClientRect();
+                        const rect2 = targetNeuron.getBoundingClientRect();
+                        
+                        const x1 = parseFloat(neuron.style.left) + 6;
+                        const y1 = parseFloat(neuron.style.top) + 6;
+                        const x2 = parseFloat(targetNeuron.style.left) + 6;
+                        const y2 = parseFloat(targetNeuron.style.top) + 6;
+                        
+                        const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+                        const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                        
+                        connection.style.width = `${length}%`;
+                        connection.style.left = `${x1}%`;
+                        connection.style.top = `${y1}%`;
+                        connection.style.transform = `rotate(${angle}deg)`;
+                        
+                        networkContainer.appendChild(connection);
+                    }
+                }
+            });
+            
+            // Create particles
+            const particlesContainer = document.createElement('div');
+            particlesContainer.className = 'particles-container';
+            networkContainer.appendChild(particlesContainer);
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animation = `moveParticle ${Math.random() * 10 + 5}s linear infinite`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Setup collaboration scenario
+        function setupCollaborationScenario() {
+            const collaborationOptions = document.querySelectorAll('.collaboration-option');
+            
+            collaborationOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const parent = this.closest('.collaboration-tool');
+                    if (parent) {
+                        parent.querySelectorAll('.collaboration-option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                    }
+                    this.classList.add('selected');
+                    
+                    const explanation = parent.querySelector('.explanation');
+                    if (explanation) {
+                        explanation.classList.remove('hidden');
+                    }
+                });
+            });
+        }
+
+        // Calculate specialization recommendation
+        function calculateSpecialization() {
+            const answers = studentProgress['specializations-answers'];
+            const counts = {
+                'healthcare': 0,
+                'finance': 0,
+                'ecommerce': 0,
+                'edtech': 0
+            };
+            
+            // Count answers
+            for (const question in answers) {
+                counts[answers[question]]++;
+            }
+            
+            // Find max count
+            let maxCount = 0;
+            let recommended = 'healthcare';
+            
+            for (const spec in counts) {
+                if (counts[spec] > maxCount) {
+                    maxCount = counts[spec];
+                    recommended = spec;
+                }
+            }
+            
+            // Update UI
+            document.getElementById('recommended-specialization').textContent = specializationRecommendations[recommended].name;
+            document.getElementById('specialization-description').textContent = specializationRecommendations[recommended].description;
+            
+            // Save specialization
+            studentProgress['specialization'] = recommended;
+            saveProgress();
+        }
+
+        // Save answer
+        function saveAnswer(option) {
+            const quizType = getQuizTypeFromElement(option);
+            const questionId = option.getAttribute('data-question');
+            const answer = option.getAttribute('data-answer');
+            studentProgress[`${quizType}-answers`][questionId] = answer;
+            saveProgress();
+        }
+
+        // Check quiz
+        function checkQuizAnswers(quizType) {
+            const options = document.querySelectorAll(`.${quizClassMap[quizType]}`);
+            let score = 0;
+            let total = Object.keys(correctAnswers[quizType]).length;
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+                if (option.classList.contains('selected')) {
+                    const qId = option.getAttribute('data-question');
+                    const userAns = option.getAttribute('data-answer');
+                    if (userAns === correctAnswers[quizType][qId]) {
+                        option.classList.add('correct');
+                        score++;
+                    } else {
+                        option.classList.add('incorrect');
+                    }
+                    const parent = option.closest('.bg-white');
+                    if (parent) {
+                        parent.querySelector('.explanation').classList.remove('hidden');
+                    }
+                }
+            });
+            document.getElementById(`${quizType}-score`).textContent = score;
+            document.getElementById(`${quizType}-total`).textContent = total;
+            document.getElementById(`${quizType}-results`).classList.remove('hidden');
+            studentProgress[`${quizType}-quiz`] = score;
+            saveProgress();
+            updateProgress();
+        }
+
+        // Save score
+        function saveQuizScore(quizType) {
+            showNotification(`${formatQuizName(quizType)} score saved!`);
+            const index = getQuizIndex(quizType);
+            const scoreEl = document.getElementById(`quiz-score-${index}`);
+            const score = studentProgress[`${quizType}-quiz`];
+            const total = Object.keys(correctAnswers[quizType]).length;
+            scoreEl.textContent = `${score}/${total}`;
+            updateProgress();
+        }
+
+        // Submit project
+        function submitProject(projectNum) {
+            studentProgress[`${projectNum}-submitted`] = true;
+            showNotification(`Project ${projectNum} submitted!`);
+            saveProgress();
+            updateProgress();
+        }
+
+        // Request certificate
+        function requestCertificate() {
+            const allQuizzesPassed = Object.keys(correctAnswers).every(type => {
+                const min = Math.ceil(Object.keys(correctAnswers[type]).length * 0.85);
+                return studentProgress[`${type}-quiz`] >= min;
+            });
+            const projectsSubmitted = studentProgress['capstone-submitted'] && studentProgress['portfolio-submitted'];
+            if (allQuizzesPassed && projectsSubmitted && studentProgress['student-name']) {
+                studentProgress['certificate-issued'] = true;
+                document.getElementById('certificate-date').textContent = 'Issued on: ' + new Date().toLocaleDateString();
+                document.getElementById('download-certificate').classList.remove('hidden');
+                showNotification('Mastery certificate issued!');
+                saveProgress();
+            } else {
+                showNotification('Complete all requirements for mastery certification!', 'error');
+            }
+        }
+
+        // Download certificate
+        function downloadCertificate() {
+            // Simulate download
+            const link = document.createElement('a');
+            link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('Your UX/UI Design Mastery Certificate');
+            link.download = 'ux-ui-mastery-certificate.txt';
+            link.click();
+            showNotification('Certificate downloaded!');
+        }
+
+        // Save progress
+        function saveProgress() {
+            localStorage.setItem('uxUiMasteryProgress', JSON.stringify(studentProgress));
+        }
+
+        // Load progress
+        function loadProgress() {
+            const saved = localStorage.getItem('uxUiMasteryProgress');
+            if (saved) {
+                studentProgress = JSON.parse(saved);
+                restoreQuizAnswers();
+                restoreProjectSubmissions();
+                if (studentProgress['student-name']) document.getElementById('student-name').value = studentProgress['student-name'];
+                if (studentProgress['certificate-issued']) {
+                    document.getElementById('certificate-date').textContent = 'Issued on: ' + new Date().toLocaleDateString();
+                    document.getElementById('download-certificate').classList.remove('hidden');
+                }
+                updateAllScoreDisplays();
+                updateProgress();
+            }
+        }
+
+        // Restore quizzes
+        function restoreQuizAnswers() {
+            Object.keys(quizClassMap).forEach(type => {
+                const answers = studentProgress[`${type}-answers`];
+                for (const [qId, ans] of Object.entries(answers)) {
+                    const option = document.querySelector(`.${quizClassMap[type]}[data-question="${qId}"][data-answer="${ans}"]`);
+                    if (option) option.classList.add('selected');
+                }
+            });
+        }
+
+        // Restore projects
+        function restoreProjectSubmissions() {
+            ['capstone', 'portfolio'].forEach(project => {
+                const text = studentProgress[`${project}-text`];
+                const textarea = document.querySelector(`[data-project="${project}"]`);
+                if (textarea) textarea.value = text;
+            });
+        }
+
+        // Update scores
+        function updateAllScoreDisplays() {
+            const types = ['specializations', 'trends', 'collaboration', 'career', 'final'];
+            types.forEach((type, idx) => {
+                const el = document.getElementById(`quiz-score-${idx + 1}`);
+                const score = studentProgress[`${type}-quiz`];
+                if (el && score > 0) {
+                    const total = Object.keys(correctAnswers[type]).length;
+                    el.textContent = `${score}/${total}`;
+                }
+            });
+        }
+
+        // Reset progress
+        function resetProgress() {
+            localStorage.removeItem('uxUiMasteryProgress');
+            location.reload();
+        }
+
+        // Export data
+        function exportData() {
+            const blob = new Blob([JSON.stringify(studentProgress, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ux-ui-mastery-progress.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('Data exported!');
+        }
+
+        // Show notification
+        function showNotification(msg, type = 'success') {
+            const notif = document.getElementById('notification');
+            document.getElementById('notification-text').textContent = msg;
+            notif.style.background = type === 'error' ? '#ef4444' : 'var(--secondary)';
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 3000);
+        }
+
+        // Get quiz type
+        function getQuizTypeFromElement(el) {
+            for (const [type, className] of Object.entries(quizClassMap)) {
+                if (el.classList.contains(className)) return type;
+            }
+            return null;
+        }
+
+        // Format quiz name
+        function formatQuizName(type) {
+            const map = {
+                'specializations': 'Industry Specializations',
+                'trends': 'Emerging Trends',
+                'collaboration': 'Team Collaboration',
+                'career': 'Portfolio & Career',
+                'final': 'Final Assessment'
+            };
+            return map[type] || type;
+        }
+
+        // Get quiz index
+        function getQuizIndex(type) {
+            const map = {
+                'specializations': 1,
+                'trends': 2,
+                'collaboration': 3,
+                'career': 4,
+                'final': 5
+            };
+            return map[type];
+        }
+
+        // Update progress
+        function updateProgress() {
+            const sections = ['overview', 'specializations', 'emerging-trends', 'collaboration', 'portfolio', 'capstone', 'quiz'];
+            const activeId = document.querySelector('.content-section.active')?.id || 'overview';
+            const index = sections.indexOf(activeId);
+            const progress = Math.round(((index + 1) / sections.length) * 100);
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('progress-percent').textContent = `${progress}%`;
+        }
+
+        // Add CSS for particle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes moveParticle {
+                0% {
+                    transform: translate(0, 0);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 1;
+                }
+                90% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            setupNavigation();
+            setupInteractions();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
